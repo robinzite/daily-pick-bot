@@ -76,6 +76,10 @@
   .hrow .r { color: var(--muted); font-variant-numeric: tabular-nums; }
   .hrow .m { color: var(--muted); font-size: .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hrow .o { font-variant-numeric: tabular-nums; }
+  .mine-row { grid-template-columns: minmax(0, 1fr) auto auto; border-top: 1px solid var(--line); padding: 10px 0; }
+  .mine-row:first-child { border-top: 0; padding-top: 0; }
+  .mine-row .m { white-space: normal; }
+  @media (max-width: 480px) { .tab { padding: 8px; font-size: .9rem; } .tab .count { float: none; display: block; } }
   .tag { display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
   .won { background: var(--accent-soft); color: var(--accent); }
   .lost { background: var(--loss-soft); color: var(--loss); }
@@ -90,6 +94,7 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-today" data-key="today" aria-selected="true">I dag<span class="count"></span><small></small></button>
       <button class="tab" role="tab" id="tab-tomorrow" data-key="tomorrow" aria-selected="false">I morgen<span class="count"></span><small></small></button>
+      <button class="tab" role="tab" id="tab-mine" data-key="mine" aria-selected="false">Mine bets<span class="count"></span><small>Egne spil</small></button>
     </div>
     <div id="picks"><div class="card empty">Henter…</div></div>
   </main>
@@ -183,9 +188,26 @@
     </div>`;
   }
 
+  // ---------- "Mine bets": your own bets, kept apart from the bot's record ----------
+  let mine = [];
+  function renderMine() {
+    const won = mine.filter(b => b.result === 'won').length, lost = mine.filter(b => b.result === 'lost').length;
+    const u = Math.round(mine.reduce((s, b) => s + (b.result === 'won' ? b.odds - 1 : b.result === 'lost' ? -1 : 0), 0) * 100) / 100;
+    const avg = mine.length ? (mine.reduce((s, b) => s + b.odds, 0) / mine.length).toFixed(2) : '–';
+    const rows = [...mine].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(b => `
+      <div class="hrow mine-row"><span>${esc(b.bet)}<div class="m">${esc(b.match)} · ${esc(b.score)}${b.date ? ' · ' + day(b.date) : ''}${b.note ? ' · ' + esc(b.note) : ''}</div></span>
+        <span class="o">${Number(b.odds).toFixed(2)}</span>${tag(b.result)}</div>`).join('');
+    document.getElementById('picks').innerHTML = `
+      <div class="card"><p class="record-label">Mine egne bets – ikke bottens picks, og tæller ikke med i bottens rekord</p>
+        <div class="record"><div><b>${won}</b>Vundet</div><div><b>${lost}</b>Tabt</div><div><b>${units(u)}</b>Units</div></div>
+        <p class="meta" style="margin:10px 0 0">Gennemsnitsodds ${avg}</p></div>
+      <div class="card">${rows || '<span class="empty">Ingen bets endnu.</span>'}</div>`;
+  }
+
   function renderPicks() {
-    const d = data.days.find(x => x.key === current);
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.key === current));
+    if (current === 'mine') return renderMine();
+    const d = data.days.find(x => x.key === current);
     document.getElementById('picks').innerHTML = d.picks.length
       ? d.picks.map(pickCard).join('') +
         (current === 'tomorrow' ? '<p class="meta">Odds og skader for i morgen kan nå at ændre sig. Listen opdateres i morgen kl. 11.</p>' : '')
@@ -218,6 +240,11 @@
     });
     renderPicks(); renderSide();
     refreshLive().then(liveLoop);
+    fetch(DATA_URL.replace('pick.json', 'mybets.json') + '?t=' + Date.now()).then(r => r.json()).then(m => {
+      mine = Array.isArray(m) ? m : [];
+      document.querySelector('#tab-mine .count').textContent = mine.length + ' bets';
+      if (current === 'mine') renderMine();
+    }).catch(() => {});
     document.getElementById('updated').textContent = 'Opdateret ' + new Date(d.updated).toLocaleString('da-DK', { dateStyle: 'medium', timeStyle: 'short' });
   }).catch(() => { document.getElementById('picks').innerHTML = '<div class="card empty">Kunne ikke hente picks.</div>'; });
 

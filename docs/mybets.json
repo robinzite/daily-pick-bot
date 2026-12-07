@@ -1,0 +1,11 @@
+[
+  { "date": "2026-12-06", "match": "Pittsburgh Steelers – Houston Texans", "bet": "Houston Texans vinder", "odds": 1.75, "score": "13-10", "result": "lost", "note": "Valgte forkert hold" },
+  { "date": "2026-12-06", "match": "Minnesota Timberwolves – LA Clippers", "bet": "Minnesota Timberwolves vinder", "odds": 1.39, "score": "105-104", "result": "won" },
+  { "date": "2026-12-06", "match": "2-leg kombi: Falcons – Lions + Rockets – Suns", "bet": "Begge ben vundet", "odds": 1.65, "score": "12-20 / 121-110", "result": "won" },
+  { "date": "2026-12-06", "match": "Athletic Bilbao – Real Madrid", "bet": "Uafgjort eller Real Madrid", "odds": 1.55, "score": "1-1", "result": "won" },
+  { "date": "2026-12-06", "match": "Beşiktaş – Samsunspor", "bet": "Beşiktaş vinder", "odds": 1.25, "score": "6-2", "result": "won" },
+  { "date": "2026-12-05", "match": "Detroit Pistons – Boston Celtics", "bet": "Boston Celtics vinder", "odds": 1.48, "score": "103-117", "result": "won" },
+  { "date": "2026-12-05", "match": "FC Barcelona – Celta Vigo", "bet": "FC Barcelona vinder", "odds": 1.21, "score": "4-1", "result": "won" },
+  { "date": "2026-12-05", "match": "Manchester United – Coventry City", "bet": "Manchester United vinder", "odds": 1.57, "score": "3-1", "result": "won" },
+  { "date": "", "match": "Paris SG – Stade Rennais", "bet": "Paris SG vinder", "odds": 1.25, "score": "3-1", "result": "won" }
+]
