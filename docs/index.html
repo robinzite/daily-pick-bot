@@ -94,7 +94,7 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-today" data-key="today" aria-selected="true">I dag<span class="count"></span><small></small></button>
       <button class="tab" role="tab" id="tab-tomorrow" data-key="tomorrow" aria-selected="false">I morgen<span class="count"></span><small></small></button>
-      <button class="tab" role="tab" id="tab-mine" data-key="mine" aria-selected="false">Mine bets<span class="count"></span><small>Egne spil</small></button>
+      <button class="tab" role="tab" id="tab-mine" data-key="mine" aria-selected="false">Udvalgte bets<span class="count"></span><small>Egne spil</small></button>
     </div>
     <div id="picks"><div class="card empty">Henter…</div></div>
   </main>
@@ -198,7 +198,7 @@
       <div class="hrow mine-row"><span>${esc(b.bet)}<div class="m">${esc(b.match)} · ${esc(b.score)}${b.date ? ' · ' + day(b.date) : ''}${b.note ? ' · ' + esc(b.note) : ''}</div></span>
         <span class="o">${Number(b.odds).toFixed(2)}</span>${tag(b.result)}</div>`).join('');
     document.getElementById('picks').innerHTML = `
-      <div class="card"><p class="record-label">Mine egne bets – ikke bottens picks, og tæller ikke med i bottens rekord</p>
+      <div class="card"><p class="record-label">Et udvalg af mine egne bets – ikke alle mine spil og ikke bottens picks. Tæller ikke med i bottens rekord</p>
         <div class="record"><div><b>${won}</b>Vundet</div><div><b>${lost}</b>Tabt</div><div><b>${units(u)}</b>Units</div></div>
         <p class="meta" style="margin:10px 0 0">Gennemsnitsodds ${avg}</p></div>
       <div class="card">${rows || '<span class="empty">Ingen bets endnu.</span>'}</div>`;
