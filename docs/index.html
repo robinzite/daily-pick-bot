@@ -53,6 +53,15 @@
   details.more[open] summary::before { content: '– '; }
   .empty { color: var(--muted); }
 
+  /* live status */
+  .status { grid-column: 2 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-top: 6px; }
+  .status:empty { display: none; }
+  .live-dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--loss); }
+  .live-dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--loss); animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .live-dot::before { animation: none; } }
+  .score { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; background: var(--raised); border-radius: 6px; padding: 2px 8px; }
+
   /* sidebar */
   .record { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 4px; }
   .record div { font-size: .75rem; color: var(--muted); }
@@ -100,7 +109,7 @@
   // Bruges siden direkte fra GitHub Pages, kan linjen blive stående - så bruges pick.json ved siden af.
   const DATA_URL = location.hostname.endsWith('github.io') || location.hostname === 'localhost'
     ? 'pick.json'
-    : 'https://raw.githubusercontent.com/DIT-BRUGERNAVN/daily-pick-bot/main/docs/pick.json';
+    : 'https://raw.githubusercontent.com/robinzite/daily-pick-bot/main/docs/pick.json';
 
   const esc =s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const time = iso => new Date(iso).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
@@ -108,6 +117,55 @@
   const tag = r => ({ won: '<span class="tag won">Vundet</span>', lost: '<span class="tag lost">Tabt</span>' }[r] || '<span class="tag pending">Afventer</span>');
   const units = u => (u > 0 ? '+' : '') + u;
   let data, current = 'today';
+
+  // ---------- live scores from ESPN ----------
+  const live = {};   // eventId -> { state, detail, home, away, winnerId }
+  const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+  function countdown(iso) {
+    const m = Math.round((new Date(iso) - Date.now()) / 60000);
+    if (m <= 0) return 'Starter nu';
+    if (m < 60) return `Starter om ${m} min`;
+    const h = Math.floor(m / 60);
+    return h < 24 ? `Starter om ${h}t ${m % 60}m` : '';
+  }
+  function statusHtml(p) {
+    const g = live[p.eventId];
+    if (!g || g.state === 'pre') { const c = countdown(p.start); return c ? esc(c) : ''; }
+    const score = `<span class="score">${esc(g.home.abbr)} ${g.home.score} – ${g.away.score} ${esc(g.away.abbr)}</span>`;
+    if (g.state === 'in') return `<span class="live-dot">LIVE</span>${score}<span>${esc(g.detail)}</span>`;
+    const res = g.winnerId == null ? '' : (g.winnerId === p.pickId ? tag('won') : tag('lost'));
+    return `<span>Slut</span>${score}${res}`;
+  }
+  async function refreshLive() {
+    if (!data) return;
+    const picks = data.days.flatMap(d => d.picks).filter(p => p.eventId && p.path);
+    const urls = new Set();
+    picks.forEach(p => { const s = new Date(p.start); [s, new Date(s - 864e5)].forEach(d => urls.add(`${p.path}|${ymd(d)}`)); });
+    await Promise.all([...urls].map(async key => {
+      const [path, date] = key.split('|');
+      try {
+        const j = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${date}`)).json();
+        (j.events || []).forEach(ev => {
+          const c = ev.competitions[0], side = h => c.competitors.find(x => x.homeAway === h);
+          const w = c.competitors.find(x => x.winner === true);
+          live[ev.id] = { state: c.status.type.state, detail: c.status.type.shortDetail,
+            home: { abbr: side('home').team.abbreviation, score: side('home').score }, away: { abbr: side('away').team.abbreviation, score: side('away').score },
+            winnerId: c.status.type.completed ? (w ? String(w.team.id) : '') : null };
+        });
+      } catch (e) { /* live data is a bonus: keep the page working without it */ }
+    }));
+    updateStatuses();
+  }
+  // refresh only the status lines, so opened "Begrundelse" panels stay open
+  function updateStatuses() {
+    const byId = {}; data.days.flatMap(d => d.picks).forEach(p => byId[p.eventId] = p);
+    document.querySelectorAll('.status[data-ev]').forEach(el => { const p = byId[el.dataset.ev]; if (p) el.innerHTML = statusHtml(p); });
+  }
+  function liveLoop() {
+    const busy = data && data.days.flatMap(d => d.picks).some(p => (live[p.eventId] || {}).state === 'in' || Math.abs(new Date(p.start) - Date.now()) < 3 * 36e5);
+    setTimeout(() => refreshLive().then(liveLoop), busy ? 60e3 : 300e3);
+  }
+  setInterval(() => { if (data) updateStatuses(); }, 30e3);   // keeps the countdowns current
 
   function pickCard(p) {
     const top = p.rank === 1;
@@ -120,6 +178,7 @@
       <div class="rank">${p.rank}</div>
       <div><div class="team">${esc(p.pick)}${p.manual ? ' <span class="tag pending">Manuelt valgt</span>' : ''}</div><div class="meta">${esc(p.match)} · ${time(p.start)} · ${esc(p.league)}</div></div>
       <div class="odds">${p.odds.toFixed(2)}<small>${esc(p.provider)}</small></div>
+      <div class="status" data-ev="${esc(p.eventId)}">${statusHtml(p)}</div>
       <div class="details">${top ? body : `<details class="more"><summary>Begrundelse${p.warnings.length ? ' · ⚠ ' + p.warnings.length + ' imod' : ''}</summary>${body}</details>`}</div>
     </div>`;
   }
@@ -158,6 +217,7 @@
       t.querySelector('.count').textContent = x.picks.length + ' bets';
     });
     renderPicks(); renderSide();
+    refreshLive().then(liveLoop);
     document.getElementById('updated').textContent = 'Opdateret ' + new Date(d.updated).toLocaleString('da-DK', { dateStyle: 'medium', timeStyle: 'short' });
   }).catch(() => { document.getElementById('picks').innerHTML = '<div class="card empty">Kunne ikke hente picks.</div>'; });
 

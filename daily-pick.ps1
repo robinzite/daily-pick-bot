@@ -131,18 +131,37 @@ function Get-InjuryPenalty($injMap, $competitor) {
 }
 
 # ---------- evaluate one game ----------
+# config "alwaysInclude": "Team Name" = every game, { "team": "Team Name", "date": "yyyy-MM-dd" } = that betting day only
+function Get-ManualTeams([datetime]$betDay) {
+    $day = $betDay.ToString('yyyy-MM-dd')
+    @($Cfg.alwaysInclude) | ForEach-Object {
+        if ($_ -is [string]) { $_ } elseif ($_.team -and "$($_.date)" -eq $day) { $_.team }
+    }
+}
+
+function Test-ManualGame($ev) {
+    $teams = @(Get-ManualTeams (Get-BetDay ([datetime]$ev.date)))
+    if (-not $teams.Count) { return $false }
+    return @($ev.competitions[0].competitors | Where-Object { $teams -contains $_.team.displayName }).Count -gt 0
+}
+
 function Measure-Game($league, $ev) {
     $comp = $ev.competitions[0]
-    if ($comp.status.type.state -ne 'pre') { return $null }
-    $odds = Get-GameOdds $comp
-    if (-not $odds) { return $null }
+    $state = $comp.status.type.state
+    $mt = @(Get-ManualTeams (Get-BetDay ([datetime]$ev.date)))
     $homeTeam = $comp.competitors | Where-Object { $_.homeAway -eq 'home' }
     $awayTeam = $comp.competitors | Where-Object { $_.homeAway -eq 'away' }
-    if ($odds.HomeProb -ge $odds.AwayProb) { $fav = $homeTeam; $opp = $awayTeam; $p = $odds.HomeProb; $dec = $odds.HomeDec; $favSplit = 'home'; $oppSplit = 'road' }
+    $homeManual = $mt -contains $homeTeam.team.displayName; $awayManual = $mt -contains $awayTeam.team.displayName
+    $manual = $homeManual -or $awayManual
+    # finished games never count; games already under way only when picked by hand
+    if ($state -eq 'post' -or ($state -ne 'pre' -and -not $manual)) { return $null }
+    $odds = Get-GameOdds $comp
+    if (-not $odds) { return $null }
+    # a hand-picked team is backed itself; otherwise the bookmaker favourite
+    $backHome = if ($homeManual) { $true } elseif ($awayManual) { $false } else { $odds.HomeProb -ge $odds.AwayProb }
+    if ($backHome) { $fav = $homeTeam; $opp = $awayTeam; $p = $odds.HomeProb; $dec = $odds.HomeDec; $favSplit = 'home'; $oppSplit = 'road' }
     else { $fav = $awayTeam; $opp = $homeTeam; $p = $odds.AwayProb; $dec = $odds.AwayDec; $favSplit = 'road'; $oppSplit = 'home' }
 
-    # teams listed in config "alwaysInclude" are kept even outside the odds range
-    $manual = @($Cfg.alwaysInclude) -contains $fav.team.displayName -or @($Cfg.alwaysInclude) -contains $opp.team.displayName
     if (($dec -lt $Cfg.minOdds -or $dec -gt $Cfg.maxOdds) -and -not $manual) { return $null }
 
     $reasons = @(); $flags = @(); $adj = 0.0
@@ -230,7 +249,8 @@ foreach ($lg in $Cfg.leagues) {
         foreach ($ev in @($sb.events)) {
             if (-not $ev -or $seen.ContainsKey($ev.id)) { continue }; $seen[$ev.id] = 1
             $t = ([datetime]$ev.date).ToUniversalTime()
-            if ($t -lt $now -or $t -ge $until) { continue }
+            if ($t -ge $until) { continue }
+            if ($t -lt $now -and -not ((Get-BetDay $t) -eq $today -and (Test-ManualGame $ev))) { continue }
             $g = Measure-Game $lg $ev
             if ($g) { $candidates += $g }
         }
@@ -290,6 +310,7 @@ Send-Discord ($msg -join "`n")
 function ConvertTo-PickObj($g) {
     [ordered]@{
         rank = $g.Rank; league = $g.League; match = $g.Match; start = $g.Start.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+        eventId = "$($g.EventId)"; path = $g.Path; pickId = "$($g.PickId)"
         pick = $g.Pick; odds = $g.Odds; provider = $g.Provider
         marketProb = [math]::Round($g.MarketProb * 100); confidence = [math]::Round($g.Confidence * 100)
         reasons = @($g.Reasons); warnings = @($g.Flags); manual = [bool]$g.Manual

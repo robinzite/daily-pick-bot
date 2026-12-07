@@ -2,7 +2,10 @@
   "discordWebhookUrl": "",
   "minOdds": 1.08,
   "maxOdds": 1.23,
-  "alwaysInclude": [],
+  "alwaysInclude": [
+    { "team": "Seattle Seahawks", "date": "2026-12-07" },
+    { "team": "Viborg FF", "date": "2026-12-07" }
+  ],
   "leagues": [
     { "name": "NFL",                "path": "football/nfl" },
     { "name": "NBA",                "path": "basketball/nba" },
@@ -14,6 +17,7 @@
     { "name": "Serie A",            "path": "soccer/ita.1" },
     { "name": "Bundesliga",         "path": "soccer/ger.1" },
     { "name": "Ligue 1",            "path": "soccer/fra.1" },
+    { "name": "Superligaen",        "path": "soccer/den.1" },
     { "name": "Eredivisie",         "path": "soccer/ned.1" },
     { "name": "Primeira Liga",      "path": "soccer/por.1" },
     { "name": "Belgian Pro League", "path": "soccer/bel.1" },
