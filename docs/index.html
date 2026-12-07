@@ -19,8 +19,16 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .layout { max-width: 1080px; margin: 0 auto; padding: 24px 16px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
-  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  .layout { max-width: 1440px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 24px; align-items: start;
+            grid-template-columns: 300px minmax(0, 1fr) 320px; grid-template-areas: "chat main side" "foot foot foot"; }
+  .layout > main { grid-area: main; } .layout > .side { grid-area: side; } .layout > .chat { grid-area: chat; }
+  .layout:has(.chat[hidden]) { grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "main side" "foot foot"; max-width: 1080px; }
+  @media (max-width: 1180px) {
+    .layout, .layout:has(.chat[hidden]) { grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "main side" "chat side" "foot foot"; }
+  }
+  @media (max-width: 860px) {
+    .layout, .layout:has(.chat[hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "chat" "side" "foot"; }
+  }
   h2 { font-size: .8rem; font-weight: 600; color: var(--muted); margin: 0 0 10px; letter-spacing: .06em; text-transform: uppercase; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
 
@@ -82,7 +90,7 @@
   .lost { background: var(--loss-soft); color: var(--loss); }
   .pending { background: var(--pending-soft); color: var(--pending); }
   /* login bar + votes */
-  .topbar { max-width: 1080px; margin: 0 auto; padding: 14px 16px 0; display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .85rem; }
+  .topbar { max-width: 1440px; margin: 0 auto; padding: 14px 16px 0; display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .85rem; }
   .topbar input { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); width: 130px; }
   .btn { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 600; }
@@ -99,39 +107,64 @@
   .linkish:hover { text-decoration: underline; }
   .person { background: var(--raised); border-radius: 10px; padding: 6px 10px; margin-bottom: 8px; }
 
-  /* chat */
-  .chat-list { max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-  .msg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; }
-  .msg .who { font-weight: 700; font-size: .9rem; }
-  .msg .who time { font-weight: 400; color: var(--muted); font-size: .75rem; margin-left: 6px; }
-  .msg .txt { grid-column: 1 / -1; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; }
-  .msg img { grid-column: 1 / -1; max-width: min(100%, 360px); max-height: 320px; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
-  .msg .del { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 0 4px; }
-  .chat-form { display: flex; flex-direction: column; gap: 8px; }
-  .chat-form textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); resize: vertical; min-height: 64px; }
-  .chat-form .row { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
-  .chat-form .row .err { color: var(--loss); font-size: .85rem; margin-right: auto; }
+  /* chat (left column) */
+  .chat { position: sticky; top: 16px; height: calc(100vh - 32px); display: flex; flex-direction: column;
+          background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px 12px; }
+  .chat[hidden] { display: none; }
+  @media (max-width: 1180px) { .chat { position: static; height: 520px; } }
+  .chat h2 { margin: 0 4px 8px; }
+  .chat-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 0 2px; }
+  .day-sep { text-align: center; font-size: .72rem; color: var(--muted); margin: 10px 0 4px; text-transform: capitalize; }
+  .msg { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 5px 6px; border-radius: 8px; font-size: .88rem; line-height: 1.4; }
+  .msg:hover { background: var(--raised); }
+  .msg .who { font-weight: 700; }
+  .msg .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg time { color: var(--muted); font-size: .7rem; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .msg .pic { grid-column: 1 / -1; margin-top: 4px; }
+  .msg img { max-width: 100%; max-height: 240px; border-radius: 8px; border: 1px solid var(--line); display: block; cursor: zoom-in; }
+  .msg .del { position: absolute; right: 2px; top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; font-size: .9rem; line-height: 1; padding: 2px 6px; display: none; }
+  .msg:hover .del, .msg .del:focus { display: block; }
+  .chat-login { margin: 10px 4px 0; }
+  .chat-form { position: relative; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .chat-box { display: flex; align-items: flex-end; gap: 2px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 4px 4px 4px 10px; }
+  .chat-box:focus-within { border-color: var(--accent); }
+  .chat-box textarea { flex: 1; min-width: 0; font: inherit; font-size: .9rem; border: 0; background: none; color: var(--text); resize: none; padding: 6px 0; outline: none; max-height: 140px; }
+  .icon { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 7px; border-radius: 8px; }
+  .icon:hover { color: var(--text); background: var(--card); }
+  .icon.send { color: var(--accent); }
+  .chat-form .err { color: var(--loss); font-size: .8rem; }
+  .chat-form .err:empty { display: none; }
+  .emoji-pop { position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px;
+               background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 5; }
+  .emoji-pop[hidden] { display: none; }
+  .emoji-pop button { background: none; border: 0; font-size: 1.25rem; padding: 4px 0; border-radius: 6px; cursor: pointer; }
+  .emoji-pop button:hover { background: var(--raised); }
   .chat-prev { position: relative; align-self: flex-start; }
   .chat-prev img { max-height: 120px; border-radius: 8px; border: 1px solid var(--line); display: block; }
   .chat-prev button { position: absolute; top: 4px; right: 4px; }
-  footer { grid-column: 1 / -1; font-size: .75rem; color: var(--muted); text-align: center; }
+  footer { grid-area: foot; grid-column: 1 / -1; font-size: .75rem; color: var(--muted); text-align: center; }
   footer a { color: var(--accent); }
 </style>
 </head>
 <body>
 <form class="topbar" id="login" autocomplete="on"></form>
 <div class="layout">
+  <aside class="chat" id="chat" hidden aria-label="Chat">
+    <h2>Chat</h2>
+    <div class="chat-list" id="chat-list" aria-live="polite"></div>
+    <div id="chat-input"></div>
+  </aside>
+
   <main>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-today" data-key="today" aria-selected="true">I dag<span class="count"></span><small></small></button>
       <button class="tab" role="tab" id="tab-tomorrow" data-key="tomorrow" aria-selected="false">I morgen<span class="count"></span><small></small></button>
       <button class="tab" role="tab" id="tab-rank" data-key="rank" aria-selected="false" hidden>Rangliste<span class="count"></span><small>Hvem rammer flest</small></button>
-      <button class="tab" role="tab" id="tab-chat" data-key="chat" aria-selected="false" hidden>Chat<span class="count"></span><small>Snak om dagens bets</small></button>
     </div>
     <div id="picks"><div class="card empty">Henter…</div></div>
   </main>
 
-  <aside>
+  <aside class="side">
     <h2>Rekord</h2>
     <div class="card" id="record"></div>
     <h2>Tidligere bets</h2>
@@ -253,8 +286,8 @@
   }
   function applyState(j) {
     auth = { on: true, user: j.user, votes: j.votes || {}, mine: j.mine || [] };
-    document.getElementById('tab-rank').hidden = document.getElementById('tab-chat').hidden = false;
-    renderLogin();
+    document.getElementById('tab-rank').hidden = false;
+    renderLogin(); renderChat();
     if (data) { renderPicks(); renderSide(); }
   }
   api('state').then(applyState).catch(() => {});   // no api.php (fx GitHub Pages): the page works without login
@@ -305,50 +338,63 @@
     if (n) { rankUser = rankUser === n.dataset.person ? null : n.dataset.person; renderRank(); }
   });
 
-  // ---------- Chat ----------
-  let chatOpen = false, chatMsgs = [], chatImg = null, chatDraft = '', chatTimer = null;
-  const stamp = iso => {
-    const d = new Date(iso), t = d.toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
-    return (d.toDateString() === new Date().toDateString() ? 'i dag' : d.toLocaleDateString('da-DK', { weekday: 'short', day: 'numeric', month: 'short' })) + ' ' + t;
-  };
-  function openChat() {
-    chatOpen = true;
-    const form = auth.user
+  // ---------- Chat (left column, visible on every tab) ----------
+  let chatMsgs = [], chatImg = null, chatDraft = '', chatTimer = null, chatUser, chatOn = false;
+  const EMOJI = '😀 😂 🤣 😅 😎 🤑 🤔 😬 😭 😡 🥳 🤯 🙏 👍 👎 👏 💪 🔥 💯 💰 💸 🎯 🍀 ✅ ❌ ⚽ 🏀 🏈 🏆 🚀 📈 📉 👀 🤝 ❤️ 💀'.split(' ');
+  const sameDay = (a, b) => a.toDateString() === b.toDateString();
+  function dayLabel(d) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    return sameDay(d, new Date()) ? 'I dag' : sameDay(d, y) ? 'I går' : d.toLocaleDateString('da-DK', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+  function renderChat() {   // the input part; only redrawn when the login changes, so typing is never lost
+    chatOn = true;
+    document.getElementById('chat').hidden = false;
+    if (chatUser === auth.user) return;
+    chatUser = auth.user;
+    document.getElementById('chat-input').innerHTML = auth.user
       ? `<form class="chat-form" id="chat-form">
            <div id="chat-prev"></div>
-           <textarea id="chat-text" maxlength="1000" placeholder="Skriv en besked… Indsæt billeder med Ctrl+V. Enter sender, Shift+Enter giver ny linje."></textarea>
-           <div class="row"><span class="err" id="chat-err"></span>
-             <label class="btn">Billede<input type="file" accept="image/*" id="chat-file" hidden></label>
-             <button class="btn primary">Send</button></div>
+           <div class="emoji-pop" id="emoji-pop" hidden>${EMOJI.map(e => `<button type="button" data-emoji="${e}">${e}</button>`).join('')}</div>
+           <div class="chat-box">
+             <textarea id="chat-text" rows="1" maxlength="1000" placeholder="Skriv en besked…" aria-label="Besked"></textarea>
+             <button type="button" class="icon" id="emoji-btn" title="Emojis" aria-label="Emojis">☺</button>
+             <label class="icon" title="Billede (eller indsæt med Ctrl+V)" aria-label="Billede">🖼<input type="file" accept="image/*" id="chat-file" hidden></label>
+             <button class="icon send" title="Send" aria-label="Send">➤</button>
+           </div>
+           <div class="err" id="chat-err"></div>
          </form>`
-      : '<p class="meta" style="margin:0">Log ind øverst for at skrive i chatten.</p>';
-    document.getElementById('picks').innerHTML = `<div class="card"><div class="chat-list" id="chat-list"></div></div><div class="card">${form}</div>`;
+      : '<p class="meta chat-login">Log ind øverst for at skrive.</p>';
     const ta = document.getElementById('chat-text');
-    if (ta) { ta.value = chatDraft; ta.addEventListener('input', () => chatDraft = ta.value); }
-    drawMsgs(true); showPreview(); loadChat();
+    if (ta) { ta.value = chatDraft; ta.addEventListener('input', () => { chatDraft = ta.value; grow(ta); }); }
+    showPreview(); drawMsgs(true); loadChat();
   }
+  const grow = ta => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; };
   function drawMsgs(toBottom) {
     const el = document.getElementById('chat-list');
-    if (!el) return;
     const near = toBottom || el.scrollHeight - el.scrollTop - el.clientHeight < 80;
-    el.innerHTML = chatMsgs.length ? chatMsgs.map(m => `<div class="msg">
-        <div class="who">${esc(m.user)}<time datetime="${esc(m.ts)}" title="${esc(new Date(m.ts).toLocaleString('da-DK'))}">${esc(stamp(m.ts))}</time></div>
-        ${auth.user && (auth.user === m.user || auth.admin) ? `<button class="del" type="button" data-unsay="${m.id}" title="Slet besked">×</button>` : '<span></span>'}
-        ${m.text ? `<div class="txt">${esc(m.text)}</div>` : ''}
-        ${m.img && /^chat-img\/[a-f0-9]+\.(jpg|png|webp)$/.test(m.img) ? `<a href="${m.img}" target="_blank" rel="noopener"><img src="${m.img}" alt="Billede fra ${esc(m.user)}" loading="lazy"></a>` : ''}
-      </div>`).join('') : '<span class="empty">Ingen beskeder endnu. Skriv den første!</span>';
+    let last = null;
+    el.innerHTML = chatMsgs.length ? chatMsgs.map(m => {
+      const d = new Date(m.ts), sep = !last || !sameDay(d, last) ? `<div class="day-sep">${esc(dayLabel(d))}</div>` : '';
+      last = d;
+      const canDel = auth.user && (auth.user === m.user || auth.admin);
+      return `${sep}<div class="msg">
+        <span class="txt"><b class="who">${esc(m.user)}:</b> ${esc(m.text)}</span>
+        <time datetime="${esc(m.ts)}" title="${esc(d.toLocaleString('da-DK'))}">${esc(d.toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' }))}</time>
+        ${m.img && /^chat-img\/[a-f0-9]+\.(jpg|png|webp)$/.test(m.img) ? `<a class="pic" href="${m.img}" target="_blank" rel="noopener"><img src="${m.img}" alt="Billede fra ${esc(m.user)}" loading="lazy"></a>` : ''}
+        ${canDel ? `<button class="del" type="button" data-unsay="${m.id}" title="Slet besked" aria-label="Slet besked">×</button>` : ''}
+      </div>`;
+    }).join('') : '<span class="empty">Ingen beskeder endnu. Skriv den første!</span>';
     if (near) el.scrollTop = el.scrollHeight;
   }
   function gotChat(j) {
     auth.admin = j.admin;
     const changed = JSON.stringify(j.messages) !== JSON.stringify(chatMsgs);
     chatMsgs = j.messages;
-    document.querySelector('#tab-chat .count').textContent = chatMsgs.length ? chatMsgs.length + ' beskeder' : '';
     if (changed) drawMsgs(false);
   }
   function loadChat() {
     clearTimeout(chatTimer);
-    api('chat').then(gotChat).catch(() => {}).finally(() => { chatTimer = setTimeout(loadChat, chatOpen && !document.hidden ? 5000 : 30000); });
+    api('chat').then(gotChat).catch(() => {}).finally(() => { chatTimer = setTimeout(loadChat, document.hidden ? 30000 : 5000); });
   }
   // shrink pictures in the browser before sending (max 1600 px, JPEG), so uploads stay small
   function readImage(file) {
@@ -373,35 +419,45 @@
     readImage(file).then(d => { chatImg = d; showPreview(); }).catch(err => document.getElementById('chat-err').textContent = err.message);
   }
   document.addEventListener('paste', e => {
-    if (!chatOpen || !auth.user) return;
-    const item = [...(e.clipboardData || {}).items || []].find(i => i.type.startsWith('image/'));
+    if (!auth.user || !document.getElementById('chat-text')) return;
+    const item = [...((e.clipboardData || {}).items || [])].find(i => i.type.startsWith('image/'));
     if (item) { e.preventDefault(); setImage(item.getAsFile()); }
   });
   document.addEventListener('change', e => { if (e.target.id === 'chat-file') { setImage(e.target.files[0]); e.target.value = ''; } });
   document.addEventListener('keydown', e => {
     if (e.target.id === 'chat-text' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); }
+    if (e.key === 'Escape') { const p = document.getElementById('emoji-pop'); if (p) p.hidden = true; }
   });
   document.addEventListener('submit', e => {
     if (e.target.id !== 'chat-form') return;
     e.preventDefault();
-    const btn = e.target.querySelector('.primary'), err = document.getElementById('chat-err');
+    const btn = e.target.querySelector('.send'), err = document.getElementById('chat-err'), ta = document.getElementById('chat-text');
     btn.disabled = true; err.textContent = '';
     api('say', { text: chatDraft, img: chatImg }).then(j => {
-      chatDraft = ''; chatImg = null; document.getElementById('chat-text').value = ''; showPreview(); gotChat(j); drawMsgs(true);
+      chatDraft = ''; chatImg = null; ta.value = ''; grow(ta); showPreview(); gotChat(j); drawMsgs(true);
+      document.getElementById('emoji-pop').hidden = true;
     }).catch(x => err.textContent = x.message).finally(() => btn.disabled = false);
   });
   document.addEventListener('click', e => {
     if (e.target.id === 'chat-noimg') { chatImg = null; showPreview(); }
+    const pop = document.getElementById('emoji-pop');
+    if (pop && e.target.id === 'emoji-btn') pop.hidden = !pop.hidden;
+    else if (pop && !e.target.closest('#emoji-pop')) pop.hidden = true;
+    const em = e.target.closest('[data-emoji]');
+    if (em) {   // insert at the cursor
+      const ta = document.getElementById('chat-text'), s = ta.selectionStart ?? ta.value.length, t = ta.selectionEnd ?? s;
+      ta.value = ta.value.slice(0, s) + em.dataset.emoji + ta.value.slice(t);
+      ta.selectionStart = ta.selectionEnd = s + em.dataset.emoji.length;
+      chatDraft = ta.value; ta.focus();
+    }
     const d = e.target.closest('[data-unsay]');
     if (d && confirm('Slet beskeden?')) api('unsay', { id: Number(d.dataset.unsay) }).then(gotChat).catch(x => alert(x.message));
   });
-  document.addEventListener('visibilitychange', () => { if (chatOpen && !document.hidden) loadChat(); });
+  document.addEventListener('visibilitychange', () => { if (chatOn && !document.hidden) loadChat(); });
 
   function renderPicks() {
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.key === current));
-    if (current === 'rank') { chatOpen = false; return renderRank(); }
-    if (current === 'chat') return openChat();
-    chatOpen = false;
+    if (current === 'rank') return renderRank();
     const d = data.days.find(x => x.key === current);
     d.picks.forEach(p => p.key = d.date + '|' + p.pick);
     document.getElementById('picks').innerHTML = d.picks.length
