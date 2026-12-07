@@ -2,7 +2,7 @@
   "discordWebhookUrl": "",
   "minOdds": 1.08,
   "maxOdds": 1.23,
-  "alwaysInclude": [ "Seattle Seahawks" ],
+  "alwaysInclude": [],
   "leagues": [
     { "name": "NFL",                "path": "football/nfl" },
     { "name": "NBA",                "path": "basketball/nba" },
