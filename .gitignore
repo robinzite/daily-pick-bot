@@ -2,3 +2,5 @@
 config.json
 _users.php
 _votes.php
+_chat.php
+docs/chat-img/

@@ -35,8 +35,23 @@ function state(): never {
     out(['user' => me(), 'votes' => (object)$votes, 'mine' => $mine]);
 }
 
+// ---------- chat ----------
+$CHAT = __DIR__ . '/_chat.php';
+$IMG_DIR = __DIR__ . '/chat-img';
+const CHAT_KEEP = 300;   // newest messages kept; older ones (and their pictures) are deleted
+const ADMIN = 'Robin';   // may delete any message
+function chat_out(int $since = 0): never {
+    global $CHAT;
+    $msgs = array_values(array_filter(load($CHAT), fn($m) => $m['id'] > $since));
+    out(['user' => me(), 'admin' => me() === ADMIN, 'messages' => $msgs]);
+}
+
 $a = $_GET['a'] ?? '';
-if ($_SERVER['REQUEST_METHOD'] === 'GET') { if ($a === 'state') state(); fail('Ukendt handling'); }
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    if ($a === 'state') state();
+    if ($a === 'chat') chat_out((int)($_GET['since'] ?? 0));
+    fail('Ukendt handling');
+}
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('Kun GET/POST', 405);
 
 // Only accept JSON POSTs from this site (blocks simple cross-site form posts).
@@ -83,6 +98,57 @@ if ($a === 'vote') {
     flock($fh, LOCK_UN);
     fclose($fh);
     state();
+}
+
+if ($a === 'say') {
+    if (me() === null) fail('Log ind for at skrive', 401);
+    if (time() - ($_SESSION['last_say'] ?? 0) < 2) fail('Vent lige et øjeblik', 429);
+    $text = trim((string)($in['text'] ?? ''));
+    if (mb_strlen($text) > 1000) fail('Beskeden er for lang (max 1000 tegn)');
+    $img = null;
+    if (!empty($in['img'])) {
+        // the page sends a downscaled picture as a data URL; check it really is a picture before saving it
+        if (!preg_match('#^data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$#', (string)$in['img'], $m)) fail('Ukendt billedformat');
+        $bin = base64_decode($m[2], true);
+        if ($bin === false || strlen($bin) > 2_500_000) fail('Billedet er for stort');
+        $info = @getimagesizefromstring($bin);
+        $ext = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'][$info[2] ?? 0] ?? null;
+        if ($ext === null) fail('Filen er ikke et billede');
+        if (!is_dir($IMG_DIR)) mkdir($IMG_DIR, 0755);
+        $img = 'chat-img/' . bin2hex(random_bytes(12)) . '.' . $ext;
+        file_put_contents(__DIR__ . '/' . $img, $bin);
+    }
+    if ($text === '' && $img === null) fail('Skriv en besked eller indsæt et billede');
+    $fh = fopen(__FILE__, 'r');
+    flock($fh, LOCK_EX);
+    $msgs = load($CHAT);
+    $id = $msgs ? end($msgs)['id'] + 1 : 1;
+    $msgs[] = ['id' => $id, 'user' => me(), 'text' => $text, 'img' => $img, 'ts' => date('c')];
+    while (count($msgs) > CHAT_KEEP) { $old = array_shift($msgs); if (!empty($old['img'])) @unlink(__DIR__ . '/' . $old['img']); }
+    save($CHAT, $msgs);
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    $_SESSION['last_say'] = time();
+    chat_out();
+}
+
+if ($a === 'unsay') {
+    if (me() === null) fail('Log ind først', 401);
+    $id = (int)($in['id'] ?? 0);
+    $fh = fopen(__FILE__, 'r');
+    flock($fh, LOCK_EX);
+    $msgs = load($CHAT);
+    foreach ($msgs as $i => $m) {
+        if ($m['id'] !== $id) continue;
+        if ($m['user'] !== me() && me() !== ADMIN) fail('Du kan kun slette dine egne beskeder', 403);
+        if (!empty($m['img'])) @unlink(__DIR__ . '/' . $m['img']);
+        array_splice($msgs, $i, 1);
+        save($CHAT, $msgs);
+        break;
+    }
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    chat_out();
 }
 
 fail('Ukendt handling');

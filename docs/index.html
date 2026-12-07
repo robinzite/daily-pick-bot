@@ -92,6 +92,28 @@
   .vote .btn { padding: 3px 10px; font-size: .8rem; }
   .vote .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
   .hrow .vote { grid-column: 2 / -1; margin-top: 0; }
+  /* rangliste */
+  .rank-row { border-top: 1px solid var(--line); padding: 10px 0; }
+  .rank-row .pct { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+  .linkish { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; text-align: left; }
+  .linkish:hover { text-decoration: underline; }
+  .person { background: var(--raised); border-radius: 10px; padding: 6px 10px; margin-bottom: 8px; }
+
+  /* chat */
+  .chat-list { max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .msg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; }
+  .msg .who { font-weight: 700; font-size: .9rem; }
+  .msg .who time { font-weight: 400; color: var(--muted); font-size: .75rem; margin-left: 6px; }
+  .msg .txt { grid-column: 1 / -1; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; }
+  .msg img { grid-column: 1 / -1; max-width: min(100%, 360px); max-height: 320px; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
+  .msg .del { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 0 4px; }
+  .chat-form { display: flex; flex-direction: column; gap: 8px; }
+  .chat-form textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); resize: vertical; min-height: 64px; }
+  .chat-form .row { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+  .chat-form .row .err { color: var(--loss); font-size: .85rem; margin-right: auto; }
+  .chat-prev { position: relative; align-self: flex-start; }
+  .chat-prev img { max-height: 120px; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .chat-prev button { position: absolute; top: 4px; right: 4px; }
   footer { grid-column: 1 / -1; font-size: .75rem; color: var(--muted); text-align: center; }
   footer a { color: var(--accent); }
 </style>
@@ -103,6 +125,8 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-today" data-key="today" aria-selected="true">I dag<span class="count"></span><small></small></button>
       <button class="tab" role="tab" id="tab-tomorrow" data-key="tomorrow" aria-selected="false">I morgen<span class="count"></span><small></small></button>
+      <button class="tab" role="tab" id="tab-rank" data-key="rank" aria-selected="false" hidden>Rangliste<span class="count"></span><small>Hvem rammer flest</small></button>
+      <button class="tab" role="tab" id="tab-chat" data-key="chat" aria-selected="false" hidden>Chat<span class="count"></span><small>Snak om dagens bets</small></button>
     </div>
     <div id="picks"><div class="card empty">Henter…</div></div>
   </main>
@@ -229,6 +253,7 @@
   }
   function applyState(j) {
     auth = { on: true, user: j.user, votes: j.votes || {}, mine: j.mine || [] };
+    document.getElementById('tab-rank').hidden = document.getElementById('tab-chat').hidden = false;
     renderLogin();
     if (data) { renderPicks(); renderSide(); }
   }
@@ -244,8 +269,139 @@
     if (b) { b.disabled = true; api('vote', { key: b.dataset.vote, on: b.getAttribute('aria-pressed') !== 'true' }).then(applyState).catch(err => { b.disabled = false; renderLogin(err.message); }); }
   });
 
+  // ---------- "Rangliste": who has hit the most of the bets they chose ----------
+  let rankUser = null;
+  function betIndex() {   // "date|pick" -> { date, pick, match, odds, result }
+    const idx = {};
+    const add = (date, pick, match, odds, result) => idx[date + '|' + pick] = { date, pick, match, odds, result };
+    data.history.forEach(h => h.picks.forEach(p => add(h.date, p.pick, p.match, p.odds, p.result)));
+    data.days.forEach(d => d.picks.forEach(p => { if (!idx[d.date + '|' + p.pick]) add(d.date, p.pick, p.match, p.odds, 'pending'); }));
+    mine.forEach(b => add(b.date, b.bet, b.match + (b.score ? ' · ' + b.score : ''), Number(b.odds), b.result));
+    return idx;
+  }
+  function renderRank() {
+    const idx = betIndex(), people = {};
+    Object.entries(auth.votes).forEach(([key, names]) => names.forEach(n => {
+      const p = people[n] = people[n] || { name: n, won: 0, lost: 0, pending: 0, units: 0, bets: [] };
+      const b = idx[key] || { date: key.split('|')[0], pick: key.split('|').slice(1).join('|'), match: '', odds: 0, result: 'pending' };
+      p.bets.push(b);
+      if (b.result === 'won') { p.won++; p.units += b.odds - 1; } else if (b.result === 'lost') { p.lost++; p.units -= 1; } else p.pending++;
+    }));
+    const pct = p => p.won + p.lost ? Math.round(p.won / (p.won + p.lost) * 100) : null;
+    const list = Object.values(people).sort((a, b) => b.won - a.won || (pct(b) ?? -1) - (pct(a) ?? -1) || a.name.localeCompare(b.name));
+    if (!list.length) { document.getElementById('picks').innerHTML = '<div class="card empty">Ingen har valgt bets endnu. Log ind og tryk Vælg på et bet.</div>'; return; }
+    const rows = list.map((p, i) => `
+      <div class="hrow rank-row${rankUser === p.name ? ' open' : ''}"><span class="r">${i + 1}.</span>
+        <span><button class="linkish" type="button" data-person="${esc(p.name)}">${esc(p.name)}</button>
+          <div class="m">${p.won + p.lost + p.pending} valgt${p.pending ? ' · ' + p.pending + ' afventer' : ''} · ${units(Math.round(p.units * 100) / 100)} units</div></span>
+        <span class="o"><b>${p.won}</b>V · ${p.lost}T</span><span class="pct">${pct(p) == null ? '–' : pct(p) + '%'}</span></div>
+      ${rankUser === p.name ? `<div class="person">${[...p.bets].sort((a, b) => b.date.localeCompare(a.date)).map(b => `
+        <div class="hrow"><span class="r">${+b.date.slice(8)}/${+b.date.slice(5, 7)}</span><span>${esc(b.pick)}<div class="m">${esc(b.match)}</div></span>
+          <span class="o">${b.odds ? b.odds.toFixed(2) : ''}</span>${tag(b.result)}</div>`).join('')}</div>` : ''}`).join('');
+    document.getElementById('picks').innerHTML = `<div class="card"><p class="record-label">Rangeret efter flest ramte bets, derefter hitrate. Tryk på et navn for at se personens valg.</p>${rows}</div>`;
+  }
+  document.addEventListener('click', e => {
+    const n = e.target.closest('[data-person]');
+    if (n) { rankUser = rankUser === n.dataset.person ? null : n.dataset.person; renderRank(); }
+  });
+
+  // ---------- Chat ----------
+  let chatOpen = false, chatMsgs = [], chatImg = null, chatDraft = '', chatTimer = null;
+  const stamp = iso => {
+    const d = new Date(iso), t = d.toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
+    return (d.toDateString() === new Date().toDateString() ? 'i dag' : d.toLocaleDateString('da-DK', { weekday: 'short', day: 'numeric', month: 'short' })) + ' ' + t;
+  };
+  function openChat() {
+    chatOpen = true;
+    const form = auth.user
+      ? `<form class="chat-form" id="chat-form">
+           <div id="chat-prev"></div>
+           <textarea id="chat-text" maxlength="1000" placeholder="Skriv en besked… Indsæt billeder med Ctrl+V. Enter sender, Shift+Enter giver ny linje."></textarea>
+           <div class="row"><span class="err" id="chat-err"></span>
+             <label class="btn">Billede<input type="file" accept="image/*" id="chat-file" hidden></label>
+             <button class="btn primary">Send</button></div>
+         </form>`
+      : '<p class="meta" style="margin:0">Log ind øverst for at skrive i chatten.</p>';
+    document.getElementById('picks').innerHTML = `<div class="card"><div class="chat-list" id="chat-list"></div></div><div class="card">${form}</div>`;
+    const ta = document.getElementById('chat-text');
+    if (ta) { ta.value = chatDraft; ta.addEventListener('input', () => chatDraft = ta.value); }
+    drawMsgs(true); showPreview(); loadChat();
+  }
+  function drawMsgs(toBottom) {
+    const el = document.getElementById('chat-list');
+    if (!el) return;
+    const near = toBottom || el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+    el.innerHTML = chatMsgs.length ? chatMsgs.map(m => `<div class="msg">
+        <div class="who">${esc(m.user)}<time datetime="${esc(m.ts)}" title="${esc(new Date(m.ts).toLocaleString('da-DK'))}">${esc(stamp(m.ts))}</time></div>
+        ${auth.user && (auth.user === m.user || auth.admin) ? `<button class="del" type="button" data-unsay="${m.id}" title="Slet besked">×</button>` : '<span></span>'}
+        ${m.text ? `<div class="txt">${esc(m.text)}</div>` : ''}
+        ${m.img && /^chat-img\/[a-f0-9]+\.(jpg|png|webp)$/.test(m.img) ? `<a href="${m.img}" target="_blank" rel="noopener"><img src="${m.img}" alt="Billede fra ${esc(m.user)}" loading="lazy"></a>` : ''}
+      </div>`).join('') : '<span class="empty">Ingen beskeder endnu. Skriv den første!</span>';
+    if (near) el.scrollTop = el.scrollHeight;
+  }
+  function gotChat(j) {
+    auth.admin = j.admin;
+    const changed = JSON.stringify(j.messages) !== JSON.stringify(chatMsgs);
+    chatMsgs = j.messages;
+    document.querySelector('#tab-chat .count').textContent = chatMsgs.length ? chatMsgs.length + ' beskeder' : '';
+    if (changed) drawMsgs(false);
+  }
+  function loadChat() {
+    clearTimeout(chatTimer);
+    api('chat').then(gotChat).catch(() => {}).finally(() => { chatTimer = setTimeout(loadChat, chatOpen && !document.hidden ? 5000 : 30000); });
+  }
+  // shrink pictures in the browser before sending (max 1600 px, JPEG), so uploads stay small
+  function readImage(file) {
+    return new Promise((ok, bad) => {
+      if (!file || !file.type.startsWith('image/')) return bad(new Error('Det er ikke et billede'));
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const s = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); bad(new Error('Kunne ikke læse billedet')); };
+      img.src = url;
+    });
+  }
+  function showPreview() {
+    const el = document.getElementById('chat-prev');
+    if (el) el.innerHTML = chatImg ? `<div class="chat-prev"><img src="${chatImg}" alt="Billede der sendes"><button class="btn" type="button" id="chat-noimg">Fjern</button></div>` : '';
+  }
+  function setImage(file) {
+    readImage(file).then(d => { chatImg = d; showPreview(); }).catch(err => document.getElementById('chat-err').textContent = err.message);
+  }
+  document.addEventListener('paste', e => {
+    if (!chatOpen || !auth.user) return;
+    const item = [...(e.clipboardData || {}).items || []].find(i => i.type.startsWith('image/'));
+    if (item) { e.preventDefault(); setImage(item.getAsFile()); }
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'chat-file') { setImage(e.target.files[0]); e.target.value = ''; } });
+  document.addEventListener('keydown', e => {
+    if (e.target.id === 'chat-text' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); }
+  });
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'chat-form') return;
+    e.preventDefault();
+    const btn = e.target.querySelector('.primary'), err = document.getElementById('chat-err');
+    btn.disabled = true; err.textContent = '';
+    api('say', { text: chatDraft, img: chatImg }).then(j => {
+      chatDraft = ''; chatImg = null; document.getElementById('chat-text').value = ''; showPreview(); gotChat(j); drawMsgs(true);
+    }).catch(x => err.textContent = x.message).finally(() => btn.disabled = false);
+  });
+  document.addEventListener('click', e => {
+    if (e.target.id === 'chat-noimg') { chatImg = null; showPreview(); }
+    const d = e.target.closest('[data-unsay]');
+    if (d && confirm('Slet beskeden?')) api('unsay', { id: Number(d.dataset.unsay) }).then(gotChat).catch(x => alert(x.message));
+  });
+  document.addEventListener('visibilitychange', () => { if (chatOpen && !document.hidden) loadChat(); });
+
   function renderPicks() {
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.key === current));
+    if (current === 'rank') { chatOpen = false; return renderRank(); }
+    if (current === 'chat') return openChat();
+    chatOpen = false;
     const d = data.days.find(x => x.key === current);
     d.picks.forEach(p => p.key = d.date + '|' + p.pick);
     document.getElementById('picks').innerHTML = d.picks.length
@@ -258,11 +414,7 @@
     const r = data.record;
     const block = (label, x) => `<p class="record-label">${label}</p><div class="record">
       <div><b>${x.won}</b>Vundet</div><div><b>${x.lost}</b>Tabt</div><div><b>${units(x.units)}</b>Units</div></div>`;
-    const done = mine.filter(b => b.result === 'won' || b.result === 'lost');
-    const own = { won: done.filter(b => b.result === 'won').length, lost: done.filter(b => b.result === 'lost').length,
-      units: Math.round(done.reduce((s, b) => s + (b.result === 'won' ? b.odds - 1 : -1), 0) * 100) / 100 };
-    document.getElementById('record').innerHTML = block('Bottens picks (1 unit pr. bet)', r.all) + block('Kun #1-picks', r.top) +
-      (mine.length ? block('Robins egne bets (udvalg)', own) : '');
+    document.getElementById('record').innerHTML = block('Bottens picks (1 unit pr. bet)', r.all) + block('Kun #1-picks', r.top);
 
     const todayDate = data.days[0].date;
     const byDate = {};
