@@ -1,0 +1,30 @@
+name: Daily pick
+
+on:
+  schedule:
+    - cron: '0 10 * * *'   # 10:00 UTC = 11:00 dansk vintertid (12:00 sommertid)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Copenhagen
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run bot
+        shell: pwsh
+        run: ./daily-pick.ps1
+
+      - name: Save picks and website data
+        run: |
+          git config user.name  "daily-pick-bot"
+          git config user.email "daily-pick-bot@users.noreply.github.com"
+          git add picks.csv docs/pick.json 2>/dev/null || git add docs/pick.json
+          git diff --cached --quiet || git commit -m "Daily pick $(date +%F)"
+          git push
