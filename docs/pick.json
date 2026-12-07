@@ -1,0 +1,106 @@
+{
+    "updated":  "2026-12-07T16:55:31Z",
+    "minOdds":  1.08,
+    "maxOdds":  1.23,
+    "days":  [
+                 {
+                     "key":  "today",
+                     "date":  "2026-12-07",
+                     "picks":  [
+                                   {
+                                       "rank":  1,
+                                       "league":  "NFL",
+                                       "match":  "Dallas Cowboys at Seattle Seahawks",
+                                       "start":  "2026-12-08T01:15:00Z",
+                                       "pick":  "Seattle Seahawks",
+                                       "odds":  1.37,
+                                       "provider":  "DraftKings",
+                                       "marketProb":  70,
+                                       "confidence":  72,
+                                       "reasons":  [
+                                                       "Form (seneste 5): Seahawks WLWWL mod Cowboys LWLWL",
+                                                       "Seahawks hjemme: 4-2, Cowboys ude: 3-2",
+                                                       "Seahawks: 6 mindre fravær, ingen nøglespillere"
+                                                   ],
+                                       "warnings":  [
+
+                                                    ],
+                                       "manual":  true
+                                   }
+                               ]
+                 },
+                 {
+                     "key":  "tomorrow",
+                     "date":  "2026-12-08",
+                     "picks":  [
+                                   {
+                                       "rank":  1,
+                                       "league":  "Champions League",
+                                       "match":  "Slavia Prague at Bayern Munich",
+                                       "start":  "2026-12-08T20:00:00Z",
+                                       "pick":  "Bayern Munich",
+                                       "odds":  1.14,
+                                       "provider":  "DraftKings",
+                                       "marketProb":  84,
+                                       "confidence":  86,
+                                       "reasons":  [
+                                                       "Form (seneste 5): Bayern WWDLD mod Slavia Prague LLDLL",
+                                                       "Bayern spiller hjemme",
+                                                       "Bayern: 1 mindre fravær, ingen nøglespillere"
+                                                   ],
+                                       "warnings":  [
+
+                                                    ],
+                                       "manual":  false
+                                   },
+                                   {
+                                       "rank":  2,
+                                       "league":  "Champions League",
+                                       "match":  "Sabah FK at Villarreal",
+                                       "start":  "2026-12-08T17:45:00Z",
+                                       "pick":  "Villarreal",
+                                       "odds":  1.17,
+                                       "provider":  "DraftKings",
+                                       "marketProb":  81,
+                                       "confidence":  84,
+                                       "reasons":  [
+                                                       "Form (seneste 5): Villarreal WWWWL mod Sabah LLLWL",
+                                                       "Villarreal spiller hjemme",
+                                                       "Villarreal: 1 mindre fravær, ingen nøglespillere"
+                                                   ],
+                                       "warnings":  [
+
+                                                    ],
+                                       "manual":  false
+                                   }
+                               ]
+                 }
+             ],
+    "record":  {
+                   "all":  {
+                               "won":  0,
+                               "lost":  0,
+                               "units":  0
+                           },
+                   "top":  {
+                               "won":  0,
+                               "lost":  0,
+                               "units":  0
+                           }
+               },
+    "history":  [
+                    {
+                        "date":  "2026-12-07",
+                        "picks":  [
+                                      {
+                                          "rank":  1,
+                                          "league":  "NFL",
+                                          "match":  "Dallas Cowboys at Seattle Seahawks",
+                                          "pick":  "Seattle Seahawks",
+                                          "odds":  1.37,
+                                          "result":  "pending"
+                                      }
+                                  ]
+                    }
+                ]
+}

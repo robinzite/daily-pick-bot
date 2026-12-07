@@ -1,0 +1,28 @@
+{
+  "discordWebhookUrl": "",
+  "minOdds": 1.08,
+  "maxOdds": 1.23,
+  "alwaysInclude": [ "Seattle Seahawks" ],
+  "leagues": [
+    { "name": "NFL",                "path": "football/nfl" },
+    { "name": "NBA",                "path": "basketball/nba" },
+    { "name": "Premier League",     "path": "soccer/eng.1" },
+    { "name": "Championship",       "path": "soccer/eng.2" },
+    { "name": "FA Cup",             "path": "soccer/eng.fa" },
+    { "name": "LaLiga",             "path": "soccer/esp.1" },
+    { "name": "Copa del Rey",       "path": "soccer/esp.copa_del_rey" },
+    { "name": "Serie A",            "path": "soccer/ita.1" },
+    { "name": "Bundesliga",         "path": "soccer/ger.1" },
+    { "name": "Ligue 1",            "path": "soccer/fra.1" },
+    { "name": "Eredivisie",         "path": "soccer/ned.1" },
+    { "name": "Primeira Liga",      "path": "soccer/por.1" },
+    { "name": "Belgian Pro League", "path": "soccer/bel.1" },
+    { "name": "Scottish Prem",      "path": "soccer/sco.1" },
+    { "name": "Super Lig",          "path": "soccer/tur.1" },
+    { "name": "Saudi Pro League",   "path": "soccer/ksa.1" },
+    { "name": "MLS",                "path": "soccer/usa.1" },
+    { "name": "Champions League",   "path": "soccer/uefa.champions" },
+    { "name": "Europa League",      "path": "soccer/uefa.europa" },
+    { "name": "Conference League",  "path": "soccer/uefa.europa.conf" }
+  ]
+}

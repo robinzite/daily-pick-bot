@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagens Picks</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #14171c; --muted: #5d6673; --line: #e3e6eb; --raised: #eef0f3;
+    --accent: #1f7a4d; --accent-soft: #e6f3ec; --loss: #b3261e; --loss-soft: #fbeae9; --pending: #8a6d1f; --pending-soft: #f8f1de;
+    --warn: #9a5b00; --warn-soft: #fdf0dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #181b21; --text: #eef0f3; --muted: #9aa3ae; --line: #2a2f37; --raised: #20242b;
+      --accent: #4cc38a; --accent-soft: #15291f; --loss: #f2867e; --loss-soft: #33191a; --pending: #e0c062; --pending-soft: #2e2714;
+      --warn: #f0b45a; --warn-soft: #2f2311;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .layout { max-width: 1080px; margin: 0 auto; padding: 24px 16px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  h2 { font-size: .8rem; font-weight: 600; color: var(--muted); margin: 0 0 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+
+  /* tabs */
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .tab { flex: 1; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 10px; padding: 10px 12px;
+         font: inherit; cursor: pointer; text-align: left; }
+  .tab small { display: block; color: var(--muted); font-size: .78rem; }
+  .tab[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .tab .count { float: right; font-size: .8rem; color: var(--muted); }
+
+  /* pick cards */
+  .pick { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; }
+  .rank { width: 40px; height: 40px; border-radius: 10px; background: var(--raised); display: grid; place-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pick.top .rank { background: var(--accent); color: var(--card); }
+  .team { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+  .pick.top .team { font-size: 1.35rem; }
+  .meta { color: var(--muted); font-size: .85rem; }
+  .odds { font-size: 1.35rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; text-align: right; }
+  .odds small { display: block; font-size: .75rem; font-weight: 500; color: var(--muted); }
+  .details { grid-column: 2 / -1; margin-top: 8px; }
+  .bar { position: relative; height: 6px; background: var(--raised); border-radius: 3px; margin: 4px 0 2px; }
+  .bar span { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
+  .probs { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+  ul.reasons { margin: 10px 0 0; padding-left: 18px; font-size: .9rem; }
+  ul.reasons li { margin: 2px 0; }
+  .warn { margin-top: 8px; font-size: .85rem; background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 6px 10px; }
+  details.more summary { cursor: pointer; color: var(--muted); font-size: .85rem; margin-top: 8px; list-style: none; }
+  details.more summary::before { content: '+ '; }
+  details.more[open] summary::before { content: '– '; }
+  .empty { color: var(--muted); }
+
+  /* sidebar */
+  .record { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 4px; }
+  .record div { font-size: .75rem; color: var(--muted); }
+  .record b { display: block; font-size: 1.25rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  .record-label { font-size: .8rem; color: var(--muted); margin: 0 0 8px; }
+  .record + .record-label { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .hist details { border-top: 1px solid var(--line); }
+  .hist details:first-child { border-top: 0; }
+  .hist summary { cursor: pointer; padding: 10px 0; display: flex; justify-content: space-between; gap: 8px; list-style: none; font-weight: 600; }
+  .hist summary .sum { font-weight: 500; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hrow { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; font-size: .85rem; padding: 4px 0 8px; }
+  .hrow .r { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hrow .m { color: var(--muted); font-size: .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hrow .o { font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+  .won { background: var(--accent-soft); color: var(--accent); }
+  .lost { background: var(--loss-soft); color: var(--loss); }
+  .pending { background: var(--pending-soft); color: var(--pending); }
+  footer { grid-column: 1 / -1; font-size: .75rem; color: var(--muted); text-align: center; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="layout">
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-today" data-key="today" aria-selected="true">I dag<span class="count"></span><small></small></button>
+      <button class="tab" role="tab" id="tab-tomorrow" data-key="tomorrow" aria-selected="false">I morgen<span class="count"></span><small></small></button>
+    </div>
+    <div id="picks"><div class="card empty">Henter…</div></div>
+  </main>
+
+  <aside>
+    <h2>Rekord</h2>
+    <div class="card" id="record"></div>
+    <h2>Tidligere bets</h2>
+    <div class="card hist" id="history"></div>
+  </aside>
+
+  <footer id="updated"></footer>
+  <footer>Ingen bet er sikkert. Spil kun for beløb, du har råd til at tabe. 18+ · Hjælp: <a href="https://www.stopspillet.dk" target="_blank" rel="noopener">StopSpillet.dk</a></footer>
+</div>
+<script>
+  // Hvor dagens data hentes fra. På one.com: skift DIT-BRUGERNAVN ud med dit GitHub-brugernavn.
+  // Bruges siden direkte fra GitHub Pages, kan linjen blive stående - så bruges pick.json ved siden af.
+  const DATA_URL = location.hostname.endsWith('github.io') || location.hostname === 'localhost'
+    ? 'pick.json'
+    : 'https://raw.githubusercontent.com/DIT-BRUGERNAVN/daily-pick-bot/main/docs/pick.json';
+
+  const esc =s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const time = iso => new Date(iso).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
+  const day = d => new Date(d + 'T12:00:00').toLocaleDateString('da-DK', { weekday: 'short', day: 'numeric', month: 'short' });
+  const tag = r => ({ won: '<span class="tag won">Vundet</span>', lost: '<span class="tag lost">Tabt</span>' }[r] || '<span class="tag pending">Afventer</span>');
+  const units = u => (u > 0 ? '+' : '') + u;
+  let data, current = 'today';
+
+  function pickCard(p) {
+    const top = p.rank === 1;
+    const body = `
+      <div class="bar" title="Bottens vurdering"><span style="width:${p.confidence}%"></span></div>
+      <div class="probs"><span>Bottens vurdering <b>${p.confidence}%</b></span><span>Bookmaker ${p.marketProb}%</span></div>
+      <ul class="reasons">${p.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+      ${p.warnings.map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('')}`;
+    return `<div class="card pick${top ? ' top' : ''}">
+      <div class="rank">${p.rank}</div>
+      <div><div class="team">${esc(p.pick)}${p.manual ? ' <span class="tag pending">Manuelt valgt</span>' : ''}</div><div class="meta">${esc(p.match)} · ${time(p.start)} · ${esc(p.league)}</div></div>
+      <div class="odds">${p.odds.toFixed(2)}<small>${esc(p.provider)}</small></div>
+      <div class="details">${top ? body : `<details class="more"><summary>Begrundelse${p.warnings.length ? ' · ⚠ ' + p.warnings.length + ' imod' : ''}</summary>${body}</details>`}</div>
+    </div>`;
+  }
+
+  function renderPicks() {
+    const d = data.days.find(x => x.key === current);
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.key === current));
+    document.getElementById('picks').innerHTML = d.picks.length
+      ? d.picks.map(pickCard).join('') +
+        (current === 'tomorrow' ? '<p class="meta">Odds og skader for i morgen kan nå at ændre sig. Listen opdateres i morgen kl. 11.</p>' : '')
+      : `<div class="card empty">Ingen favoritter med odds ${data.minOdds}–${data.maxOdds} ${current === 'today' ? 'i dag' : 'i morgen'}.</div>`;
+  }
+
+  function renderSide() {
+    const r = data.record;
+    const block = (label, x) => `<p class="record-label">${label}</p><div class="record">
+      <div><b>${x.won}</b>Vundet</div><div><b>${x.lost}</b>Tabt</div><div><b>${units(x.units)}</b>Units</div></div>`;
+    document.getElementById('record').innerHTML = block('Alle picks (1 unit pr. bet)', r.all) + block('Kun #1-picks', r.top);
+
+    const todayDate = data.days[0].date;
+    const past = data.history.filter(h => h.date < todayDate);
+    document.getElementById('history').innerHTML = past.length ? past.map((h, i) => {
+      const w = h.picks.filter(p => p.result === 'won').length, l = h.picks.filter(p => p.result === 'lost').length;
+      return `<details${i === 0 ? ' open' : ''}><summary><span>${day(h.date)}</span><span class="sum">${w}V · ${l}T</span></summary>
+        ${h.picks.map(p => `<div class="hrow"><span class="r">#${p.rank}</span>
+          <span>${esc(p.pick)}<div class="m">${esc(p.match)}</div></span><span class="o">${p.odds.toFixed(2)}</span>${tag(p.result)}</div>`).join('')}
+      </details>`;
+    }).join('') : '<span class="empty">Ingen tidligere bets endnu.</span>';
+  }
+
+  fetch(DATA_URL + '?t=' + Date.now()).then(r => r.json()).then(d => {
+    data = d;
+    d.days.forEach(x => {
+      const t = document.getElementById('tab-' + x.key);
+      t.querySelector('small').textContent = day(x.date);
+      t.querySelector('.count').textContent = x.picks.length + ' bets';
+    });
+    renderPicks(); renderSide();
+    document.getElementById('updated').textContent = 'Opdateret ' + new Date(d.updated).toLocaleString('da-DK', { dateStyle: 'medium', timeStyle: 'short' });
+  }).catch(() => { document.getElementById('picks').innerHTML = '<div class="card empty">Kunne ikke hente picks.</div>'; });
+
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { current = t.dataset.key; renderPicks(); }));
+</script>
+</body>
+</html>
