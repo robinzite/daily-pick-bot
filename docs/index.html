@@ -81,11 +81,23 @@
   .won { background: var(--accent-soft); color: var(--accent); }
   .lost { background: var(--loss-soft); color: var(--loss); }
   .pending { background: var(--pending-soft); color: var(--pending); }
+  /* login bar + votes */
+  .topbar { max-width: 1080px; margin: 0 auto; padding: 14px 16px 0; display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .85rem; }
+  .topbar input { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); width: 130px; }
+  .btn { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 600; }
+  .topbar .err { color: var(--loss); width: 100%; text-align: right; }
+  .topbar .err:empty { display: none; }
+  .vote { grid-column: 2 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-top: 8px; }
+  .vote .btn { padding: 3px 10px; font-size: .8rem; }
+  .vote .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .hrow .vote { grid-column: 2 / -1; margin-top: 0; }
   footer { grid-column: 1 / -1; font-size: .75rem; color: var(--muted); text-align: center; }
   footer a { color: var(--accent); }
 </style>
 </head>
 <body>
+<form class="topbar" id="login" autocomplete="on"></form>
 <div class="layout">
   <main>
     <div class="tabs" role="tablist">
@@ -180,6 +192,7 @@
       <div><div class="team">${esc(p.pick)}${p.manual ? ' <span class="tag pending">Manuelt valgt</span>' : ''}</div><div class="meta">${esc(p.match)} · ${time(p.start)} · ${esc(p.league)}</div></div>
       <div class="odds">${p.odds.toFixed(2)}<small>${esc(p.provider)}</small></div>
       <div class="status" data-ev="${esc(p.eventId)}">${statusHtml(p)}</div>
+      ${voteHtml(p.key)}
       <div class="details">${top ? body : `<details class="more"><summary>Begrundelse${p.warnings.length ? ' · ⚠ ' + p.warnings.length + ' imod' : ''}</summary>${body}</details>`}</div>
     </div>`;
   }
@@ -187,9 +200,54 @@
   // own bets (mybets.json) appear in "Tidligere bets" marked "Eget"; they never count in the bot's record
   let mine = [];
 
+  // ---------- login + "Vælg" (api.php on the same site) ----------
+  let auth = { on: false, user: null, votes: {}, mine: [] };
+  function voteHtml(key) {
+    if (!auth.on) return '';
+    const names = auth.votes[key] || [], picked = auth.mine.includes(key);
+    const who = names.length ? 'Valgt af ' + names.map(esc).join(', ') : '';
+    const btn = auth.user ? `<button class="btn" type="button" data-vote="${esc(key)}" aria-pressed="${picked}">${picked ? '✓ Valgt' : 'Vælg'}</button>` : '';
+    return btn || who ? `<div class="vote">${btn}<span>${who}</span></div>` : '';
+  }
+  function renderLogin(msg = '') {
+    const f = document.getElementById('login');
+    if (!auth.on) { f.innerHTML = ''; return; }
+    f.innerHTML = auth.user
+      ? `<span>Logget ind som <b>${esc(auth.user)}</b></span><button class="btn" type="button" id="logout">Log ud</button>`
+      : `<input name="user" placeholder="Brugernavn" autocomplete="username" required>
+         <input name="pass" type="password" placeholder="Kode" autocomplete="current-password" required>
+         <button class="btn primary" value="login">Log ind</button><button class="btn" value="signup">Opret bruger</button>`;
+    f.insertAdjacentHTML('beforeend', `<div class="err">${esc(msg)}</div>`);
+  }
+  async function api(a, body) {
+    const r = await fetch('api.php?a=' + a, body
+      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' }
+      : { credentials: 'same-origin', cache: 'no-store' });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    return j;
+  }
+  function applyState(j) {
+    auth = { on: true, user: j.user, votes: j.votes || {}, mine: j.mine || [] };
+    renderLogin();
+    if (data) { renderPicks(); renderSide(); }
+  }
+  api('state').then(applyState).catch(() => {});   // no api.php (fx GitHub Pages): the page works without login
+  document.getElementById('login').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, a = e.submitter && e.submitter.value === 'signup' ? 'signup' : 'login';
+    api(a, { user: f.user.value, pass: f.pass.value }).then(applyState).catch(err => renderLogin(err.message));
+  });
+  document.addEventListener('click', e => {
+    if (e.target.id === 'logout') api('logout', {}).then(() => api('state')).then(applyState);
+    const b = e.target.closest('[data-vote]');
+    if (b) { b.disabled = true; api('vote', { key: b.dataset.vote, on: b.getAttribute('aria-pressed') !== 'true' }).then(applyState).catch(err => { b.disabled = false; renderLogin(err.message); }); }
+  });
+
   function renderPicks() {
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.key === current));
     const d = data.days.find(x => x.key === current);
+    d.picks.forEach(p => p.key = d.date + '|' + p.pick);
     document.getElementById('picks').innerHTML = d.picks.length
       ? d.picks.map(pickCard).join('') +
         (current === 'tomorrow' ? '<p class="meta">Odds og skader for i morgen kan nå at ændre sig. Listen opdateres i morgen kl. 11.</p>' : '')
@@ -200,7 +258,11 @@
     const r = data.record;
     const block = (label, x) => `<p class="record-label">${label}</p><div class="record">
       <div><b>${x.won}</b>Vundet</div><div><b>${x.lost}</b>Tabt</div><div><b>${units(x.units)}</b>Units</div></div>`;
-    document.getElementById('record').innerHTML = block('Alle picks (1 unit pr. bet)', r.all) + block('Kun #1-picks', r.top);
+    const done = mine.filter(b => b.result === 'won' || b.result === 'lost');
+    const own = { won: done.filter(b => b.result === 'won').length, lost: done.filter(b => b.result === 'lost').length,
+      units: Math.round(done.reduce((s, b) => s + (b.result === 'won' ? b.odds - 1 : -1), 0) * 100) / 100 };
+    document.getElementById('record').innerHTML = block('Bottens picks (1 unit pr. bet)', r.all) + block('Kun #1-picks', r.top) +
+      (mine.length ? block('Robins egne bets (udvalg)', own) : '');
 
     const todayDate = data.days[0].date;
     const byDate = {};
@@ -212,7 +274,7 @@
       const w = h.picks.filter(p => p.result === 'won').length, l = h.picks.filter(p => p.result === 'lost').length;
       return `<details${i === 0 ? ' open' : ''}><summary><span>${day(h.date)}</span><span class="sum">${w}V · ${l}T</span></summary>
         ${h.picks.map(p => `<div class="hrow"><span class="r"${p.own ? ' title="Eget bet – tæller ikke i bottens rekord"' : ''}>${p.own ? 'Eget' : '#' + p.rank}</span>
-          <span>${esc(p.pick)}<div class="m">${esc(p.match)}</div></span><span class="o">${p.odds.toFixed(2)}</span>${tag(p.result)}</div>`).join('')}
+          <span>${esc(p.pick)}<div class="m">${esc(p.match)}</div></span><span class="o">${p.odds.toFixed(2)}</span>${tag(p.result)}${voteHtml(h.date + '|' + p.pick)}</div>`).join('')}
       </details>`;
     }).join('') : '<span class="empty">Ingen tidligere bets endnu.</span>';
   }

@@ -1,2 +1,4 @@
 # holds your Discord webhook - never upload it
 config.json
+_users.php
+_votes.php
