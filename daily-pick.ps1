@@ -56,7 +56,31 @@ function Get-GameOdds($comp) {
     # remove bookmaker margin to get fair probabilities
     $inv = @((1 / $hd), (1 / $ad)); if ($dd) { $inv += (1 / $dd) }
     $sum = ($inv | Measure-Object -Sum).Sum
-    return [pscustomobject]@{ HomeDec = $hd; AwayDec = $ad; HomeProb = (1 / $hd) / $sum; AwayProb = (1 / $ad) / $sum; Provider = $o.provider.name }
+    $drawProb = if ($dd) { (1 / $dd) / $sum } else { $null }
+    # over/under goals line (fair probability of "over"), used for "over 0.5 goals"
+    $line = $null; $overProb = $null
+    if ($o.overUnder -and $o.total) {
+        $od = Convert-AmericanToDecimal $o.total.over.close.odds; $ud = Convert-AmericanToDecimal $o.total.under.close.odds
+        if ($od -and $ud) { $line = [double]$o.overUnder; $overProb = (1 / [double]$od) / ((1 / [double]$od) + (1 / [double]$ud)) }
+    }
+    return [pscustomobject]@{ HomeDec = $hd; AwayDec = $ad; HomeProb = (1 / $hd) / $sum; AwayProb = (1 / $ad) / $sum; DrawProb = $drawProb
+        GoalLine = $line; OverProb = $overProb; Provider = $o.provider.name }
+}
+
+# Bookmakers rarely give double chance / over 0.5 via ESPN, so those prices are estimated from
+# the fair probability with a typical 5 % bookmaker margin. The site marks them as estimates.
+$EstMargin = 1.05
+function Get-EstOdds([double]$p) { return [math]::Round(1 / ($p * $EstMargin), 2) }
+
+# expected goals (Poisson mean) that matches the bookmaker's over/under line
+function Get-GoalMean([double]$line, [double]$pOver) {
+    $lo = 0.05; $hi = 8.0; $k = [math]::Floor($line)
+    for ($i = 0; $i -lt 40; $i++) {
+        $m = ($lo + $hi) / 2; $cdf = 0.0; $term = [math]::Exp(-$m)
+        for ($n = 0; $n -le $k; $n++) { if ($n -gt 0) { $term *= $m / $n }; $cdf += $term }
+        if ((1 - $cdf) -lt $pOver) { $lo = $m } else { $hi = $m }
+    }
+    return ($lo + $hi) / 2
 }
 
 # ---------- form ----------
@@ -162,7 +186,24 @@ function Measure-Game($league, $ev) {
     if ($backHome) { $fav = $homeTeam; $opp = $awayTeam; $p = $odds.HomeProb; $dec = $odds.HomeDec; $favSplit = 'home'; $oppSplit = 'road' }
     else { $fav = $awayTeam; $opp = $homeTeam; $p = $odds.AwayProb; $dec = $odds.AwayDec; $favSplit = 'road'; $oppSplit = 'home' }
 
-    if (($dec -lt $Cfg.minOdds -or $dec -gt $Cfg.maxOdds) -and -not $manual) { return $null }
+    # possible bets on this game: win, double chance (soccer) and over 0.5 goals (soccer)
+    $inRange = { param($x) $x -ge $Cfg.minOdds -and $x -le $Cfg.maxOdds }
+    $markets = @([pscustomobject]@{ Market = 'ml'; P = $p; Dec = [math]::Round($dec, 2); Est = $false })
+    $soccer = $league.path -like 'soccer/*'
+    if ($soccer -and $odds.DrawProb) {
+        $pdc = $p + $odds.DrawProb
+        $markets += [pscustomobject]@{ Market = 'dc'; P = $pdc; Dec = (Get-EstOdds $pdc); Est = $true }
+    }
+    $goalMean = $null
+    if ($soccer -and $odds.GoalLine -and $odds.OverProb) {
+        $goalMean = Get-GoalMean $odds.GoalLine $odds.OverProb
+        $po = 1 - [math]::Exp(-$goalMean)
+        $markets += [pscustomobject]@{ Market = 'o05'; P = $po; Dec = (Get-EstOdds $po); Est = $true }
+    }
+    # a hand-picked team is always backed to win; otherwise the safest bet inside the odds range
+    if ($manual) { $bet = $markets[0] }
+    else { $bet = @($markets | Where-Object { & $inRange $_.Dec } | Sort-Object P -Descending) | Select-Object -First 1 }
+    if (-not $bet) { return $null }
 
     $reasons = @(); $flags = @(); $adj = 0.0
     $fn = $fav.team.shortDisplayName; $on = $opp.team.shortDisplayName
@@ -194,11 +235,26 @@ function Measure-Game($league, $ev) {
     else { $reasons += "${fn}: ingen skader meldt" }
     if ($oi.Key.Count -gt 0) { $reasons += "$on mangler: " + (($oi.Key | ForEach-Object { $_.Name }) -join ', ') }
 
-    $conf = [math]::Min(0.99, [math]::Max(0.01, $p + $adj))
+    $pick = $fav.team.displayName; $provider = $odds.Provider
+    switch ($bet.Market) {
+        'dc' {
+            $pick = "$($fav.team.displayName) eller uafgjort"
+            $adj = $adj / 2   # a draw also wins, so team news matters less
+            $reasons = @("Dobbeltchance: $fn vinder eller uafgjort ($([math]::Round($p*100))% + $([math]::Round($odds.DrawProb*100))% uafgjort)") + $reasons
+        }
+        'o05' {
+            $pick = "Over 0,5 m$([char]0xE5)l"
+            $adj = 0.0; $flags = @()   # team form/injuries say little about whether one goal is scored
+            $reasons = @("Forventet ca. $([math]::Round($goalMean, 1)) m$([char]0xE5)l i kampen (ud fra over/under $($odds.GoalLine))",
+                         "Chance for mindst 1 m$([char]0xE5)l: $([math]::Round($bet.P*100))%")
+        }
+    }
+    if ($bet.Est) { $provider = "Beregnet ud fra $($odds.Provider)" }
+    $conf = [math]::Min(0.99, [math]::Max(0.01, $bet.P + $adj))
     [pscustomobject]@{
         League = $league.name; Path = $league.path; EventId = $ev.id; Start = [datetime]$ev.date
-        Match = $ev.name; Pick = $fav.team.displayName; PickId = $fav.team.id; Odds = [math]::Round($dec, 2)
-        MarketProb = $p; Confidence = $conf; Reasons = $reasons; Flags = $flags; Provider = $odds.Provider; Manual = $manual
+        Match = $ev.name; Market = $bet.Market; Pick = $pick; PickId = $fav.team.id; Odds = $bet.Dec; Estimated = $bet.Est
+        MarketProb = $bet.P; Confidence = $conf; Reasons = $reasons; Flags = $flags; Provider = $provider; Manual = $manual
     }
 }
 
@@ -213,14 +269,21 @@ function Send-Discord($text) {
 # ---------- grade old picks ----------
 function Update-Results {
     if (-not (Test-Path $Log)) { return $null }
-    $rows = @(Import-Csv $Log)
+    $rows = @(Import-Csv $Log | ForEach-Object { if (-not $_.PSObject.Properties['Market']) { $_ | Add-Member Market 'ml' }; $_ })
     $graded = @()
     foreach ($r in $rows | Where-Object { $_.Result -eq 'pending' }) {
         $s = Get-Json "$Base/$($r.Path)/summary?event=$($r.EventId)"
         $c = $s.header.competitions | Select-Object -First 1
         if (-not $c -or -not $c.status.type.completed) { continue }
         $me = $c.competitors | Where-Object { "$($_.team.id)" -eq "$($r.PickId)" }
-        $r.Result = if ($me.winner -eq $true) { 'won' } else { 'lost' }
+        $goals = @($c.competitors | ForEach-Object { [int]$_.score })
+        $draw = $goals.Count -eq 2 -and $goals[0] -eq $goals[1]
+        $ok = switch ($r.Market) {
+            'dc'    { $me.winner -eq $true -or $draw }
+            'o05'   { ($goals | Measure-Object -Sum).Sum -ge 1 }
+            default { $me.winner -eq $true }
+        }
+        $r.Result = if ($ok) { 'won' } else { 'lost' }
         $graded += $r
     }
     if ($graded.Count -gt 0 -and -not $DryRun) { $rows | Export-Csv $Log -NoTypeInformation }
@@ -274,8 +337,12 @@ if (-not $DryRun -and $todayPicks.Count) {
     $logged = @{}; if (Test-Path $Log) { Import-Csv $Log | ForEach-Object { $logged[$_.EventId] = 1 } }
     $new = @($todayPicks | Where-Object { -not $logged.ContainsKey("$($_.EventId)") } | ForEach-Object {
         [pscustomobject]@{ Date = $today.ToString('yyyy-MM-dd'); Rank = $_.Rank; League = $_.League; Path = $_.Path; EventId = $_.EventId
-            Match = $_.Match; Pick = $_.Pick; PickId = $_.PickId; Odds = $_.Odds; Confidence = [math]::Round($_.Confidence, 3); Result = 'pending' } })
-    if ($new.Count) { $new | Export-Csv $Log -NoTypeInformation -Append }
+            Match = $_.Match; Pick = $_.Pick; PickId = $_.PickId; Odds = $_.Odds; Confidence = [math]::Round($_.Confidence, 3); Result = 'pending'; Market = $_.Market } })
+    if ($new.Count) {
+        # rewrite the whole file, so older rows get the Market column too
+        $old = @(); if (Test-Path $Log) { $old = @(Import-Csv $Log | ForEach-Object { if (-not $_.PSObject.Properties['Market']) { $_ | Add-Member Market 'ml' }; $_ }) }
+        @($old) + @($new) | Select-Object Date, Rank, League, Path, EventId, Match, Pick, PickId, Odds, Confidence, Result, Market | Export-Csv $Log -NoTypeInformation
+    }
 }
 
 $rows = @(); if (Test-Path $Log) { $rows = @(Import-Csv $Log) }
@@ -301,7 +368,7 @@ if ($todayPicks.Count) {
         $msg += "**#$($p.Rank) $($p.Pick)** @ $($p.Odds) - $($p.Match), $($p.Start.ToLocalTime().ToString('HH:mm')) ($($p.League)) - $([math]::Round($p.Confidence*100))%$warn"
     }
 }
-else { $msg += "**Ingen picks i dag** - ingen favoritter med odds $($Cfg.minOdds)-$($Cfg.maxOdds)." }
+else { $msg += "**Ingen picks i dag** - ingen bets med odds $($Cfg.minOdds)-$($Cfg.maxOdds)." }
 if ($tomorrowPicks.Count) { $msg += ''; $msg += "I morgen: $($tomorrowPicks.Count) kandidater - top: $($tomorrowPicks[0].Pick) @ $($tomorrowPicks[0].Odds)" }
 $msg += ''; $msg += "_Ingen bet er sikkert. Odds er DraftKings' - tjek din bookmakers._"
 Send-Discord ($msg -join "`n")
@@ -310,7 +377,7 @@ Send-Discord ($msg -join "`n")
 function ConvertTo-PickObj($g) {
     [ordered]@{
         rank = $g.Rank; league = $g.League; match = $g.Match; start = $g.Start.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
-        eventId = "$($g.EventId)"; path = $g.Path; pickId = "$($g.PickId)"
+        eventId = "$($g.EventId)"; path = $g.Path; pickId = "$($g.PickId)"; market = $g.Market; estimated = [bool]$g.Estimated
         pick = $g.Pick; odds = $g.Odds; provider = $g.Provider
         marketProb = [math]::Round($g.MarketProb * 100); confidence = [math]::Round($g.Confidence * 100)
         reasons = @($g.Reasons); warnings = @($g.Flags); manual = [bool]$g.Manual

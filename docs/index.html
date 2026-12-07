@@ -203,7 +203,9 @@
     if (!g || g.state === 'pre') { const c = countdown(p.start); return c ? esc(c) : ''; }
     const score = `<span class="score">${esc(g.home.abbr)} ${g.home.score} – ${g.away.score} ${esc(g.away.abbr)}</span>`;
     if (g.state === 'in') return `<span class="live-dot">LIVE</span>${score}<span>${esc(g.detail)}</span>`;
-    const res = g.winnerId == null ? '' : (g.winnerId === p.pickId ? tag('won') : tag('lost'));
+    const won = p.market === 'o05' ? Number(g.home.score) + Number(g.away.score) >= 1
+      : p.market === 'dc' ? g.winnerId === p.pickId || g.winnerId === '' : g.winnerId === p.pickId;
+    const res = g.winnerId == null ? '' : tag(won ? 'won' : 'lost');
     return `<span>Slut</span>${score}${res}`;
   }
   async function refreshLive() {
@@ -247,7 +249,7 @@
     return `<div class="card pick${top ? ' top' : ''}">
       <div class="rank">${p.rank}</div>
       <div><div class="team">${esc(p.pick)}${p.manual ? ' <span class="tag pending">Manuelt valgt</span>' : ''}</div><div class="meta">${esc(p.match)} · ${time(p.start)} · ${esc(p.league)}</div></div>
-      <div class="odds">${p.odds.toFixed(2)}<small>${esc(p.provider)}</small></div>
+      <div class="odds"${p.estimated ? ' title="Anslået odds: beregnet ud fra bookmakerens 1X2/over-under-odds. Tjek prisen hos din bookmaker."' : ''}>${p.estimated ? '≈' : ''}${p.odds.toFixed(2)}<small>${esc(p.provider)}</small></div>
       <div class="status" data-ev="${esc(p.eventId)}">${statusHtml(p)}</div>
       ${voteHtml(p.key)}
       <div class="details">${top ? body : `<details class="more"><summary>Begrundelse${p.warnings.length ? ' · ⚠ ' + p.warnings.length + ' imod' : ''}</summary>${body}</details>`}</div>
@@ -463,7 +465,7 @@
     document.getElementById('picks').innerHTML = d.picks.length
       ? d.picks.map(pickCard).join('') +
         (current === 'tomorrow' ? '<p class="meta">Odds og skader for i morgen kan nå at ændre sig. Listen opdateres i morgen kl. 11.</p>' : '')
-      : `<div class="card empty">Ingen favoritter med odds ${data.minOdds}–${data.maxOdds} ${current === 'today' ? 'i dag' : 'i morgen'}.</div>`;
+      : `<div class="card empty">Ingen bets med odds ${data.minOdds}–${data.maxOdds} ${current === 'today' ? 'i dag' : 'i morgen'}.</div>`;
   }
 
   function renderSide() {
