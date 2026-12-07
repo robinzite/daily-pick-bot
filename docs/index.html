@@ -72,13 +72,10 @@
   .hist details:first-child { border-top: 0; }
   .hist summary { cursor: pointer; padding: 10px 0; display: flex; justify-content: space-between; gap: 8px; list-style: none; font-weight: 600; }
   .hist summary .sum { font-weight: 500; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .hrow { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; font-size: .85rem; padding: 4px 0 8px; }
+  .hrow { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; font-size: .85rem; padding: 4px 0 8px; }
   .hrow .r { color: var(--muted); font-variant-numeric: tabular-nums; }
   .hrow .m { color: var(--muted); font-size: .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hrow .o { font-variant-numeric: tabular-nums; }
-  .mine-row { grid-template-columns: minmax(0, 1fr) auto auto; border-top: 1px solid var(--line); padding: 10px 0; }
-  .mine-row:first-child { border-top: 0; padding-top: 0; }
-  .mine-row .m { white-space: normal; }
   @media (max-width: 480px) { .tab { padding: 8px; font-size: .9rem; } .tab .count { float: none; display: block; } }
   .tag { display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
   .won { background: var(--accent-soft); color: var(--accent); }
@@ -94,7 +91,6 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-today" data-key="today" aria-selected="true">I dag<span class="count"></span><small></small></button>
       <button class="tab" role="tab" id="tab-tomorrow" data-key="tomorrow" aria-selected="false">I morgen<span class="count"></span><small></small></button>
-      <button class="tab" role="tab" id="tab-mine" data-key="mine" aria-selected="false">Udvalgte bets<span class="count"></span><small>Egne spil</small></button>
     </div>
     <div id="picks"><div class="card empty">Henter…</div></div>
   </main>
@@ -188,25 +184,11 @@
     </div>`;
   }
 
-  // ---------- "Mine bets": your own bets, kept apart from the bot's record ----------
+  // own bets (mybets.json) appear in "Tidligere bets" marked "Eget"; they never count in the bot's record
   let mine = [];
-  function renderMine() {
-    const won = mine.filter(b => b.result === 'won').length, lost = mine.filter(b => b.result === 'lost').length;
-    const u = Math.round(mine.reduce((s, b) => s + (b.result === 'won' ? b.odds - 1 : b.result === 'lost' ? -1 : 0), 0) * 100) / 100;
-    const avg = mine.length ? (mine.reduce((s, b) => s + b.odds, 0) / mine.length).toFixed(2) : '–';
-    const rows = [...mine].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(b => `
-      <div class="hrow mine-row"><span>${esc(b.bet)}<div class="m">${esc(b.match)} · ${esc(b.score)}${b.date ? ' · ' + day(b.date) : ''}${b.note ? ' · ' + esc(b.note) : ''}</div></span>
-        <span class="o">${Number(b.odds).toFixed(2)}</span>${tag(b.result)}</div>`).join('');
-    document.getElementById('picks').innerHTML = `
-      <div class="card"><p class="record-label">Et udvalg af mine egne bets – ikke alle mine spil og ikke bottens picks. Tæller ikke med i bottens rekord</p>
-        <div class="record"><div><b>${won}</b>Vundet</div><div><b>${lost}</b>Tabt</div><div><b>${units(u)}</b>Units</div></div>
-        <p class="meta" style="margin:10px 0 0">Gennemsnitsodds ${avg}</p></div>
-      <div class="card">${rows || '<span class="empty">Ingen bets endnu.</span>'}</div>`;
-  }
 
   function renderPicks() {
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.key === current));
-    if (current === 'mine') return renderMine();
     const d = data.days.find(x => x.key === current);
     document.getElementById('picks').innerHTML = d.picks.length
       ? d.picks.map(pickCard).join('') +
@@ -221,11 +203,15 @@
     document.getElementById('record').innerHTML = block('Alle picks (1 unit pr. bet)', r.all) + block('Kun #1-picks', r.top);
 
     const todayDate = data.days[0].date;
-    const past = data.history.filter(h => h.date < todayDate);
+    const byDate = {};
+    data.history.filter(h => h.date < todayDate).forEach(h => (byDate[h.date] = byDate[h.date] || []).push(...h.picks));
+    mine.filter(b => b.date && b.date < todayDate).forEach(b => (byDate[b.date] = byDate[b.date] || []).push(
+      { own: true, pick: b.bet, match: b.match + (b.score ? ' · ' + b.score : ''), odds: Number(b.odds), result: b.result }));
+    const past = Object.keys(byDate).sort().reverse().map(date => ({ date, picks: byDate[date] }));
     document.getElementById('history').innerHTML = past.length ? past.map((h, i) => {
       const w = h.picks.filter(p => p.result === 'won').length, l = h.picks.filter(p => p.result === 'lost').length;
       return `<details${i === 0 ? ' open' : ''}><summary><span>${day(h.date)}</span><span class="sum">${w}V · ${l}T</span></summary>
-        ${h.picks.map(p => `<div class="hrow"><span class="r">#${p.rank}</span>
+        ${h.picks.map(p => `<div class="hrow"><span class="r"${p.own ? ' title="Eget bet – tæller ikke i bottens rekord"' : ''}>${p.own ? 'Eget' : '#' + p.rank}</span>
           <span>${esc(p.pick)}<div class="m">${esc(p.match)}</div></span><span class="o">${p.odds.toFixed(2)}</span>${tag(p.result)}</div>`).join('')}
       </details>`;
     }).join('') : '<span class="empty">Ingen tidligere bets endnu.</span>';
@@ -242,8 +228,7 @@
     refreshLive().then(liveLoop);
     fetch(DATA_URL.replace('pick.json', 'mybets.json') + '?t=' + Date.now()).then(r => r.json()).then(m => {
       mine = Array.isArray(m) ? m : [];
-      document.querySelector('#tab-mine .count').textContent = mine.length + ' bets';
-      if (current === 'mine') renderMine();
+      renderSide();
     }).catch(() => {});
     document.getElementById('updated').textContent = 'Opdateret ' + new Date(d.updated).toLocaleString('da-DK', { dateStyle: 'medium', timeStyle: 'short' });
   }).catch(() => { document.getElementById('picks').innerHTML = '<div class="card empty">Kunne ikke hente picks.</div>'; });
