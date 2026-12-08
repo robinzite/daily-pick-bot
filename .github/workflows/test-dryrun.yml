@@ -40,3 +40,14 @@ jobs:
             "team=$($e.team.shortDisplayName) note=$($e.note.description)"
             ($e.stats | ForEach-Object { "$($_.name)=$($_.value)" }) -join ' '
           }
+
+      - name: Sample of sportsgambler injuries page
+        run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+          echo "== robots.txt"; curl -sL -A "$UA" https://www.sportsgambler.com/robots.txt | head -60
+          curl -sL -A "$UA" -o sg.html -w "== page: %{http_code} %{size_download} bytes\n" https://www.sportsgambler.com/injuries/football/
+          echo "== class names (most common)"; grep -o 'class="[^"]*"' sg.html | sort | uniq -c | sort -rn | head -40
+          echo "== injury-page links"; grep -o 'href="[^"]*injuries[^"]*"' sg.html | sort -u | head -60
+          echo "== terms links"; grep -io 'href="[^"]*\(terms\|conditions\)[^"]*"' sg.html | sort -u
+          echo "== text sample"; python3 -c "import re,html;s=open('sg.html',encoding='utf-8',errors='ignore').read();s=re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>','',s);i=s.find('Premier League');t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' | ',s[max(0,i-500):i+6000])));print(t[:5000])"
+          echo "== html sample"; python3 -c "s=open('sg.html',encoding='utf-8',errors='ignore').read();i=s.find('injury');print(s[i-1500:i+3500])"
