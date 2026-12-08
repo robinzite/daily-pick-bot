@@ -41,3 +41,22 @@ jobs:
             ($e.stats | ForEach-Object { "$($_.name)=$($_.value)" }) -join ' '
           }
 
+
+      - name: Check API-Football (plan, season coverage, injuries today)
+        env:
+          KEY: ${{ secrets.APIFOOTBALL_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "APIFOOTBALL_KEY is not set"; exit 0; fi
+          api() { curl -s --max-time 30 -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/$1"; }
+          echo "== status"; api status | python3 -c "import json,sys;d=json.load(sys.stdin);r=d.get('response') or {};print('errors',d.get('errors'));print('plan',(r.get('subscription') or {}).get('plan'),'active',(r.get('subscription') or {}).get('active'),'requests',r.get('requests'))"
+          echo "== Premier League seasons + injury coverage"; api "leagues?id=39" | python3 -c "
+          import json,sys;d=json.load(sys.stdin);print('errors',d.get('errors'))
+          for l in d.get('response',[]):
+              for s in l['seasons'][-3:]: print(s['year'],'current' if s['current'] else '', 'injuries' if s['coverage'].get('injuries') else 'no-injuries')"
+          TODAY=$(date +%F)
+          echo "== Champions League fixtures $TODAY (season 2026)"; api "fixtures?date=$TODAY&league=2&season=2026" | python3 -c "
+          import json,sys;d=json.load(sys.stdin);print('errors',d.get('errors'),'results',d.get('results'))
+          for f in d.get('response',[])[:6]: print(f['fixture']['id'],f['teams']['home']['name'],'-',f['teams']['away']['name'])"
+          echo "== injuries Champions League $TODAY"; api "injuries?league=2&season=2026&date=$TODAY" | python3 -c "
+          import json,sys;d=json.load(sys.stdin);print('errors',d.get('errors'),'results',d.get('results'))
+          for x in d.get('response',[])[:12]: print(' ',x['team']['name'],'|',x['player']['name'],'|',x['player'].get('type'),'|',x['player'].get('reason'))"
