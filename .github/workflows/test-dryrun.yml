@@ -42,7 +42,7 @@ jobs:
           }
 
 
-      - name: Check API-Football (plan, season coverage, injuries today) - uses the APIFOOTBALL_KEY secret
+      - name: Check API-Football (plan, season coverage, injuries today) (APIFOOTBALL_KEY)
         env:
           KEY: ${{ secrets.APIFOOTBALL_KEY }}
         run: |
