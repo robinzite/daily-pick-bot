@@ -181,6 +181,30 @@
   .lightbox::backdrop { background: rgba(0, 0, 0, .8); }
   .lightbox img { display: block; max-width: 96vw; max-height: 88vh; border-radius: 8px; }
   .lightbox form { text-align: right; margin-bottom: 6px; }
+  /* phone: app-style bottom bar, one screen at a time */
+  .bottombar { display: none; }
+  @media (max-width: 860px) {
+    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    .bottombar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #1f7a4d;
+                 padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -2px 12px rgba(0, 0, 0, .15); }
+    .bottombar button { flex: 1; min-width: 0; border: 0; background: none; color: rgba(255, 255, 255, .78); font: inherit; font-size: .7rem; font-weight: 600;
+                        display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 2px 8px; cursor: pointer; position: relative; }
+    .bottombar button svg { width: 24px; height: 24px; }
+    .bottombar button[aria-current="true"] { background: #165c3a; color: #fff; }
+    .bottombar button[hidden] { display: none; }
+    .bottombar .dot { position: absolute; top: 6px; left: calc(50% + 8px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+                      background: #fff; color: #1f7a4d; font-size: .65rem; line-height: 16px; }
+    /* show only the part of the page that belongs to the chosen button */
+    body[data-view] .layout > main, body[data-view] .layout > .side, body[data-view] .layout > .chat { display: none; }
+    body[data-view="picks"] .layout > main, body[data-view="slips"] .layout > main, body[data-view="rank"] .layout > main,
+    body[data-view="stats"] .layout > .side, body[data-view="chat"] .layout > .chat:not([hidden]) { display: block; }
+    body[data-view="chat"] .layout > .chat:not([hidden]) { display: flex; height: calc(100dvh - 150px - env(safe-area-inset-bottom)); }
+    body[data-view="picks"] #tab-rank, body[data-view="picks"] #tab-slips { display: none; }
+    body[data-view="slips"] .tabs, body[data-view="rank"] .tabs { display: none; }
+    body[data-view] .layout { display: flex; flex-direction: column; }
+    body[data-view] .layout > footer { display: none; }
+    body[data-view="stats"] .layout > footer { display: block; }
+  }
   /* web app: install button and iPhone hint */
   .appbar { max-width: 1440px; margin: 0 auto; padding: 10px 16px 0; display: flex; justify-content: flex-end; }
   .appbar:empty { display: none; }
@@ -217,15 +241,22 @@
       <h2>Folkets valg</h2>
       <div class="card" id="chosen"></div>
     </div>
-    <h2>Rekord</h2>
+    <h2 id="sec-record">Rekord</h2>
     <div class="card" id="record"></div>
-    <h2>Tidligere bets</h2>
+    <h2 id="sec-history">Tidligere bets</h2>
     <div class="card hist" id="history"></div>
   </aside>
 
   <footer id="updated"></footer>
   <footer>Ingen bet er sikkert. Spil kun for beløb, du har råd til at tabe. 18+ · Hjælp: <a href="https://www.stopspillet.dk" target="_blank" rel="noopener">StopSpillet.dk</a></footer>
 </div>
+<nav class="bottombar" id="bottombar" aria-label="Menu">
+  <button type="button" data-view="picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg>Picks</button>
+  <button type="button" data-view="chat" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button>
+  <button type="button" data-view="slips" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Kuponer<span class="dot" id="slips-dot" hidden></span></button>
+  <button type="button" data-view="rank" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Rangliste</button>
+  <button type="button" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rekord</button>
+</nav>
 <script>
   // Hvor dagens data hentes fra. På one.com: skift DIT-BRUGERNAVN ud med dit GitHub-brugernavn.
   // Bruges siden direkte fra GitHub Pages, kan linjen blive stående - så bruges pick.json ved siden af.
@@ -547,7 +578,7 @@
         <span>${esc(p.pick)}<div class="m">${esc(p.match)} · ${time(p.start)}</div></span>
         <span class="o">${p.estimated ? '≈' : ''}${p.odds.toFixed(2)}</span><span class="tag ${names.length > 1 ? 'won' : 'pending'}">${names.length} 👤</span>
         <div class="who">Valgt af ${names.map(n => n === auth.user ? '<b>dig</b>' : esc(n)).join(', ')}</div></div>`).join('')
-      : '<span class="empty">Ingen har valgt et bet i dag endnu. Log ind og tryk Vælg på et bet.</span>';
+      : `<span class="empty">Ingen har valgt et bet i dag endnu. ${auth.user ? 'Tryk Vælg på et bet' : 'Log ind og tryk Vælg på et bet'}.</span>`;
   }
 
   function renderSide() {
@@ -685,6 +716,42 @@
   });
   document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') e.target.close(); });
   document.addEventListener('visibilitychange', () => { if (slipsLoaded && !document.hidden) loadSlips(); });
+
+  // ---------- phone: bottom bar, one screen at a time ----------
+  const phone = matchMedia('(max-width: 860px)');
+  function setView(v) {
+    document.body.dataset.view = v;
+    document.querySelectorAll('#bottombar [data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === v));
+    if (v === 'picks' && !['today', 'tomorrow'].includes(current)) current = 'today';
+    if (v === 'slips' || v === 'rank') current = v;
+    if (data) renderPicks();
+    if (v === 'chat') { const l = document.getElementById('chat-list'); if (l) l.scrollTop = l.scrollHeight; }
+    scrollTo(0, 0);
+  }
+  function updateBar() {
+    const on = auth.on && !document.getElementById('chat').hidden;
+    document.querySelector('#bottombar [data-view="chat"]').hidden = !on;
+    document.querySelector('#bottombar [data-view="slips"]').hidden = !auth.on;
+    document.querySelector('#bottombar [data-view="rank"]').hidden = !auth.on;
+    const n = data ? slips.filter(x => x.date === data.days[0].date).length : 0, dot = document.getElementById('slips-dot');
+    dot.hidden = !n; dot.textContent = n;
+  }
+  document.getElementById('bottombar').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+  // the desktop tabs keep the phone view in step (e.g. "📸 Upload kupon" under today's picks)
+  const _renderPicks = renderPicks;
+  renderPicks = function () {
+    if (document.body.dataset.view) {
+      const v = current === 'slips' || current === 'rank' ? current : 'picks';
+      if (document.body.dataset.view !== v && document.body.dataset.view !== 'chat' && document.body.dataset.view !== 'stats') {
+        document.body.dataset.view = v;
+        document.querySelectorAll('#bottombar [data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === v));
+      }
+    }
+    _renderPicks(); updateBar();
+  };
+  function phoneMode() { if (phone.matches) { if (!document.body.dataset.view) setView('picks'); } else delete document.body.dataset.view; }
+  phone.addEventListener('change', phoneMode); phoneMode();
+  setInterval(updateBar, 2000);
 
   // ---------- web app: add to the phone's home screen ----------
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
