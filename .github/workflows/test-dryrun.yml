@@ -1,0 +1,42 @@
+name: Test (dry run)
+
+# Runs the bot without posting to Discord or saving anything, on test branches only.
+on:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Copenhagen
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run bot (dry run)
+        shell: pwsh
+        run: ./daily-pick.ps1 -DryRun
+
+      - name: Show reasons and warnings
+        shell: pwsh
+        run: |
+          $d = Get-Content docs/pick.json -Raw | ConvertFrom-Json
+          foreach ($day in $d.days) { foreach ($p in $day.picks) {
+            "[$($day.key)] #$($p.rank) $($p.match) -> $($p.pick) $($p.odds) ($($p.confidence)%)"
+            $p.reasons  | ForEach-Object { "    + $_" }
+            $p.warnings | ForEach-Object { "    ! $_" } } }
+
+      - name: Sample of ESPN standings feed
+        shell: pwsh
+        run: |
+          foreach ($p in 'soccer/uefa.champions', 'soccer/eng.2', 'football/nfl') {
+            $j = Invoke-RestMethod "https://site.api.espn.com/apis/v2/sports/$p/standings"
+            "== $p : children=$(@($j.children).Count)"
+            $e = @($j.children)[0].standings.entries | Select-Object -First 1
+            "team=$($e.team.shortDisplayName) note=$($e.note.description)"
+            ($e.stats | ForEach-Object { "$($_.name)=$($_.value)" }) -join ' '
+          }

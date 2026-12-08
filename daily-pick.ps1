@@ -154,6 +154,141 @@ function Get-InjuryPenalty($injMap, $competitor) {
     return [pscustomobject]@{ Penalty = $pen; Key = $key; Count = $out.Count }
 }
 
+# ---------- standings / motivation ----------
+# ESPN standings live under /apis/v2 (not /apis/site/v2)
+$StandBase = 'https://site.api.espn.com/apis/v2/sports'
+$StandCache = @{}
+
+function Get-StatVal($entry, $name) {
+    $s = @($entry.stats) | Where-Object { $_.name -eq $name } | Select-Object -First 1
+    if ($s -and $null -ne $s.value -and "$($s.value)" -ne '') { return [double]$s.value }
+    return $null
+}
+
+function Get-ZoneName([string]$d) {
+    if (-not $d) { return $null }
+    switch -Regex ($d) {
+        'Relegation' { return 'nedrykning' }
+        'Promotion Play' { return 'oprykningsslutspillet' }
+        'Promotion' { return 'direkte oprykning' }
+        'Round of 16|Last 16' { return 'top 8 (direkte videre)' }
+        'Knockout|Playoff' { return 'playoff-pladserne' }
+        'Champions League' { return 'Champions League-pladserne' }
+        'Europa League' { return 'Europa League-pladserne' }
+        'Conference League' { return 'Conference League-pladserne' }
+        'Championship Round|Champion' { return 'mesterskabsspillet' }
+        default { return $d }
+    }
+}
+
+# one table per group (conference, league phase, ...): teams with rank, points, games left and the zone lines
+function Get-Standings($path) {
+    if ($StandCache.ContainsKey($path)) { return $StandCache[$path] }
+    $tables = @()
+    try {
+        $j = Get-Json "$StandBase/$path/standings"
+        $groups = @()
+        if ($j) {
+            $stack = [System.Collections.Generic.List[object]]::new(); $stack.Add($j)
+            while ($stack.Count) {
+                $n = $stack[0]; $stack.RemoveAt(0)
+                if ($n.standings -and $n.standings.entries) { $groups += , @($n.standings.entries) }
+                foreach ($c in @($n.children)) { if ($c) { $stack.Add($c) } }
+            }
+        }
+        $soccer = $path -like 'soccer/*'; $uefa = $path -like 'soccer/uefa.*'
+        foreach ($g in $groups) {
+            $rows = @(foreach ($e in $g) {
+                if (-not $e.team) { continue }
+                if ($soccer) {
+                    $pts = Get-StatVal $e 'points'; $gp = Get-StatVal $e 'gamesPlayed'; $rk = Get-StatVal $e 'rank'
+                } else {
+                    $w = Get-StatVal $e 'wins'; $l = Get-StatVal $e 'losses'; $t = Get-StatVal $e 'ties'; if ($null -eq $t) { $t = 0 }
+                    if ($null -eq $w -or $null -eq $l) { continue }
+                    $pts = $w + 0.5 * $t; $gp = $w + $l + $t; $rk = Get-StatVal $e 'playoffSeed'
+                }
+                if ($null -eq $pts -or $null -eq $gp) { continue }
+                [pscustomobject]@{ Id = "$($e.team.id)"; Name = $e.team.shortDisplayName; Pts = $pts; GP = $gp; Rank = $rk; Note = $e.note.description }
+            })
+            if ($rows.Count -lt 4) { continue }
+            # order by the feed's own rank, else by points
+            if (@($rows | Where-Object { $null -eq $_.Rank }).Count) { $rows = @($rows | Sort-Object Pts -Descending) } else { $rows = @($rows | Sort-Object Rank) }
+            for ($i = 0; $i -lt $rows.Count; $i++) { $rows[$i].Rank = $i + 1 }
+            $n = $rows.Count
+
+            if ($soccer) { $unit = 3; $close = 3; $total = if ($uefa) { 8 } else { 2 * ($n - 1) } }
+            elseif ($path -like 'football/*') { $unit = 1; $close = 1; $total = 17 }
+            else { $unit = 1; $close = 2; $total = 82 }
+
+            # zone lines: K = last rank inside the zone above the line
+            $lines = if ($uefa) { @() } else { @(@{ K = 1; Goal = 'titlen' }) }
+            if ($path -like 'football/*') { $lines = @(@{ K = 1; Goal = '1.-seedet' }, @{ K = 7; Goal = 'slutspillet' }) }
+            elseif (-not $soccer) { $lines = @(@{ K = 1; Goal = '1.-seedet' }, @{ K = 6; Goal = 'en direkte slutspilsplads' }, @{ K = 10; Goal = 'play-in' }) }
+            elseif (@($rows | Where-Object { $_.Note }).Count) {
+                for ($i = 0; $i -lt $n - 1; $i++) {
+                    $a = $rows[$i].Note; $b = $rows[$i + 1].Note
+                    if ("$a" -eq "$b") { continue }
+                    if ($b -match 'Relegation') { $goal = 'at undg' + [char]0xE5 + ' nedrykning' }
+                    elseif ($a) { $goal = Get-ZoneName $a } else { continue }
+                    if ($i + 1 -eq 1) { $lines = @($lines | Where-Object { $_.K -ne 1 }) }
+                    $lines += @{ K = $i + 1; Goal = $goal }
+                }
+            }
+            elseif ($uefa) { $lines = @(@{ K = 8; Goal = 'top 8 (direkte videre)' }, @{ K = 24; Goal = 'playoff-pladserne' }) }
+            elseif ($n -ge 16) { $lines += @{ K = $n - 3; Goal = 'at undg' + [char]0xE5 + ' nedrykning' } }
+            $lines = @($lines | Where-Object { $_.K -ge 1 -and $_.K -lt $n } | Sort-Object { $_.K })
+
+            $tables += [pscustomobject]@{ Rows = $rows; Lines = $lines; Unit = $unit; Close = $close; Total = $total; Soccer = $soccer }
+        }
+    } catch { Write-Verbose "standings failed: $path $_"; $tables = @() }
+    $StandCache[$path] = $tables
+    return $tables
+}
+
+# what a team has to play for: State = must | none | normal, plus a Danish line explaining it
+function Get-Motivation($path, $competitor) {
+    $id = "$($competitor.team.id)"
+    $tab = Get-Standings $path | Where-Object { $_.Rows.Id -contains $id } | Select-Object -First 1
+    if (-not $tab) { return $null }
+    $rows = $tab.Rows; $me = $rows | Where-Object { $_.Id -eq $id } | Select-Object -First 1
+    $r = $me.Rank; $left = [math]::Max(0, $tab.Total - $me.GP); $maxGain = $tab.Unit * $left
+    $u = if ($tab.Soccer) { 'point' } else { 'sejre' }
+    $fmt = { param($x) if ($x -eq [math]::Floor($x)) { "$x" } else { "$x" -replace '\.', ',' } }
+    $res = [pscustomobject]@{ State = 'normal'; Text = $null; Rank = $r; Pts = $me.Pts; Size = $rows.Count; Left = $left }
+    if ($left -eq 0) { return $res }
+
+    $above = $tab.Lines | Where-Object { $_.K -lt $r } | Select-Object -Last 1     # line the team is chasing
+    $below = $tab.Lines | Where-Object { $_.K -ge $r } | Select-Object -First 1    # line the team is defending
+    $decided = 0; $checked = 0
+    if ($below) {
+        $checked++
+        $nextPts = $rows[$below.K].Pts   # team just below the line
+        $cushion = $me.Pts - $nextPts
+        $chaserLeft = [math]::Max(0, $tab.Total - $rows[$below.K].GP)
+        if ($cushion -le $tab.Close) {
+            $res.State = 'must'
+            $res.Text = "$($me.Name) nr. $r, kun $(& $fmt $cushion) $u foran nr. $($below.K + 1) i kampen om $($below.Goal)"
+            return $res
+        }
+        if ($cushion -gt $tab.Unit * $chaserLeft) { $decided++ }
+    }
+    if ($above) {
+        $checked++
+        $deficit = $rows[$above.K - 1].Pts - $me.Pts
+        if ($deficit -le $tab.Close) {
+            $res.State = 'must'
+            $res.Text = "$($me.Name) nr. $r, $(& $fmt $deficit) $u efter nr. $($above.K) i kampen om $($above.Goal)"
+            return $res
+        }
+        if ($deficit -gt $maxGain) { $decided++ }
+    }
+    if ($checked -gt 0 -and $decided -eq $checked) {
+        $res.State = 'none'
+        $res.Text = "$($me.Name) nr. $r har intet at spille for: placeringen er afgjort"
+    }
+    return $res
+}
+
 # ---------- evaluate one game ----------
 # config "alwaysInclude": "Team Name" = every game, { "team": "Team Name", "date": "yyyy-MM-dd" } = that betting day only
 function Get-ManualTeams([datetime]$betDay) {
@@ -234,6 +369,23 @@ function Measure-Game($league, $ev) {
     elseif ($fi.Count -gt 0) { $reasons += "${fn}: $($fi.Count) mindre frav$([char]0xE6)r, ingen n$([char]0xF8)glespillere" }
     else { $reasons += "${fn}: ingen skader meldt" }
     if ($oi.Key.Count -gt 0) { $reasons += "$on mangler: " + (($oi.Key | ForEach-Object { $_.Name }) -join ', ') }
+
+    # standings: who needs the win (cups and leagues without a table are skipped)
+    try {
+        $fm = Get-Motivation $league.path $fav; $om = Get-Motivation $league.path $opp
+        if ($fm -and $om) {
+            $pu = if ($league.path -like 'soccer/*') { 'p' } else { 'sejre' }
+            $reasons += "Tabel: $fn nr. $($fm.Rank) ($($fm.Pts) $pu) mod $on nr. $($om.Rank) ($($om.Pts) $pu)"
+            switch ($fm.State) {
+                'must' { $adj += 0.015; $reasons += "Skal vinde: $($fm.Text)" }
+                'none' { $adj -= 0.02; $flags += "Kan rotere: $($fm.Text)" }
+            }
+            switch ($om.State) {
+                'must' { $adj -= 0.015; $flags += "Modstanderen k$([char]0xE6)mper: $($om.Text)" }
+                'none' { $adj += 0.01; $reasons += "Modstanderen har intet at spille for: $($om.Text)" }
+            }
+        }
+    } catch { Write-Verbose "motivation failed: $_" }
 
     $pick = $fav.team.displayName; $provider = $odds.Provider
     switch ($bet.Market) {
