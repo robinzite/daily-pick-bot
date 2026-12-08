@@ -46,10 +46,25 @@ function chat_out(int $since = 0): never {
     out(['user' => me(), 'admin' => me() === ADMIN, 'messages' => $msgs]);
 }
 
+// ---------- kuponer (screenshots of people's own bet slips) ----------
+$SLIPS = __DIR__ . '/_slips.php';
+$SLIP_DIR = __DIR__ . '/slip-img';
+const SLIPS_KEEP = 500;   // newest slips kept; older ones (and their pictures) are deleted
+function slips_out(): never {
+    global $SLIPS;
+    out(['user' => me(), 'admin' => me() === ADMIN, 'slips' => array_reverse(load($SLIPS))]);
+}
+// the betting day, as the bot counts it: Danish time, a day runs 06:00-06:00
+function bet_day(): string {
+    $d = new DateTime('now', new DateTimeZone('Europe/Copenhagen'));
+    return $d->modify('-6 hours')->format('Y-m-d');
+}
+
 $a = $_GET['a'] ?? '';
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if ($a === 'state') state();
     if ($a === 'chat') chat_out((int)($_GET['since'] ?? 0));
+    if ($a === 'slips') slips_out();
     fail('Ukendt handling');
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('Kun GET/POST', 405);
@@ -149,6 +164,59 @@ if ($a === 'unsay') {
     flock($fh, LOCK_UN);
     fclose($fh);
     chat_out();
+}
+
+if ($a === 'slip') {
+    if (me() === null) fail('Log ind for at uploade en kupon', 401);
+    if (time() - ($_SESSION['last_slip'] ?? 0) < 5) fail('Vent lige et øjeblik', 429);
+    $note = trim((string)($in['note'] ?? ''));
+    if (mb_strlen($note) > 200) fail('Noten er for lang (max 200 tegn)');
+    $odds = null;
+    $rawOdds = trim(str_replace(',', '.', (string)($in['odds'] ?? '')));
+    if ($rawOdds !== '') {
+        if (!is_numeric($rawOdds) || (float)$rawOdds < 1.01 || (float)$rawOdds > 10000) fail('Odds skal være et tal, fx 1.35');
+        $odds = round((float)$rawOdds, 2);
+    }
+    // the page sends a downscaled picture as a data URL; check it really is a picture before saving it
+    if (!preg_match('#^data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$#', (string)($in['img'] ?? ''), $m)) fail('Vælg et skærmbillede af kuponen');
+    $bin = base64_decode($m[2], true);
+    if ($bin === false || strlen($bin) > 2_500_000) fail('Billedet er for stort');
+    $info = @getimagesizefromstring($bin);
+    $ext = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'][$info[2] ?? 0] ?? null;
+    if ($ext === null) fail('Filen er ikke et billede');
+    if (!is_dir($SLIP_DIR)) mkdir($SLIP_DIR, 0755);
+    $img = 'slip-img/' . bin2hex(random_bytes(12)) . '.' . $ext;
+    file_put_contents(__DIR__ . '/' . $img, $bin);
+    $fh = fopen(__FILE__, 'r');
+    flock($fh, LOCK_EX);
+    $slips = load($SLIPS);
+    $id = $slips ? end($slips)['id'] + 1 : 1;
+    $slips[] = ['id' => $id, 'user' => me(), 'date' => bet_day(), 'ts' => date('c'), 'img' => $img, 'note' => $note, 'odds' => $odds];
+    while (count($slips) > SLIPS_KEEP) { $old = array_shift($slips); @unlink(__DIR__ . '/' . $old['img']); }
+    save($SLIPS, $slips);
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    $_SESSION['last_slip'] = time();
+    slips_out();
+}
+
+if ($a === 'unslip') {
+    if (me() === null) fail('Log ind først', 401);
+    $id = (int)($in['id'] ?? 0);
+    $fh = fopen(__FILE__, 'r');
+    flock($fh, LOCK_EX);
+    $slips = load($SLIPS);
+    foreach ($slips as $i => $sl) {
+        if ($sl['id'] !== $id) continue;
+        if ($sl['user'] !== me() && me() !== ADMIN) { flock($fh, LOCK_UN); fail('Du kan kun slette dine egne kuponer', 403); }
+        @unlink(__DIR__ . '/' . $sl['img']);
+        array_splice($slips, $i, 1);
+        save($SLIPS, $slips);
+        break;
+    }
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    slips_out();
 }
 
 fail('Ukendt handling');

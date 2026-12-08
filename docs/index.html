@@ -155,17 +155,43 @@
   .chat-prev { position: relative; align-self: flex-start; }
   .chat-prev img { max-height: 120px; border-radius: 8px; border: 1px solid var(--line); display: block; }
   .chat-prev button { position: absolute; top: 4px; right: 4px; }
+  /* kuponer */
+  .slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .slip { position: relative; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .slip .shot { display: block; border: 0; padding: 0; background: var(--raised); cursor: zoom-in; }
+  .slip .shot img { display: block; width: 100%; height: 260px; object-fit: cover; object-position: top; }
+  .slip .info { padding: 10px 12px; font-size: .85rem; }
+  .slip .info .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .slip .info .odds-tag { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .slip .note { margin-top: 4px; overflow-wrap: anywhere; }
+  .slip .del { position: absolute; top: 6px; right: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 50%; width: 28px; height: 28px; cursor: pointer; color: var(--muted); }
+  .slip-section { margin-top: 22px; }
+  .slip-section h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .slip-form { display: grid; gap: 10px; }
+  .slip-form .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .slip-form input[type=text] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+  .slip-form .note-in { flex: 1 1 220px; } .slip-form .odds-in { width: 110px; }
+  .slip-form .prev img { max-height: 220px; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .slip-form .err { color: var(--loss); font-size: .85rem; } .slip-form .err:empty { display: none; }
+  .slip-filter { display: flex; gap: 8px; align-items: center; margin: 14px 0 6px; font-size: .9rem; color: var(--muted); }
+  .slip-filter select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  .lightbox::backdrop { background: rgba(0, 0, 0, .8); }
+  .lightbox img { display: block; max-width: 96vw; max-height: 88vh; border-radius: 8px; }
+  .lightbox form { text-align: right; margin-bottom: 6px; }
   /* web app: install button and iPhone hint */
   .appbar { max-width: 1440px; margin: 0 auto; padding: 10px 16px 0; display: flex; justify-content: flex-end; }
   .appbar:empty { display: none; }
   .ios-hint { background: var(--accent-soft); color: var(--text); border: 1px solid var(--accent); border-radius: 10px; padding: 8px 12px; font-size: .85rem; display: flex; gap: 10px; align-items: center; }
   .ios-hint button { margin-left: auto; }
+  footer + footer { grid-area: auto; }
   footer { grid-area: foot; grid-column: 1 / -1; font-size: .75rem; color: var(--muted); text-align: center; }
   footer a { color: var(--accent); }
 </style>
 </head>
 <body>
 <div class="appbar" id="appbar"></div>
+<dialog class="lightbox" id="lightbox"><form method="dialog"><button class="btn" aria-label="Luk">Luk ×</button></form><img alt=""></dialog>
 <form class="topbar" id="login" autocomplete="on"></form>
 <div class="layout">
   <aside class="chat" id="chat" hidden aria-label="Chat">
@@ -179,6 +205,7 @@
       <button class="tab" role="tab" id="tab-today" data-key="today" aria-selected="true">I dag<span class="count"></span><small></small></button>
       <button class="tab" role="tab" id="tab-tomorrow" data-key="tomorrow" aria-selected="false">I morgen<span class="count"></span><small></small></button>
       <button class="tab" role="tab" id="tab-rank" data-key="rank" aria-selected="false" hidden>Rangliste<span class="count"></span><small>Hvem rammer flest</small></button>
+      <button class="tab" role="tab" id="tab-slips" data-key="slips" aria-selected="false" hidden>Kuponer<span class="count"></span><small>Spillernes bets</small></button>
     </div>
     <div id="picks"><div class="card empty">Henter…</div></div>
   </main>
@@ -312,6 +339,8 @@
   function applyState(j) {
     auth = { on: true, user: j.user, votes: j.votes || {}, mine: j.mine || [] };
     document.getElementById('tab-rank').hidden = false;
+    document.getElementById('tab-slips').hidden = false;
+    if (!slipsLoaded) loadSlips();
     renderLogin(); renderChat();
     if (data) { renderPicks(); renderSide(); }
   }
@@ -444,7 +473,7 @@
     readImage(file).then(d => { chatImg = d; showPreview(); }).catch(err => document.getElementById('chat-err').textContent = err.message);
   }
   document.addEventListener('paste', e => {
-    if (!auth.user || !document.getElementById('chat-text')) return;
+    if (!auth.user || !document.getElementById('chat-text') || current === 'slips') return;
     const item = [...((e.clipboardData || {}).items || [])].find(i => i.type.startsWith('image/'));
     if (item) { e.preventDefault(); setImage(item.getAsFile()); }
   });
@@ -483,12 +512,19 @@
   function renderPicks() {
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.key === current));
     if (current === 'rank') return renderRank();
+    if (current === 'slips') return renderSlips();
     const d = data.days.find(x => x.key === current);
     d.picks.forEach(p => p.key = d.date + '|' + p.pick);
     document.getElementById('picks').innerHTML = d.picks.length
       ? d.picks.map(pickCard).join('') +
         (current === 'tomorrow' ? '<p class="meta">Odds og skader for i morgen kan nå at ændre sig. Listen opdateres i morgen kl. 8.</p>' : '')
       : `<div class="card empty">Ingen bets med odds ${data.minOdds}–${data.maxOdds} ${current === 'today' ? 'i dag' : 'i morgen'}.</div>`;
+    if (current === 'today' && auth.on) {
+      const todays = slips.filter(x => x.date === d.date);
+      document.getElementById('picks').insertAdjacentHTML('beforeend', `<section class="slip-section">
+        <h2><span>Spillernes kuponer i dag</span>${auth.user ? '<button class="btn" type="button" data-goto="slips">📸 Upload kupon</button>' : ''}</h2>
+        ${todays.length ? `<div class="slips">${todays.map(slipCard).join('')}</div>` : '<div class="card empty">Ingen har uploadet en kupon i dag endnu.</div>'}</section>`);
+    }
   }
 
   // "Folkets valg": which of today's and tomorrow's bets people have chosen, and who
@@ -542,6 +578,7 @@
       t.querySelector('.count').textContent = x.picks.length + ' bets';
     });
     renderPicks(); renderSide();
+    if (slipsLoaded) gotSlips({ admin: auth.admin, slips });
     refreshLive().then(liveLoop);
     fetch(DATA_URL.replace('pick.json', 'mybets.json') + '?t=' + Date.now()).then(r => r.json()).then(m => {
       mine = Array.isArray(m) ? m : [];
@@ -551,6 +588,90 @@
   }).catch(() => { document.getElementById('picks').innerHTML = '<div class="card empty">Kunne ikke hente picks.</div>'; });
 
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { current = t.dataset.key; renderPicks(); }));
+
+  // ---------- kuponer: screenshots of people's own bet slips (api.php) ----------
+  let slips = [], slipsLoaded = false, slipUser = '', slipImg = null, slipNote = '', slipOdds = '';
+  const okImg = p => /^slip-img\/[a-f0-9]+\.(jpg|png|webp)$/.test(p);
+  function gotSlips(j) {
+    auth.admin = j.admin; slips = j.slips || []; slipsLoaded = true;
+    const today = data ? data.days[0].date : null, n = slips.filter(x => x.date === today).length;
+    document.querySelector('#tab-slips .count').textContent = n ? n + ' i dag' : '';
+    if (data && (current === 'slips' || current === 'today')) renderPicks();
+  }
+  function loadSlips() { return api('slips').then(gotSlips).catch(() => {}); }
+  function slipCard(x) {
+    if (!okImg(x.img)) return '';
+    const t = new Date(x.ts), canDel = auth.user && (auth.user === x.user || auth.admin);
+    return `<div class="card slip">
+      <button class="shot" type="button" data-zoom="${esc(x.img)}" aria-label="Vis kuponen fra ${esc(x.user)} i stor størrelse"><img src="${esc(x.img)}" alt="Kupon fra ${esc(x.user)}" loading="lazy"></button>
+      <div class="info"><div class="top"><b>${esc(x.user)}</b>${x.odds ? `<span class="odds-tag">${Number(x.odds).toFixed(2)}</span>` : ''}</div>
+        <div class="meta">${day(x.date)} · ${t.toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' })}</div>
+        ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}</div>
+      ${canDel ? `<button class="del" type="button" data-unslip="${x.id}" title="Slet kupon" aria-label="Slet kupon">×</button>` : ''}
+    </div>`;
+  }
+  function slipForm() {
+    if (!auth.user) return '<div class="card empty">Log ind øverst for at uploade din kupon.</div>';
+    return `<form class="card slip-form" id="slip-form">
+      <b>📸 Upload din kupon</b>
+      <div class="row"><label class="btn">Vælg skærmbillede<input type="file" accept="image/*" id="slip-file" hidden></label>
+        <span class="meta">eller indsæt med Ctrl+V</span></div>
+      <div class="prev" id="slip-prev">${slipImg ? `<img src="${slipImg}" alt="Kuponen der uploades">` : ''}</div>
+      <div class="row"><input type="text" class="note-in" id="slip-note" maxlength="200" placeholder="Note, fx Bayern + Liverpool, 200 kr" value="${esc(slipNote)}">
+        <input type="text" class="odds-in" id="slip-odds" inputmode="decimal" placeholder="Odds, fx 1.35" value="${esc(slipOdds)}">
+        <button class="btn primary" id="slip-send">Upload</button></div>
+      <div class="err" id="slip-err"></div>
+    </form>`;
+  }
+  function renderSlips() {
+    const people = [...new Set(slips.map(x => x.user))].sort((a, b) => a.localeCompare(b));
+    if (slipUser && !people.includes(slipUser)) slipUser = '';
+    const list = slips.filter(x => !slipUser || x.user === slipUser), byDate = {};
+    list.forEach(x => (byDate[x.date] = byDate[x.date] || []).push(x));
+    document.getElementById('picks').innerHTML = slipForm() +
+      (people.length ? `<div class="slip-filter"><label for="slip-who">Vis</label><select id="slip-who"><option value="">Alle</option>
+        ${people.map(p => `<option${p === slipUser ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select></div>` : '') +
+      (list.length ? Object.keys(byDate).sort().reverse().map(dt => `<section class="slip-section"><h2>${day(dt)}</h2>
+        <div class="slips">${byDate[dt].map(slipCard).join('')}</div></section>`).join('')
+        : '<div class="card empty" style="margin-top:14px">Ingen kuponer endnu.</div>');
+  }
+  function setSlipImage(file) {
+    readImage(file).then(d => { slipImg = d; const el = document.getElementById('slip-prev'); if (el) el.innerHTML = `<img src="${d}" alt="Kuponen der uploades">`; })
+      .catch(err => { const e = document.getElementById('slip-err'); if (e) e.textContent = err.message; });
+  }
+  document.addEventListener('paste', e => {
+    if (current !== 'slips' || !document.getElementById('slip-form')) return;
+    const item = [...((e.clipboardData || {}).items || [])].find(i => i.type.startsWith('image/'));
+    if (item) { e.preventDefault(); setSlipImage(item.getAsFile()); }
+  });
+  document.addEventListener('change', e => {
+    if (e.target.id === 'slip-file') { setSlipImage(e.target.files[0]); e.target.value = ''; }
+    if (e.target.id === 'slip-who') { slipUser = e.target.value; renderSlips(); }
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'slip-note') slipNote = e.target.value;
+    if (e.target.id === 'slip-odds') slipOdds = e.target.value;
+  });
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'slip-form') return;
+    e.preventDefault();
+    const btn = document.getElementById('slip-send'), err = document.getElementById('slip-err');
+    if (!slipImg) { err.textContent = 'Vælg et skærmbillede af kuponen først'; return; }
+    btn.disabled = true; err.textContent = '';
+    api('slip', { img: slipImg, note: slipNote, odds: slipOdds }).then(j => {
+      slipImg = null; slipNote = ''; slipOdds = ''; gotSlips(j);
+    }).catch(x => { err.textContent = x.message; btn.disabled = false; });
+  });
+  document.addEventListener('click', e => {
+    const z = e.target.closest('[data-zoom]');
+    if (z) { const lb = document.getElementById('lightbox'); lb.querySelector('img').src = z.dataset.zoom; lb.showModal(); }
+    const d = e.target.closest('[data-unslip]');
+    if (d && confirm('Slet kuponen?')) api('unslip', { id: Number(d.dataset.unslip) }).then(gotSlips).catch(x => alert(x.message));
+    const g = e.target.closest('[data-goto]');
+    if (g) { current = g.dataset.goto; renderPicks(); scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+  document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') e.target.close(); });
+  document.addEventListener('visibilitychange', () => { if (slipsLoaded && !document.hidden) loadSlips(); });
 
   // ---------- web app: add to the phone's home screen ----------
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
