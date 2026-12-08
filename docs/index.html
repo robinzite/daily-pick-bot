@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dagens Picks</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f7a4d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Picks">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root {
     --bg: #f6f7f9; --card: #ffffff; --text: #14171c; --muted: #5d6673; --line: #e3e6eb; --raised: #eef0f3;
@@ -147,11 +155,17 @@
   .chat-prev { position: relative; align-self: flex-start; }
   .chat-prev img { max-height: 120px; border-radius: 8px; border: 1px solid var(--line); display: block; }
   .chat-prev button { position: absolute; top: 4px; right: 4px; }
+  /* web app: install button and iPhone hint */
+  .appbar { max-width: 1440px; margin: 0 auto; padding: 10px 16px 0; display: flex; justify-content: flex-end; }
+  .appbar:empty { display: none; }
+  .ios-hint { background: var(--accent-soft); color: var(--text); border: 1px solid var(--accent); border-radius: 10px; padding: 8px 12px; font-size: .85rem; display: flex; gap: 10px; align-items: center; }
+  .ios-hint button { margin-left: auto; }
   footer { grid-area: foot; grid-column: 1 / -1; font-size: .75rem; color: var(--muted); text-align: center; }
   footer a { color: var(--accent); }
 </style>
 </head>
 <body>
+<div class="appbar" id="appbar"></div>
 <form class="topbar" id="login" autocomplete="on"></form>
 <div class="layout">
   <aside class="chat" id="chat" hidden aria-label="Chat">
@@ -537,6 +551,30 @@
   }).catch(() => { document.getElementById('picks').innerHTML = '<div class="card empty">Kunne ikke hente picks.</div>'; });
 
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { current = t.dataset.key; renderPicks(); }));
+
+  // ---------- web app: add to the phone's home screen ----------
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  (() => {
+    const bar = document.getElementById('appbar');
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (standalone) return;
+    // Android / Chrome / Edge: the browser offers its own install dialog
+    let prompt = null;
+    addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); prompt = e;
+      bar.innerHTML = '<button class="btn primary" type="button" id="install">📲 Installér app</button>';
+    });
+    addEventListener('appinstalled', () => { bar.innerHTML = ''; });
+    bar.addEventListener('click', e => {
+      if (e.target.id === 'install' && prompt) { prompt.prompt(); prompt.userChoice.finally(() => { prompt = null; bar.innerHTML = ''; }); }
+      if (e.target.id === 'ios-close') { localStorage.setItem('iosHint', '1'); bar.innerHTML = ''; }
+    });
+    // iPhone / iPad (Safari has no install dialog): show how, until it is closed
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && !localStorage.getItem('iosHint')) {
+      bar.innerHTML = '<div class="ios-hint"><span>📲 Få appen: tryk på <b>Del</b> (firkanten med pil op) og vælg <b>Føj til hjemmeskærm</b>.</span><button class="btn" type="button" id="ios-close">OK</button></div>';
+    }
+  })();
 </script>
 </body>
 </html>
