@@ -41,20 +41,3 @@ jobs:
             ($e.stats | ForEach-Object { "$($_.name)=$($_.value)" }) -join ' '
           }
 
-      - name: Sample of sportsgambler injuries page
-        run: |
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
-          curl -sL -A "$UA" -o sg.html -w "== page: %{http_code} %{size_download} bytes\n" https://www.sportsgambler.com/injuries/football/germany-bundesliga/
-          curl -sL -A "$UA" -o terms.html https://www.sportsgambler.com/terms-conditions/
-          cat > /tmp/s.py <<'PY'
-          import re, html
-          s = open('sg.html', encoding='utf-8', errors='ignore').read()
-          i = s.find('class="injury-block"')
-          print('== first injury-block HTML'); print(s[i:i+6000])
-          t = open('terms.html', encoding='utf-8', errors='ignore').read()
-          t = re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>', '', t)
-          t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
-          print('== terms sentences')
-          for m in re.finditer(r'[^.]*(scrap|automat|robot|crawl|spider|reproduc|copy|copied|commercial use|intellectual)[^.]*\.', t, re.I): print('-', m.group(0).strip())
-          PY
-          python3 /tmp/s.py
