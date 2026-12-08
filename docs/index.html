@@ -203,8 +203,17 @@
     body[data-view="slips"] .tabs, body[data-view="rank"] .tabs { display: none; }
     body[data-view] .layout { display: flex; flex-direction: column; }
     body[data-view] .layout > footer { display: none; }
+    body[data-view="app"] .layout > .apphelp { display: block; }
+    .bottombar button { font-size: .66rem; }
     body[data-view="stats"] .layout > footer { display: block; }
   }
+  .apphelp { display: none; }
+  .apphelp .card { display: grid; gap: 12px; }
+  .apphelp ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+  .apphelp .big { font-size: 1.05rem; padding: 12px 18px; justify-self: start; }
+  .apphelp .icon-prev { display: flex; gap: 12px; align-items: center; }
+  .apphelp .icon-prev img { width: 56px; height: 56px; border-radius: 14px; }
+  .apphelp .done { color: var(--accent); font-weight: 600; }
   /* web app: install button and iPhone hint */
   .appbar { max-width: 1440px; margin: 0 auto; padding: 10px 16px 0; display: flex; justify-content: flex-end; }
   .appbar:empty { display: none; }
@@ -247,6 +256,7 @@
     <div class="card hist" id="history"></div>
   </aside>
 
+  <section class="apphelp" id="apphelp" aria-label="Hent appen"></section>
   <footer id="updated"></footer>
   <footer>Ingen bet er sikkert. Spil kun for beløb, du har råd til at tabe. 18+ · Hjælp: <a href="https://www.stopspillet.dk" target="_blank" rel="noopener">StopSpillet.dk</a></footer>
 </div>
@@ -255,6 +265,7 @@
   <button type="button" data-view="chat" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button>
   <button type="button" data-view="slips" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Kuponer<span class="dot" id="slips-dot" hidden></span></button>
   <button type="button" data-view="rank" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Rangliste</button>
+  <button type="button" data-view="app" id="bar-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg>App</button>
   <button type="button" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rekord</button>
 </nav>
 <script>
@@ -742,7 +753,7 @@
   renderPicks = function () {
     if (document.body.dataset.view) {
       const v = current === 'slips' || current === 'rank' ? current : 'picks';
-      if (document.body.dataset.view !== v && document.body.dataset.view !== 'chat' && document.body.dataset.view !== 'stats') {
+      if (document.body.dataset.view !== v && !['chat', 'stats', 'app'].includes(document.body.dataset.view)) {
         document.body.dataset.view = v;
         document.querySelectorAll('#bottombar [data-view]').forEach(b => b.setAttribute('aria-current', b.dataset.view === v));
       }
@@ -754,20 +765,48 @@
   setInterval(updateBar, 2000);
 
   // ---------- web app: add to the phone's home screen ----------
+  let installPrompt = null;
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  function runInstall() {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    installPrompt.userChoice.finally(() => { installPrompt = null; document.getElementById('appbar').innerHTML = ''; renderAppHelp(); });
+  }
+  // the "App" screen on phones: an install button where the browser has one, otherwise the steps for this phone and browser
+  function renderAppHelp(installed) {
+    const el = document.getElementById('apphelp'), ua = navigator.userAgent;
+    const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const inApp = /FBAN|FBAV|Instagram|Messenger|Line\/|GSA\/|Snapchat/i.test(ua), safari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+    let body;
+    if (installed || isStandalone()) body = '<p class="done">✓ Appen er installeret. Du finder "Picks" på din hjemmeskærm.</p>';
+    else if (installPrompt) body = '<p>Tryk på knappen, så lægger telefonen appen på din hjemmeskærm.</p><button class="btn primary big" type="button" id="install-big">📲 Installér app</button>';
+    else if (inApp) body = `<p>Du har åbnet siden inde i en anden app (fx Messenger eller Instagram). Derfra kan den ikke installeres.</p>
+      <ol><li>Tryk på <b>⋯</b> eller <b>⋮</b> i hjørnet.</li><li>Vælg <b>Åbn i ${ios ? 'Safari' : 'Chrome'}</b> (eller "Åbn i browser").</li><li>Kom tilbage hertil og tryk <b>App</b> igen.</li></ol>`;
+    else if (ios && !safari) body = `<p>På iPhone er det nemmest fra <b>Safari</b>.</p>
+      <ol><li>Kopiér adressen: <b>${esc(location.host + location.pathname)}</b></li><li>Åbn den i <b>Safari</b>.</li><li>Tryk <b>Del</b> <span aria-hidden="true">(firkanten med pil op)</span> nederst.</li><li>Scroll ned og vælg <b>Føj til hjemmeskærm</b>, og tryk <b>Tilføj</b>.</li></ol>`;
+    else if (ios) body = `<ol><li>Tryk <b>Del</b> nederst på skærmen (firkanten med en pil op).</li><li>Scroll ned i listen og vælg <b>Føj til hjemmeskærm</b>.</li><li>Tryk <b>Tilføj</b> øverst til højre.</li></ol>`;
+    else body = `<ol><li>Tryk på menuen <b>⋮</b> øverst til højre i Chrome.</li><li>Vælg <b>Installér app</b> eller <b>Føj til startskærm</b>.</li><li>Tryk <b>Installér</b>.</li></ol>
+      <p class="meta">Kan du ikke se punktet, så åbn siden i Chrome. Samsung Internet: menuen ☰ → <b>Tilføj side til</b> → <b>Startskærm</b>.</p>`;
+    el.innerHTML = `<h2>Hent appen</h2><div class="card">
+      <div class="icon-prev"><img src="apple-touch-icon.png" alt=""><div><b>Picks</b><div class="meta">Dagens picks, kuponer og chat på din hjemmeskærm</div></div></div>
+      ${body}</div>`;
+  }
+  document.getElementById('apphelp').addEventListener('click', e => { if (e.target.id === 'install-big') runInstall(); });
+  renderAppHelp();
+  if (isStandalone()) document.getElementById('bar-app').hidden = true;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   (() => {
     const bar = document.getElementById('appbar');
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     if (standalone) return;
     // Android / Chrome / Edge: the browser offers its own install dialog
-    let prompt = null;
     addEventListener('beforeinstallprompt', e => {
-      e.preventDefault(); prompt = e;
+      e.preventDefault(); installPrompt = e; renderAppHelp();
       bar.innerHTML = '<button class="btn primary" type="button" id="install">📲 Installér app</button>';
     });
-    addEventListener('appinstalled', () => { bar.innerHTML = ''; });
+    addEventListener('appinstalled', () => { bar.innerHTML = ''; installPrompt = null; renderAppHelp(true); });
     bar.addEventListener('click', e => {
-      if (e.target.id === 'install' && prompt) { prompt.prompt(); prompt.userChoice.finally(() => { prompt = null; bar.innerHTML = ''; }); }
+      if (e.target.id === 'install') runInstall();
       if (e.target.id === 'ios-close') { localStorage.setItem('iosHint', '1'); bar.innerHTML = ''; }
     });
     // iPhone / iPad (Safari has no install dialog): show how, until it is closed
