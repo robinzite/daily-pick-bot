@@ -84,6 +84,11 @@
   .hrow .r { color: var(--muted); font-variant-numeric: tabular-nums; }
   .hrow .m { color: var(--muted); font-size: .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hrow .o { font-variant-numeric: tabular-nums; }
+  .chosen .hrow { border-top: 1px solid var(--line); padding-top: 8px; grid-template-columns: 52px minmax(0, 1fr) auto auto; }
+  .chosen .hrow .r { white-space: nowrap; }
+  .chosen .hrow:first-child { border-top: 0; padding-top: 0; }
+  .chosen .who { grid-column: 2 / -1; font-size: .8rem; color: var(--text); }
+  .chosen .who b { color: var(--accent); }
   @media (max-width: 480px) { .tab { padding: 8px; font-size: .9rem; } .tab .count { float: none; display: block; } }
   .tag { display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
   .won { background: var(--accent-soft); color: var(--accent); }
@@ -165,6 +170,10 @@
   </main>
 
   <aside class="side">
+    <div id="chosen-box" hidden>
+      <h2>Folkets valg</h2>
+      <div class="card" id="chosen"></div>
+    </div>
     <h2>Rekord</h2>
     <div class="card" id="record"></div>
     <h2>Tidligere bets</h2>
@@ -468,7 +477,29 @@
       : `<div class="card empty">Ingen bets med odds ${data.minOdds}–${data.maxOdds} ${current === 'today' ? 'i dag' : 'i morgen'}.</div>`;
   }
 
+  // "Folkets valg": which of today's and tomorrow's bets people have chosen, and who
+  function renderChosen() {
+    const box = document.getElementById('chosen-box');
+    box.hidden = !auth.on;
+    if (!auth.on) return;
+    const rows = [];
+    data.days.forEach(d => d.picks.forEach(p => {
+      const names = auth.votes[d.date + '|' + p.pick] || [];
+      if (names.length) rows.push({ d, p, names });
+    }));
+    rows.sort((a, b) => b.names.length - a.names.length || new Date(a.p.start) - new Date(b.p.start));
+    const el = document.getElementById('chosen');
+    el.className = 'card chosen';
+    el.innerHTML = rows.length ? rows.map(({ d, p, names }) => `
+      <div class="hrow"><span class="r">${d.key === 'today' ? 'I dag' : 'I mrg.'}</span>
+        <span>${esc(p.pick)}<div class="m">${esc(p.match)} · ${time(p.start)}</div></span>
+        <span class="o">${p.estimated ? '≈' : ''}${p.odds.toFixed(2)}</span><span class="tag ${names.length > 1 ? 'won' : 'pending'}">${names.length} 👤</span>
+        <div class="who">Valgt af ${names.map(n => n === auth.user ? '<b>dig</b>' : esc(n)).join(', ')}</div></div>`).join('')
+      : '<span class="empty">Ingen har valgt et bet i dag endnu. Log ind og tryk Vælg på et bet.</span>';
+  }
+
   function renderSide() {
+    renderChosen();
     const r = data.record;
     const block = (label, x) => `<p class="record-label">${label}</p><div class="record">
       <div><b>${x.won}</b>Vundet</div><div><b>${x.lost}</b>Tabt</div><div><b>${units(x.units)}</b>Units</div></div>`;
