@@ -464,7 +464,7 @@
     d.picks.forEach(p => p.key = d.date + '|' + p.pick);
     document.getElementById('picks').innerHTML = d.picks.length
       ? d.picks.map(pickCard).join('') +
-        (current === 'tomorrow' ? '<p class="meta">Odds og skader for i morgen kan nå at ændre sig. Listen opdateres i morgen kl. 11.</p>' : '')
+        (current === 'tomorrow' ? '<p class="meta">Odds og skader for i morgen kan nå at ændre sig. Listen opdateres i morgen kl. 8.</p>' : '')
       : `<div class="card empty">Ingen bets med odds ${data.minOdds}–${data.maxOdds} ${current === 'today' ? 'i dag' : 'i morgen'}.</div>`;
   }
 

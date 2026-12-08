@@ -2,8 +2,11 @@ name: Daily pick
 
 on:
   schedule:
-    - cron: '0 10 * * *'   # 10:00 UTC = 11:00 dansk vintertid (12:00 sommertid)
+    - cron: '0 7 * * *'    # 07:00 UTC = 08:00 dansk vintertid (09:00 sommertid)
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/blank.yml']   # kør med det samme, når tidsplanen ændres
 
 permissions:
   contents: write

@@ -1,7 +1,7 @@
 # Sådan kommer botten på din one.com-side
 
 **Sådan hænger det sammen:**
-- **GitHub** kører botten gratis hver dag kl. 11 og gemmer dagens picks. one.com's webhotel kan ikke køre botten selv.
+- **GitHub** kører botten gratis hver dag kl. 8 og gemmer dagens picks. one.com's webhotel kan ikke køre botten selv.
 - **one.com** viser siden på dit domæne og henter de nyeste picks fra GitHub, hver gang nogen åbner den.
 
 Din PC behøver ikke være tændt.
