@@ -221,21 +221,22 @@ function Get-Standings($path) {
             else { $unit = 1; $close = 2; $total = 82 }
 
             # zone lines: K = last rank inside the zone above the line
-            $lines = if ($uefa) { @() } else { @(@{ K = 1; Goal = 'titlen' }) }
-            if ($path -like 'football/*') { $lines = @(@{ K = 1; Goal = '1.-seedet' }, @{ K = 7; Goal = 'slutspillet' }) }
-            elseif (-not $soccer) { $lines = @(@{ K = 1; Goal = '1.-seedet' }, @{ K = 6; Goal = 'en direkte slutspilsplads' }, @{ K = 10; Goal = 'play-in' }) }
+            $lines = [System.Collections.Generic.List[object]]::new()
+            if (-not $uefa) { $lines.Add(@{ K = 1; Goal = 'titlen' }) }
+            if ($path -like 'football/*') { $lines.Clear(); $lines.Add(@{ K = 1; Goal = '1.-seedet' }); $lines.Add(@{ K = 7; Goal = 'slutspillet' }) }
+            elseif (-not $soccer) { $lines.Clear(); $lines.Add(@{ K = 1; Goal = '1.-seedet' }); $lines.Add(@{ K = 6; Goal = 'en direkte slutspilsplads' }); $lines.Add(@{ K = 10; Goal = 'play-in' }) }
             elseif (@($rows | Where-Object { $_.Note }).Count) {
                 for ($i = 0; $i -lt $n - 1; $i++) {
                     $a = $rows[$i].Note; $b = $rows[$i + 1].Note
                     if ("$a" -eq "$b") { continue }
                     if ($b -match 'Relegation') { $goal = 'at undg' + [char]0xE5 + ' nedrykning' }
                     elseif ($a) { $goal = Get-ZoneName $a } else { continue }
-                    if ($i + 1 -eq 1) { $lines = @($lines | Where-Object { $_.K -ne 1 }) }
-                    $lines += @{ K = $i + 1; Goal = $goal }
+                    if ($i + 1 -eq 1) { [void]$lines.RemoveAll([Predicate[object]]{ param($x) $x.K -eq 1 }) }
+                    $lines.Add(@{ K = $i + 1; Goal = $goal })
                 }
             }
-            elseif ($uefa) { $lines = @(@{ K = 8; Goal = 'top 8 (direkte videre)' }, @{ K = 24; Goal = 'playoff-pladserne' }) }
-            elseif ($n -ge 16) { $lines += @{ K = $n - 3; Goal = 'at undg' + [char]0xE5 + ' nedrykning' } }
+            elseif ($uefa) { $lines.Add(@{ K = 8; Goal = 'top 8 (direkte videre)' }); $lines.Add(@{ K = 24; Goal = 'playoff-pladserne' }) }
+            elseif ($n -ge 16) { $lines.Add(@{ K = $n - 3; Goal = 'at undg' + [char]0xE5 + ' nedrykning' }) }
             $lines = @($lines | Where-Object { $_.K -ge 1 -and $_.K -lt $n } | Sort-Object { $_.K })
 
             $tables += [pscustomobject]@{ Rows = $rows; Lines = $lines; Unit = $unit; Close = $close; Total = $total; Soccer = $soccer }
