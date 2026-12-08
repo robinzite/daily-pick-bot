@@ -60,11 +60,70 @@ function bet_day(): string {
     return $d->modify('-6 hours')->format('Y-m-d');
 }
 
+// ---------- push notifications ----------
+// Phones subscribe here. A push carries no text: the phone then asks ?a=pushnews what to show.
+// That way nothing has to be encrypted, and PHP only needs openssl to sign the request (VAPID).
+// The signing key lives in _push_keys.php, which you upload yourself (it is not on GitHub).
+$PUSH = __DIR__ . '/_push.php';
+$PUSH_KEYS = __DIR__ . '/_push_keys.php';
+$PUSH_LAST = __DIR__ . '/_push_last.php';
+const PUSH_TOKEN_SHA256 = '0c4c42c08f93b31c6797f893b4af2f743087c42732b18068fc8ae8f171bee0e3';   // GitHub's PUSH_TOKEN; only its hash is here
+const CHAT_PUSH_GAP = 180;   // seconds: at most one chat notification this often
+function push_token_ok(): bool {
+    $t = (string)($_SERVER['HTTP_X_PUSH_TOKEN'] ?? '');
+    return $t !== '' && hash_equals(PUSH_TOKEN_SHA256, hash('sha256', $t));
+}
+function b64u(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
+// openssl signs ECDSA as DER; web push wants the two 32-byte numbers r and s side by side
+function der_to_raw(string $der): string {
+    $rl = ord($der[3]); $r = substr($der, 4, $rl);
+    $sl = ord($der[5 + $rl]); $s = substr($der, 6 + $rl, $sl);
+    $fix = fn(string $x) => str_pad(ltrim($x, "\0"), 32, "\0", STR_PAD_LEFT);
+    return $fix($r) . $fix($s);
+}
+function vapid_header(string $endpoint, array $keys): ?string {
+    $u = parse_url($endpoint);
+    $head = b64u(json_encode(['typ' => 'JWT', 'alg' => 'ES256']));
+    $claims = b64u(json_encode(['aud' => $u['scheme'] . '://' . $u['host'] . (isset($u['port']) ? ':' . $u['port'] : ''), 'exp' => time() + 12 * 3600,
+        'sub' => 'https://' . ($_SERVER['HTTP_HOST'] ?? 'localhost')]));
+    if (!openssl_sign("$head.$claims", $der, $keys['pem'], OPENSSL_ALGO_SHA256)) return null;
+    return 'vapid t=' . "$head.$claims." . b64u(der_to_raw($der)) . ', k=' . $keys['pub'];
+}
+// sends one notification to every subscribed phone (except the person who caused it)
+function push_send(string $title, string $body, string $url, string $tag, ?string $skipUser = null): int {
+    global $PUSH, $PUSH_KEYS, $PUSH_LAST;
+    $keys = load($PUSH_KEYS);
+    if (empty($keys['pem']) || empty($keys['pub']) || !function_exists('curl_multi_init')) return 0;
+    save($PUSH_LAST, ['title' => $title, 'body' => $body, 'url' => $url, 'tag' => $tag, 'ts' => time()]);
+    $subs = load($PUSH);
+    $mh = curl_multi_init(); $handles = [];
+    foreach ($subs as $k => $sub) {
+        if ($skipUser !== null && ($sub['user'] ?? null) === $skipUser) continue;
+        $auth = vapid_header($sub['endpoint'], $keys);
+        if ($auth === null) continue;
+        $ch = curl_init($sub['endpoint']);
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => '', CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8,
+            CURLOPT_HTTPHEADER => ['TTL: 43200', 'Urgency: normal', 'Content-Length: 0', 'Authorization: ' . $auth]]);
+        curl_multi_add_handle($mh, $ch); $handles[$k] = $ch;
+    }
+    do { $st = curl_multi_exec($mh, $running); if ($running) curl_multi_select($mh, 1); } while ($running && $st === CURLM_OK);
+    $gone = []; $sent = 0;
+    foreach ($handles as $k => $ch) {
+        $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        if ($code === 404 || $code === 410) $gone[] = $k; elseif ($code >= 200 && $code < 300) $sent++;
+        curl_multi_remove_handle($mh, $ch); curl_close($ch);
+    }
+    curl_multi_close($mh);
+    if ($gone) { $subs = load($PUSH); foreach ($gone as $k) unset($subs[$k]); save($PUSH, $subs); }   // phone uninstalled or said no
+    return $sent;
+}
+
 $a = $_GET['a'] ?? '';
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if ($a === 'state') state();
     if ($a === 'chat') chat_out((int)($_GET['since'] ?? 0));
     if ($a === 'slips') slips_out();
+    if ($a === 'pushnews') { $m = load($PUSH_LAST); out(['title' => $m['title'] ?? 'Dagens Picks', 'body' => $m['body'] ?? 'Der er nyt på siden', 'url' => $m['url'] ?? './', 'tag' => $m['tag'] ?? 'picks']); }
     fail('Ukendt handling');
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('Kun GET/POST', 405);
@@ -144,6 +203,10 @@ if ($a === 'say') {
     flock($fh, LOCK_UN);
     fclose($fh);
     $_SESSION['last_say'] = time();
+    $last = load($PUSH_LAST);
+    if (($last['tag'] ?? '') !== 'chat' || time() - (int)($last['ts'] ?? 0) > CHAT_PUSH_GAP) {
+        push_send('💬 ' . me() . ' i chatten', $text !== '' ? mb_substr($text, 0, 120) : '📷 Har sendt et billede', './#chat', 'chat', me());
+    }
     chat_out();
 }
 
@@ -189,6 +252,7 @@ if ($a === 'slip') {
     flock($fh, LOCK_UN);
     fclose($fh);
     $_SESSION['last_slip'] = time();
+    push_send('🧾 ' . me() . ' har uploadet en kupon', 'Se den under Kuponer', './#slips', 'slip', me());
     slips_out();
 }
 
@@ -230,6 +294,37 @@ if ($a === 'unslip') {
     flock($fh, LOCK_UN);
     fclose($fh);
     slips_out();
+}
+
+if ($a === 'pushsub' || $a === 'pushunsub') {
+    $sub = $in['sub'] ?? null;
+    $ep = is_array($sub) ? (string)($sub['endpoint'] ?? '') : '';
+    if (!preg_match('#^https://[^\s]{10,600}$#', $ep)) fail('Ukendt abonnement');
+    $fh = fopen(__FILE__, 'r');
+    flock($fh, LOCK_EX);
+    $subs = load($PUSH);
+    $key = hash('sha256', $ep);
+    if ($a === 'pushsub') {
+        $k = $sub['keys'] ?? [];
+        $p256 = (string)($k['p256dh'] ?? ''); $auth = (string)($k['auth'] ?? '');
+        if (!preg_match('/^[A-Za-z0-9_-]{40,200}$/', $p256) || !preg_match('/^[A-Za-z0-9_-]{10,60}$/', $auth)) { flock($fh, LOCK_UN); fail('Ukendt abonnement'); }
+        if (!isset($subs[$key]) && count($subs) >= 1000) { flock($fh, LOCK_UN); fail('Der er for mange abonnenter lige nu'); }
+        $subs[$key] = ['endpoint' => $ep, 'keys' => ['p256dh' => $p256, 'auth' => $auth], 'user' => me(), 'ts' => date('c')];
+    } else {
+        unset($subs[$key]);
+    }
+    save($PUSH, $subs);
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    out(['ok' => true]);
+}
+
+// GitHub calls this each morning after the bot has run
+if ($a === 'pushpicks') {
+    if (!push_token_ok()) fail('Ingen adgang', 403);
+    $title = mb_substr(trim((string)($in['title'] ?? 'Dagens picks er klar')), 0, 80);
+    $body = mb_substr(trim((string)($in['body'] ?? '')), 0, 200);
+    out(['ok' => true, 'sent' => push_send($title, $body, './#picks', 'picks')]);
 }
 
 fail('Ukendt handling');

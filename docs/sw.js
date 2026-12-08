@@ -1,6 +1,6 @@
 // Web-app service worker: always fetches the newest page, and shows the last copy when offline.
 // Picks (GitHub), login, votes and chat (api.php) are never cached.
-const CACHE = 'picks-v1';
+const CACHE = 'picks-v2';
 const ASSETS = ['manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png'];
 const SHELL = ['./', ...ASSETS];
 
@@ -20,4 +20,21 @@ self.addEventListener('fetch', e => {
     }
     return res;
   }).catch(() => caches.match(req.mode === 'navigate' ? './' : req)));
+});
+
+// Push: the message carries no text, so ask the site what it is about, then show it
+self.addEventListener('push', e => {
+  e.waitUntil(fetch('api.php?a=pushnews', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})).then(m =>
+    self.registration.showNotification(m.title || 'Dagens Picks', {
+      body: m.body || 'Der er nyt på siden', icon: 'icon-192.png', badge: 'icon-192.png',
+      tag: m.tag || 'picks', renotify: true, data: { url: m.url || './' } })));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL(e.notification.data && e.notification.data.url || './', self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const c = list.find(w => w.url.startsWith(self.registration.scope));
+    if (c) return c.navigate(url).then(w => (w || c).focus()).catch(() => c.focus());
+    return clients.openWindow(url);
+  }));
 });

@@ -387,6 +387,7 @@
     if (!slipsLoaded) loadSlips();
     renderLogin(); renderChat();
     if (data) { renderPicks(); renderSide(); }
+    if (typeof syncPushUser === 'function') { syncPushUser(); renderPush(); }
   }
   api('state').then(applyState).catch(() => {});   // no api.php (fx GitHub Pages): the page works without login
   document.getElementById('login').addEventListener('submit', e => {
@@ -789,11 +790,63 @@
       <p class="meta">Kan du ikke se punktet, så åbn siden i Chrome. Samsung Internet: menuen ☰ → <b>Tilføj side til</b> → <b>Startskærm</b>.</p>`;
     el.innerHTML = `<h2>Hent appen</h2><div class="card">
       <div class="icon-prev"><img src="apple-touch-icon.png" alt=""><div><b>Picks</b><div class="meta">Dagens picks, kuponer og chat på din hjemmeskærm</div></div></div>
-      ${body}</div>`;
+      ${body}</div>
+      <h2 style="margin-top:22px">Notifikationer</h2><div class="card" id="push-card"><p class="meta">Tjekker…</p></div>`;
+    renderPush();
+  }
+
+  // ---------- push notifications: "Dagens picks er klar" kl. 8, new kuponer and chat messages ----------
+  const VAPID_PUBLIC = 'BBZBzWdNvJVMInIzdztEqLIRraAdL2zSviDZRxkfmdmP_bydkOIgwCLhH51vIk46WKOMenJZL-mCW8zd2TNgN6E';
+  const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const u8 = b => Uint8Array.from(atob(b.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  async function pushSub() { const reg = await navigator.serviceWorker.ready; return reg.pushManager.getSubscription(); }
+  async function renderPush(msg = '') {
+    const el = document.getElementById('push-card');
+    if (!el) return;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let html;
+    if (!auth.on) html = '<p class="meta">Notifikationer virker kun på jeres egen side (one.com).</p>';
+    else if (!pushSupported()) html = ios && !isStandalone()
+      ? '<p>På iPhone skal appen først ligge på hjemmeskærmen (se ovenfor). Åbn den derfra og kom tilbage hertil.</p>'
+      : '<p class="meta">Din browser kan ikke vise notifikationer. Prøv Chrome på Android eller appen fra hjemmeskærmen på iPhone (iOS 16.4 eller nyere).</p>';
+    else if (Notification.permission === 'denied') html = '<p>Notifikationer er slået fra for siden i telefonens indstillinger. Slå dem til dér, og kom tilbage hertil.</p>';
+    else {
+      const on = !!(await pushSub().catch(() => null));
+      html = `<p>Få besked, når <b>dagens picks er klar</b> kl. 8, når nogen <b>uploader en kupon</b>, og når der skrives i <b>chatten</b>.</p>
+        <button class="btn ${on ? '' : 'primary '}big" type="button" id="push-toggle">${on ? '🔕 Slå notifikationer fra' : '🔔 Slå notifikationer til'}</button>
+        ${on ? '<p class="done">✓ Notifikationer er slået til på denne telefon.</p>' : ''}`;
+    }
+    el.innerHTML = html + (msg ? `<p class="meta">${esc(msg)}</p>` : '');
+  }
+  async function togglePush() {
+    const btn = document.getElementById('push-toggle'); btn.disabled = true;
+    try {
+      const sub = await pushSub();
+      if (sub) { await api('pushunsub', { sub: sub.toJSON() }).catch(() => {}); await sub.unsubscribe(); return renderPush('Notifikationer er slået fra.'); }
+      if (await Notification.requestPermission() !== 'granted') return renderPush('Du sagde nej til notifikationer.');
+      const reg = await navigator.serviceWorker.ready;
+      const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID_PUBLIC) });
+      await api('pushsub', { sub: s.toJSON() });
+      renderPush();
+    } catch (e) { renderPush('Det virkede ikke: ' + e.message); }
+  }
+  document.addEventListener('click', e => { if (e.target.id === 'push-toggle') togglePush(); });
+  // keep the name on this phone's subscription up to date, so people don't get notified about their own messages
+  let pushSynced = null;
+  function syncPushUser() {
+    if (!pushSupported() || !auth.on || pushSynced === auth.user) return;
+    pushSynced = auth.user;
+    pushSub().then(s => s && api('pushsub', { sub: s.toJSON() })).catch(() => {});
   }
   document.getElementById('apphelp').addEventListener('click', e => { if (e.target.id === 'install-big') runInstall(); });
   renderAppHelp();
-  if (isStandalone()) document.getElementById('bar-app').hidden = true;
+  // the link in a notification (#chat, #slips, #picks) opens that screen
+  function openFromHash() {
+    const h = location.hash.slice(1);
+    if (['chat', 'slips', 'picks', 'rank', 'stats', 'app'].includes(h) && document.body.dataset.view) setView(h);
+    else if (h === 'slips') { current = 'slips'; if (data) renderPicks(); }
+  }
+  addEventListener('hashchange', openFromHash); openFromHash();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   (() => {
     const bar = document.getElementById('appbar');

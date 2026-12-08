@@ -6,3 +6,6 @@ _chat.php
 docs/chat-img/
 _slips.php
 docs/slip-img/
+_push.php
+_push_keys.php
+_push_last.php
