@@ -231,6 +231,7 @@ function Get-Standings($path) {
                     if ("$a" -eq "$b") { continue }
                     if ($b -match 'Relegation') { $goal = 'at undg' + [char]0xE5 + ' nedrykning' }
                     elseif ($a) { $goal = Get-ZoneName $a } else { continue }
+                    if ($b -and (Get-ZoneName $b) -eq $goal) { continue }   # e.g. seeded / unseeded playoff spots
                     if ($i + 1 -eq 1) { [void]$lines.RemoveAll([Predicate[object]]{ param($x) $x.K -eq 1 }) }
                     $lines.Add(@{ K = $i + 1; Goal = $goal })
                 }
@@ -268,7 +269,8 @@ function Get-Motivation($path, $competitor) {
         $chaserLeft = [math]::Max(0, $tab.Total - $rows[$below.K].GP)
         if ($cushion -le $tab.Close) {
             $res.State = 'must'
-            $res.Text = "$($me.Name) nr. $r, kun $(& $fmt $cushion) $u foran nr. $($below.K + 1) i kampen om $($below.Goal)"
+            $gap = if ($cushion -le 0) { "lige p$([char]0xE5) point med" } else { "kun $(& $fmt $cushion) $u foran" }
+            $res.Text = "$($me.Name) nr. $r, $gap nr. $($below.K + 1) i kampen om $($below.Goal)"
             return $res
         }
         if ($cushion -gt $tab.Unit * $chaserLeft) { $decided++ }
