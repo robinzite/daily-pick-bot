@@ -240,7 +240,7 @@ function Get-Standings($path) {
 
             $tables += [pscustomobject]@{ Rows = $rows; Lines = $lines; Unit = $unit; Close = $close; Total = $total; Soccer = $soccer }
         }
-    } catch { Write-Verbose "standings failed: $path $_"; $tables = @() }
+    } catch { Write-Warning "standings failed: $path $_ $($_.InvocationInfo.PositionMessage)"; $tables = @() }
     $StandCache[$path] = $tables
     return $tables
 }
@@ -385,7 +385,7 @@ function Measure-Game($league, $ev) {
                 'none' { $adj += 0.01; $reasons += "Modstanderen har intet at spille for: $($om.Text)" }
             }
         }
-    } catch { Write-Verbose "motivation failed: $_" }
+    } catch { Write-Warning "motivation failed: $_ $($_.InvocationInfo.PositionMessage)" }
 
     $pick = $fav.team.displayName; $provider = $odds.Provider
     switch ($bet.Market) {
