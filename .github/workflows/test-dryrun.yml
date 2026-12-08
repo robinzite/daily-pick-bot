@@ -44,10 +44,17 @@ jobs:
       - name: Sample of sportsgambler injuries page
         run: |
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
-          echo "== robots.txt"; curl -sL -A "$UA" https://www.sportsgambler.com/robots.txt | head -60
-          curl -sL -A "$UA" -o sg.html -w "== page: %{http_code} %{size_download} bytes\n" https://www.sportsgambler.com/injuries/football/
-          echo "== class names (most common)"; grep -o 'class="[^"]*"' sg.html | sort | uniq -c | sort -rn | head -40
-          echo "== injury-page links"; grep -o 'href="[^"]*injuries[^"]*"' sg.html | sort -u | head -60
-          echo "== terms links"; grep -io 'href="[^"]*\(terms\|conditions\)[^"]*"' sg.html | sort -u
-          echo "== text sample"; python3 -c "import re,html;s=open('sg.html',encoding='utf-8',errors='ignore').read();s=re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>','',s);i=s.find('Premier League');t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' | ',s[max(0,i-500):i+6000])));print(t[:5000])"
-          echo "== html sample"; python3 -c "s=open('sg.html',encoding='utf-8',errors='ignore').read();i=s.find('injury');print(s[i-1500:i+3500])"
+          curl -sL -A "$UA" -o sg.html -w "== page: %{http_code} %{size_download} bytes\n" https://www.sportsgambler.com/injuries/football/germany-bundesliga/
+          curl -sL -A "$UA" -o terms.html https://www.sportsgambler.com/terms-conditions/
+          cat > /tmp/s.py <<'PY'
+          import re, html
+          s = open('sg.html', encoding='utf-8', errors='ignore').read()
+          i = s.find('class="injury-block"')
+          print('== first injury-block HTML'); print(s[i:i+6000])
+          t = open('terms.html', encoding='utf-8', errors='ignore').read()
+          t = re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>', '', t)
+          t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
+          print('== terms sentences')
+          for m in re.finditer(r'[^.]*(scrap|automat|robot|crawl|spider|reproduc|copy|copied|commercial use|intellectual)[^.]*\.', t, re.I): print('-', m.group(0).strip())
+          PY
+          python3 /tmp/s.py
