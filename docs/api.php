@@ -177,6 +177,16 @@ if ($a === 'slip') {
         if (!is_numeric($rawOdds) || (float)$rawOdds < 1.01 || (float)$rawOdds > 10000) fail('Odds skal være et tal, fx 1.35');
         $odds = round((float)$rawOdds, 2);
     }
+    // the matches on the slip, read from the picture and checked by the player
+    $legs = [];
+    foreach (array_slice(is_array($in['legs'] ?? null) ? $in['legs'] : [], 0, 15) as $leg) {
+        $pick = trim((string)($leg['pick'] ?? ''));
+        $lo = trim(str_replace(',', '.', (string)($leg['odds'] ?? '')));
+        if ($pick === '' && $lo === '') continue;
+        if ($pick === '' || mb_strlen($pick) > 80) fail('Hver kamp skal have et navn (max 80 tegn)');
+        if (!is_numeric($lo) || (float)$lo < 1.01 || (float)$lo > 1000) fail("Odds for \"$pick\" skal være et tal, fx 1.19");
+        $legs[] = ['pick' => $pick, 'odds' => round((float)$lo, 2)];
+    }
     // the page sends a downscaled picture as a data URL; check it really is a picture before saving it
     if (!preg_match('#^data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$#', (string)($in['img'] ?? ''), $m)) fail('Vælg et skærmbillede af kuponen');
     $bin = base64_decode($m[2], true);
@@ -191,7 +201,7 @@ if ($a === 'slip') {
     flock($fh, LOCK_EX);
     $slips = load($SLIPS);
     $id = $slips ? end($slips)['id'] + 1 : 1;
-    $slips[] = ['id' => $id, 'user' => me(), 'date' => bet_day(), 'ts' => date('c'), 'img' => $img, 'note' => $note, 'odds' => $odds];
+    $slips[] = ['id' => $id, 'user' => me(), 'date' => bet_day(), 'ts' => date('c'), 'img' => $img, 'note' => $note, 'odds' => $odds, 'legs' => $legs];
     while (count($slips) > SLIPS_KEEP) { $old = array_shift($slips); @unlink(__DIR__ . '/' . $old['img']); }
     save($SLIPS, $slips);
     flock($fh, LOCK_UN);
