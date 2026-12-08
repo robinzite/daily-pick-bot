@@ -11,6 +11,7 @@ Esports (LoL, CS2) isn't included because ESPN doesn't cover them.
    - **Form:** last 5 results for both teams.
    - **Home/away:** the favourite's home (or road) record against the opponent's record in the opposite setting.
    - **Injuries:** players listed Out or Doubtful. A team's statistical leaders count much more than other players.
+   - **Standings and motivation:** where both teams stand in the table. A favourite in a close race (title, Europe, top 8 in the Champions League, promotion, relegation, playoff spots) gets a small boost. An opponent in a close race, or a favourite with nothing left to play for, shows as a warning.
 3. Ranks the top 5 for **today** and for **tomorrow**. Games where nothing points against the favourite rank first. Any factor against a pick shows as a warning.
 4. Posts today's top 5 to Discord and writes `docs/pick.json` for the website. The site has tabs for today and tomorrow, plus a sidebar with the record and earlier picks.
 5. Logs today's picks to `picks.csv`. On the next run it grades them. The record is shown for all picks and for #1 picks only.
