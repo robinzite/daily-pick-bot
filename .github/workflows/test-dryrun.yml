@@ -17,6 +17,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: What ESPN reports for today's picks (finished? winner?)
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          d = json.load(open('docs/pick.json'))
+          for day in d['days']:
+              for p in day['picks']:
+                  date = p['start'][:10].replace('-', '')
+                  url = f"https://site.api.espn.com/apis/site/v2/sports/{p['path']}/scoreboard?dates={date}"
+                  try:
+                      j = json.load(urllib.request.urlopen(url, timeout=30))
+                  except Exception as e:
+                      print(day['key'], p['match'], 'FETCH ERROR', e); continue
+                  ev = next((e for e in j.get('events', []) if e['id'] == p['eventId']), None)
+                  if not ev: print(day['key'], p['match'], 'event', p['eventId'], 'NOT on scoreboard', date, [e['id'] for e in j.get('events', [])][:8]); continue
+                  c = ev['competitions'][0]; t = c['status']['type']
+                  print(day['key'], p['match'], '| state', t['state'], 'completed', t['completed'], t['shortDetail'], '|',
+                        [(x['team']['id'], x['team']['abbreviation'], x['score'], x.get('winner')) for x in c['competitors']], '| pickId', p['pickId'])
+          PY
+
       - name: Run bot (dry run)
         shell: pwsh
         run: ./daily-pick.ps1 -DryRun
