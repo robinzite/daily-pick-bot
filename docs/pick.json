@@ -1,97 +1,10 @@
 {
-  "updated": "2026-12-09T08:57:01Z",
+  "updated": "2026-12-10T09:00:54Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-09",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "Champions League",
-          "match": "Shakhtar Donetsk at Slovan Bratislava",
-          "start": "2026-12-09T17:45:00Z",
-          "eventId": "401915282",
-          "path": "soccer/uefa.champions",
-          "pickId": "493",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Shakhtar Donetsk eller uafgjort",
-          "odds": 1.18,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 81.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Dobbeltchance: Shakhtar vinder eller uafgjort (57% + 24% uafgjort)",
-            "Form (seneste 5): Shakhtar LLLWD mod S Bratislava LLLLL",
-            "Shakhtar: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Shakhtar nr. 28 (4 p) mod S Bratislava nr. 36 (0 p)",
-            "Skal vinde: Shakhtar nr. 28, 3 point efter nr. 24 i kampen om playoff-pladserne"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 2,
-          "league": "Championship",
-          "match": "Burnley at Southampton",
-          "start": "2026-12-09T20:00:00Z",
-          "eventId": "401880101",
-          "path": "soccer/eng.2",
-          "pickId": "376",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Southampton eller uafgjort",
-          "odds": 1.18,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 81.0,
-          "confidence": 81.0,
-          "reasons": [
-            "Dobbeltchance: Southampton vinder eller uafgjort (59% + 22% uafgjort)",
-            "Form (seneste 5): Southampton DWDWL mod Burnley DWLDL",
-            "Southampton spiller hjemme",
-            "Southampton: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Southampton nr. 7 (31 p) mod Burnley nr. 22 (15 p)",
-            "Skal vinde: Southampton nr. 7, kun 2 point foran nr. 9 i kampen om oprykningsslutspillet"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Burnley nr. 22, 1 point efter nr. 21 i kampen om at undgå nedrykning"
-          ],
-          "manual": false
-        },
-        {
-          "rank": 3,
-          "league": "Champions League",
-          "match": "FC Porto at Liverpool",
-          "start": "2026-12-09T20:00:00Z",
-          "eventId": "401915369",
-          "path": "soccer/uefa.champions",
-          "pickId": "364",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Liverpool eller uafgjort",
-          "odds": 1.13,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 84.0,
-          "reasons": [
-            "Dobbeltchance: Liverpool vinder eller uafgjort (64% + 21% uafgjort)",
-            "Liverpool spiller hjemme",
-            "Liverpool: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Liverpool nr. 5 (12 p) mod FC Porto nr. 27 (6 p)",
-            "Skal vinde: Liverpool nr. 5, kun 2 point foran nr. 9 i kampen om top 8 (direkte videre)"
-          ],
-          "warnings": [
-            "Dårligere form end modstanderen: Liverpool LWDWW mod FC Porto DWWWW",
-            "Modstanderen kæmper: FC Porto nr. 27, 1 point efter nr. 24 i kampen om playoff-pladserne"
-          ],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
       "date": "2026-12-10",
       "picks": [
         {
@@ -105,12 +18,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "NEC Nijmegen eller uafgjort",
-          "odds": 1.12,
+          "odds": 1.13,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 85.0,
-          "confidence": 87.0,
+          "marketProb": 84.0,
+          "confidence": 86.0,
           "reasons": [
-            "Dobbeltchance: NEC vinder eller uafgjort (67% + 18% uafgjort)",
+            "Dobbeltchance: NEC vinder eller uafgjort (65% + 19% uafgjort)",
             "Form (seneste 5): NEC WLWLW mod Ararat-Armenia DLLLL",
             "NEC: 1 mindre fravær, ingen nøglespillere",
             "Tabel: NEC nr. 8 (10 p) mod Ararat-Armenia nr. 36 (0 p)",
@@ -121,57 +34,55 @@
         },
         {
           "rank": 2,
-          "league": "Europa League",
-          "match": "SK Sturm Graz at AZ Alkmaar",
+          "league": "Conference League",
+          "match": "Red Star Belgrade at Iberia 1999",
           "start": "2026-12-10T17:45:00Z",
-          "eventId": "401915494",
-          "path": "soccer/uefa.europa",
-          "pickId": "140",
+          "eventId": "401915799",
+          "path": "soccer/uefa.europa.conf",
+          "pickId": "2290",
           "market": "dc",
           "estimated": true,
-          "pick": "AZ Alkmaar eller uafgjort",
-          "odds": 1.1,
+          "pick": "Red Star Belgrade eller uafgjort",
+          "odds": 1.09,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 86.0,
+          "marketProb": 87.0,
           "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: AZ Alkmaar vinder eller uafgjort (68% + 18% uafgjort)",
-            "Form (seneste 5): AZ Alkmaar LDWWW mod Sturm Graz DLLLL",
-            "AZ Alkmaar spiller hjemme",
-            "AZ Alkmaar: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: AZ Alkmaar nr. 10 (9 p) mod Sturm Graz nr. 31 (4 p)",
-            "Skal vinde: AZ Alkmaar nr. 10, kun 3 point foran nr. 25 i kampen om playoff-pladserne"
+            "Dobbeltchance: Red Star vinder eller uafgjort (68% + 19% uafgjort)",
+            "Form (seneste 5): Red Star DWDLL mod Iberia 1999 DLDLL",
+            "Red Star: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Red Star nr. 19 (5 p) mod Iberia 1999 nr. 24 (4 p)",
+            "Skal vinde: Red Star nr. 19, kun 1 point foran nr. 25 i kampen om playoff-pladserne"
           ],
           "warnings": [
-            "Modstanderen kæmper: Sturm Graz nr. 31, 2 point efter nr. 24 i kampen om playoff-pladserne"
+            "Modstanderen kæmper: Iberia 1999 nr. 24, lige på point med nr. 25 i kampen om playoff-pladserne"
           ],
           "manual": false
         },
         {
           "rank": 3,
-          "league": "Conference League",
-          "match": "Borac Banja Luka at Heart of Midlothian",
+          "league": "Europa League",
+          "match": "OFI Crete at Benfica",
           "start": "2026-12-10T20:00:00Z",
-          "eventId": "401915793",
-          "path": "soccer/uefa.europa.conf",
-          "pickId": "262",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Heart of Midlothian eller uafgjort",
-          "odds": 1.12,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 85.0,
-          "confidence": 86.0,
+          "eventId": "401915491",
+          "path": "soccer/uefa.europa",
+          "pickId": "1929",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Benfica",
+          "odds": 1.11,
+          "provider": "DraftKings",
+          "marketProb": 86.0,
+          "confidence": 87.0,
           "reasons": [
-            "Dobbeltchance: Hearts vinder eller uafgjort (66% + 19% uafgjort)",
-            "Form (seneste 5): Hearts DWWLW mod Borac LLWLW",
-            "Hearts spiller hjemme",
-            "Hearts: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Hearts nr. 33 (1 p) mod Borac nr. 26 (3 p)",
-            "Skal vinde: Hearts nr. 33, 3 point efter nr. 24 i kampen om playoff-pladserne"
+            "Form (seneste 5): Benfica WWLWW mod OFI Crete WWLLD",
+            "Benfica spiller hjemme",
+            "Benfica: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Benfica nr. 5 (12 p) mod OFI Crete nr. 21 (6 p)",
+            "Skal vinde: Benfica nr. 5, kun 2 point foran nr. 9 i kampen om top 8 (direkte videre)"
           ],
           "warnings": [
-            "Modstanderen kæmper: Borac nr. 26, 1 point efter nr. 24 i kampen om playoff-pladserne"
+            "Modstanderen kæmper: OFI Crete nr. 21, lige på point med nr. 25 i kampen om playoff-pladserne"
           ],
           "manual": false
         },
@@ -186,12 +97,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Trabzonspor eller uafgjort",
-          "odds": 1.13,
+          "odds": 1.1,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 85.0,
+          "marketProb": 86.0,
+          "confidence": 87.0,
           "reasons": [
-            "Dobbeltchance: Trabzonspor vinder eller uafgjort (65% + 19% uafgjort)",
+            "Dobbeltchance: Trabzonspor vinder eller uafgjort (68% + 18% uafgjort)",
             "Form (seneste 5): Trabzonspor WWWWW mod Jablonec WDDLW",
             "Trabzonspor spiller hjemme",
             "Trabzonspor: 1 mindre fravær, ingen nøglespillere",
@@ -206,27 +117,111 @@
         {
           "rank": 5,
           "league": "Europa League",
-          "match": "OFI Crete at Benfica",
-          "start": "2026-12-10T20:00:00Z",
-          "eventId": "401915491",
+          "match": "SK Sturm Graz at AZ Alkmaar",
+          "start": "2026-12-10T17:45:00Z",
+          "eventId": "401915494",
           "path": "soccer/uefa.europa",
-          "pickId": "1929",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Benfica",
-          "odds": 1.14,
-          "provider": "DraftKings",
-          "marketProb": 84.0,
-          "confidence": 85.0,
+          "pickId": "140",
+          "market": "dc",
+          "estimated": true,
+          "pick": "AZ Alkmaar eller uafgjort",
+          "odds": 1.12,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 85.0,
+          "confidence": 87.0,
           "reasons": [
-            "Form (seneste 5): Benfica WWLWW mod OFI Crete WWLLD",
-            "Benfica spiller hjemme",
-            "Benfica: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Benfica nr. 5 (12 p) mod OFI Crete nr. 21 (6 p)",
-            "Skal vinde: Benfica nr. 5, kun 2 point foran nr. 9 i kampen om top 8 (direkte videre)"
+            "Dobbeltchance: AZ Alkmaar vinder eller uafgjort (66% + 19% uafgjort)",
+            "Form (seneste 5): AZ Alkmaar LDWWW mod Sturm Graz DLLLL",
+            "AZ Alkmaar spiller hjemme",
+            "AZ Alkmaar: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: AZ Alkmaar nr. 10 (9 p) mod Sturm Graz nr. 31 (4 p)",
+            "Skal vinde: AZ Alkmaar nr. 10, kun 3 point foran nr. 25 i kampen om playoff-pladserne"
           ],
           "warnings": [
-            "Modstanderen kæmper: OFI Crete nr. 21, lige på point med nr. 25 i kampen om playoff-pladserne"
+            "Modstanderen kæmper: Sturm Graz nr. 31, 2 point efter nr. 24 i kampen om playoff-pladserne"
+          ],
+          "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-11",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Saudi Pro League",
+          "match": "Al Hilal at Al Kholood",
+          "start": "2026-12-11T14:50:00Z",
+          "eventId": "401900859",
+          "path": "soccer/ksa.1",
+          "pickId": "929",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Al Hilal",
+          "odds": 1.21,
+          "provider": "DraftKings",
+          "marketProb": 77.0,
+          "confidence": 80.0,
+          "reasons": [
+            "Form (seneste 5): Al Hilal WWWDW mod Al Kholood DWWLL",
+            "Al Hilal: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Hilal nr. 1 (36 p) mod Al Kholood nr. 9 (19 p)",
+            "Skal vinde: Al Hilal nr. 1, kun 2 point foran nr. 2 i kampen om titlen"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Saudi Pro League",
+          "match": "Al Fateh at Al Qadsiah",
+          "start": "2026-12-11T11:40:00Z",
+          "eventId": "401900857",
+          "path": "soccer/ksa.1",
+          "pickId": "22022",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Al Qadsiah",
+          "odds": 1.2,
+          "provider": "DraftKings",
+          "marketProb": 78.0,
+          "confidence": 79.0,
+          "reasons": [
+            "Form (seneste 5): Al Qadsiah WLWWW mod Al Fateh LWLLL",
+            "Al Qadsiah spiller hjemme",
+            "Al Qadsiah: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Qadsiah nr. 3 (31 p) mod Al Fateh nr. 16 (9 p)"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Al Fateh nr. 16, 2 point efter nr. 15 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Belgian Pro League",
+          "match": "Oud-Heverlee Leuven at Racing Genk",
+          "start": "2026-12-11T19:45:00Z",
+          "eventId": "401878924",
+          "path": "soccer/bel.1",
+          "pickId": "938",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Racing Genk eller uafgjort",
+          "odds": 1.18,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 81.0,
+          "confidence": 80.0,
+          "reasons": [
+            "Dobbeltchance: Genk vinder eller uafgjort (60% + 21% uafgjort)",
+            "Genk spiller hjemme",
+            "Genk: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Genk nr. 7 (19 p) mod OH Leuven nr. 14 (13 p)"
+          ],
+          "warnings": [
+            "Dårligere form end modstanderen: Genk DWLLW mod OH Leuven DLWWD",
+            "Modstanderen kæmper: OH Leuven nr. 14, kun 3 point foran nr. 17 i kampen om nedrykning"
           ],
           "manual": false
         }
@@ -235,17 +230,62 @@
   ],
   "record": {
     "all": {
-      "won": 6,
-      "lost": 1,
-      "units": 0.39
+      "won": 8,
+      "lost": 2,
+      "units": -0.25
     },
     "top": {
-      "won": 2,
+      "won": 3,
       "lost": 0,
-      "units": 0.49
+      "units": 0.67
     }
   },
   "history": [
+    {
+      "date": "2026-12-10",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Europa League",
+          "match": "NEC Nijmegen at Ararat-Armenia",
+          "pick": "NEC Nijmegen eller uafgjort",
+          "odds": 1.13,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Conference League",
+          "match": "Red Star Belgrade at Iberia 1999",
+          "pick": "Red Star Belgrade eller uafgjort",
+          "odds": 1.09,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "Europa League",
+          "match": "OFI Crete at Benfica",
+          "pick": "Benfica",
+          "odds": 1.11,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Conference League",
+          "match": "Jablonec at Trabzonspor",
+          "pick": "Trabzonspor eller uafgjort",
+          "odds": 1.1,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "Europa League",
+          "match": "SK Sturm Graz at AZ Alkmaar",
+          "pick": "AZ Alkmaar eller uafgjort",
+          "odds": 1.12,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "picks": [
@@ -255,7 +295,7 @@
           "match": "Shakhtar Donetsk at Slovan Bratislava",
           "pick": "Shakhtar Donetsk eller uafgjort",
           "odds": 1.18,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 2,
@@ -263,7 +303,7 @@
           "match": "Burnley at Southampton",
           "pick": "Southampton eller uafgjort",
           "odds": 1.18,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -271,7 +311,7 @@
           "match": "FC Porto at Liverpool",
           "pick": "Liverpool eller uafgjort",
           "odds": 1.13,
-          "result": "pending"
+          "result": "lost"
         }
       ]
     },
