@@ -1,88 +1,32 @@
 {
-  "updated": "2026-12-11T08:48:04Z",
+  "updated": "2026-12-12T08:37:29Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-11",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "Saudi Pro League",
-          "match": "Al Hilal at Al Kholood",
-          "start": "2026-12-11T14:50:00Z",
-          "eventId": "401900859",
-          "path": "soccer/ksa.1",
-          "pickId": "929",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Al Hilal",
-          "odds": 1.21,
-          "provider": "DraftKings",
-          "marketProb": 79.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Form (seneste 5): Al Hilal WWWDW mod Al Kholood DWWLL",
-            "Al Hilal: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Al Hilal nr. 1 (36 p) mod Al Kholood nr. 9 (19 p)",
-            "Skal vinde: Al Hilal nr. 1, kun 2 point foran nr. 2 i kampen om titlen"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 2,
-          "league": "Belgian Pro League",
-          "match": "Oud-Heverlee Leuven at Racing Genk",
-          "start": "2026-12-11T19:45:00Z",
-          "eventId": "401878924",
-          "path": "soccer/bel.1",
-          "pickId": "938",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Racing Genk eller uafgjort",
-          "odds": 1.17,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 81.0,
-          "confidence": 80.0,
-          "reasons": [
-            "Dobbeltchance: Genk vinder eller uafgjort (60% + 22% uafgjort)",
-            "Genk spiller hjemme",
-            "Genk: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Genk nr. 7 (19 p) mod OH Leuven nr. 14 (13 p)"
-          ],
-          "warnings": [
-            "Dårligere form end modstanderen: Genk DWLLW mod OH Leuven DLWWD",
-            "Modstanderen kæmper: OH Leuven nr. 14, kun 3 point foran nr. 17 i kampen om nedrykning"
-          ],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
       "date": "2026-12-12",
       "picks": [
         {
           "rank": 1,
-          "league": "LaLiga",
-          "match": "Barcelona at Málaga",
-          "start": "2026-12-12T17:30:00Z",
-          "eventId": "401882770",
-          "path": "soccer/esp.1",
-          "pickId": "83",
+          "league": "Super Lig",
+          "match": "Galatasaray at Eyupspor",
+          "start": "2026-12-12T16:00:00Z",
+          "eventId": "401888227",
+          "path": "soccer/tur.1",
+          "pickId": "432",
           "market": "ml",
           "estimated": false,
-          "pick": "Barcelona",
-          "odds": 1.11,
+          "pick": "Galatasaray",
+          "odds": 1.12,
           "provider": "DraftKings",
-          "marketProb": 86.0,
+          "marketProb": 84.0,
           "confidence": 89.0,
           "reasons": [
-            "Form (seneste 5): Barcelona WWWWW mod Málaga LWLLL",
-            "Barcelona: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Barcelona nr. 1 (45 p) mod Málaga nr. 20 (5 p)"
+            "Form (seneste 5): Galatasaray DWDWW mod Eyupspor DLLLL",
+            "Galatasaray: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Galatasaray nr. 1 (35 p) mod Eyupspor nr. 18 (4 p)",
+            "Skal vinde: Galatasaray nr. 1, kun 1 point foran nr. 2 i kampen om titlen"
           ],
           "warnings": [],
           "manual": false
@@ -115,24 +59,23 @@
         },
         {
           "rank": 3,
-          "league": "Super Lig",
-          "match": "Galatasaray at Eyupspor",
-          "start": "2026-12-12T16:00:00Z",
-          "eventId": "401888227",
-          "path": "soccer/tur.1",
-          "pickId": "432",
+          "league": "LaLiga",
+          "match": "Barcelona at Málaga",
+          "start": "2026-12-12T17:30:00Z",
+          "eventId": "401882770",
+          "path": "soccer/esp.1",
+          "pickId": "83",
           "market": "ml",
           "estimated": false,
-          "pick": "Galatasaray",
-          "odds": 1.13,
+          "pick": "Barcelona",
+          "odds": 1.17,
           "provider": "DraftKings",
-          "marketProb": 83.0,
-          "confidence": 87.0,
+          "marketProb": 81.0,
+          "confidence": 85.0,
           "reasons": [
-            "Form (seneste 5): Galatasaray DWDWW mod Eyupspor DLLLL",
-            "Galatasaray: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Galatasaray nr. 1 (35 p) mod Eyupspor nr. 18 (4 p)",
-            "Skal vinde: Galatasaray nr. 1, kun 1 point foran nr. 2 i kampen om titlen"
+            "Form (seneste 5): Barcelona WWWWW mod Málaga LWLLL",
+            "Barcelona: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Barcelona nr. 1 (45 p) mod Málaga nr. 20 (5 p)"
           ],
           "warnings": [],
           "manual": false
@@ -173,12 +116,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Heerenveen eller uafgjort",
-          "odds": 1.22,
+          "odds": 1.19,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 78.0,
-          "confidence": 79.0,
+          "marketProb": 80.0,
+          "confidence": 81.0,
           "reasons": [
-            "Dobbeltchance: Heerenveen vinder eller uafgjort (56% + 22% uafgjort)",
+            "Dobbeltchance: Heerenveen vinder eller uafgjort (58% + 22% uafgjort)",
             "Form (seneste 5): Heerenveen WWWWW mod Go Ahead Eagles WWLLW",
             "Heerenveen spiller hjemme",
             "Heerenveen: 1 mindre fravær, ingen nøglespillere",
@@ -189,21 +132,197 @@
           "manual": false
         }
       ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-13",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Eredivisie",
+          "match": "SC Cambuur at Ajax Amsterdam",
+          "start": "2026-12-13T19:00:00Z",
+          "eventId": "401875520",
+          "path": "soccer/ned.1",
+          "pickId": "139",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Ajax Amsterdam eller uafgjort",
+          "odds": 1.11,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 86.0,
+          "confidence": 87.0,
+          "reasons": [
+            "Dobbeltchance: Ajax vinder eller uafgjort (69% + 16% uafgjort)",
+            "Form (seneste 5): Ajax DWWDW mod Cambuur LWDWL",
+            "Ajax spiller hjemme",
+            "Ajax: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Ajax nr. 2 (32 p) mod Cambuur nr. 9 (19 p)",
+            "Skal vinde: Ajax nr. 2, kun 2 point foran nr. 4 i kampen om Champions League-pladserne"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "NFL",
+          "match": "Tennessee Titans at Detroit Lions",
+          "start": "2026-12-13T18:00:00Z",
+          "eventId": "401873117",
+          "path": "football/nfl",
+          "pickId": "8",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Detroit Lions",
+          "odds": 1.16,
+          "provider": "Draft Kings",
+          "marketProb": 83.0,
+          "confidence": 87.0,
+          "reasons": [
+            "Form (seneste 5): Lions WWWLW mod Titans LLLLW",
+            "Lions hjemme: 6-1, Titans ude: 1-5",
+            "Lions: 5 mindre fravær, ingen nøglespillere",
+            "Tabel: Lions nr. 6 (9 sejre) mod Titans nr. 14 (2 sejre)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Primeira Liga",
+          "match": "Estrela at FC Porto",
+          "start": "2026-12-13T20:30:00Z",
+          "eventId": "401885369",
+          "path": "soccer/por.1",
+          "pickId": "437",
+          "market": "ml",
+          "estimated": false,
+          "pick": "FC Porto",
+          "odds": 1.14,
+          "provider": "DraftKings",
+          "marketProb": 82.0,
+          "confidence": 85.0,
+          "reasons": [
+            "Form (seneste 5): FC Porto WDWWW mod Estrela WDWLL",
+            "FC Porto spiller hjemme",
+            "FC Porto: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: FC Porto nr. 1 (37 p) mod Estrela nr. 12 (14 p)",
+            "Skal vinde: FC Porto nr. 1, kun 3 point foran nr. 2 i kampen om titlen"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 4,
+          "league": "Serie A",
+          "match": "Fiorentina at Parma",
+          "start": "2026-12-13T17:00:00Z",
+          "eventId": "401874761",
+          "path": "soccer/ita.1",
+          "pickId": "109",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Fiorentina eller uafgjort",
+          "odds": 1.16,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 82.0,
+          "confidence": 83.0,
+          "reasons": [
+            "Dobbeltchance: Fiorentina vinder eller uafgjort (60% + 23% uafgjort)",
+            "Form (seneste 5): Fiorentina WLLDW mod Parma LLLLW",
+            "Fiorentina: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Fiorentina nr. 16 (12 p) mod Parma nr. 20 (8 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 5,
+          "league": "Premier League",
+          "match": "Everton at Brighton & Hove Albion",
+          "start": "2026-12-13T14:00:00Z",
+          "eventId": "401878745",
+          "path": "soccer/eng.1",
+          "pickId": "331",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Brighton & Hove Albion eller uafgjort",
+          "odds": 1.2,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 80.0,
+          "confidence": 81.0,
+          "reasons": [
+            "Dobbeltchance: Brighton vinder eller uafgjort (56% + 24% uafgjort)",
+            "Form (seneste 5): Brighton DDDLW mod Everton DLDLW",
+            "Brighton spiller hjemme",
+            "Brighton: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Brighton nr. 4 (24 p) mod Everton nr. 13 (18 p)",
+            "Skal vinde: Brighton nr. 4, kun 1 point foran nr. 5 i kampen om Champions League-pladserne"
+          ],
+          "warnings": [],
+          "manual": false
+        }
+      ]
     }
   ],
   "record": {
     "all": {
       "won": 13,
-      "lost": 2,
-      "units": 0.3
+      "lost": 4,
+      "units": -1.7
     },
     "top": {
       "won": 4,
-      "lost": 0,
-      "units": 0.8
+      "lost": 1,
+      "units": -0.2
     }
   },
   "history": [
+    {
+      "date": "2026-12-12",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Super Lig",
+          "match": "Galatasaray at Eyupspor",
+          "pick": "Galatasaray",
+          "odds": 1.12,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Championship",
+          "match": "Millwall at Wolverhampton Wanderers",
+          "pick": "Wolverhampton Wanderers eller uafgjort",
+          "odds": 1.12,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "LaLiga",
+          "match": "Barcelona at Málaga",
+          "pick": "Barcelona",
+          "odds": 1.17,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "MLS",
+          "match": "St. Louis CITY SC at Vancouver Whitecaps",
+          "pick": "Vancouver Whitecaps eller uafgjort",
+          "odds": 1.17,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "Eredivisie",
+          "match": "Go Ahead Eagles at Heerenveen",
+          "pick": "Heerenveen eller uafgjort",
+          "odds": 1.19,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "picks": [
@@ -213,7 +332,7 @@
           "match": "Al Hilal at Al Kholood",
           "pick": "Al Hilal",
           "odds": 1.21,
-          "result": "pending"
+          "result": "lost"
         },
         {
           "rank": 2,
@@ -221,7 +340,7 @@
           "match": "Oud-Heverlee Leuven at Racing Genk",
           "pick": "Racing Genk eller uafgjort",
           "odds": 1.17,
-          "result": "pending"
+          "result": "lost"
         }
       ]
     },
