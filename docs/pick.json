@@ -1,141 +1,10 @@
 {
-  "updated": "2026-12-13T08:52:55Z",
+  "updated": "2026-12-14T09:26:06Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-13",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "Eredivisie",
-          "match": "SC Cambuur at Ajax Amsterdam",
-          "start": "2026-12-13T19:00:00Z",
-          "eventId": "401875520",
-          "path": "soccer/ned.1",
-          "pickId": "139",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Ajax Amsterdam eller uafgjort",
-          "odds": 1.1,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 86.0,
-          "confidence": 88.0,
-          "reasons": [
-            "Dobbeltchance: Ajax vinder eller uafgjort (70% + 16% uafgjort)",
-            "Form (seneste 5): Ajax DWWDW mod Cambuur LWDWL",
-            "Ajax spiller hjemme",
-            "Ajax: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Ajax nr. 3 (32 p) mod Cambuur nr. 10 (19 p)",
-            "Skal vinde: Ajax nr. 3, kun 2 point foran nr. 4 i kampen om Champions League-pladserne"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 2,
-          "league": "NFL",
-          "match": "Tennessee Titans at Detroit Lions",
-          "start": "2026-12-13T18:00:00Z",
-          "eventId": "401873117",
-          "path": "football/nfl",
-          "pickId": "8",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Detroit Lions",
-          "odds": 1.17,
-          "provider": "DraftKings",
-          "marketProb": 82.0,
-          "confidence": 87.0,
-          "reasons": [
-            "Form (seneste 5): Lions WWWLW mod Titans LLLLW",
-            "Lions hjemme: 6-1, Titans ude: 1-5",
-            "Lions: 3 mindre fravær, ingen nøglespillere",
-            "Tabel: Lions nr. 6 (9 sejre) mod Titans nr. 14 (2 sejre)"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 3,
-          "league": "Primeira Liga",
-          "match": "Estrela at FC Porto",
-          "start": "2026-12-13T20:30:00Z",
-          "eventId": "401885369",
-          "path": "soccer/por.1",
-          "pickId": "437",
-          "market": "ml",
-          "estimated": false,
-          "pick": "FC Porto",
-          "odds": 1.13,
-          "provider": "DraftKings",
-          "marketProb": 83.0,
-          "confidence": 86.0,
-          "reasons": [
-            "Form (seneste 5): FC Porto WDWWW mod Estrela WDWLL",
-            "FC Porto spiller hjemme",
-            "FC Porto: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: FC Porto nr. 1 (37 p) mod Estrela nr. 12 (14 p)",
-            "Skal vinde: FC Porto nr. 1, kun 3 point foran nr. 2 i kampen om titlen"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 4,
-          "league": "Serie A",
-          "match": "Fiorentina at Parma",
-          "start": "2026-12-13T17:00:00Z",
-          "eventId": "401874761",
-          "path": "soccer/ita.1",
-          "pickId": "109",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Fiorentina eller uafgjort",
-          "odds": 1.17,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 81.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Dobbeltchance: Fiorentina vinder eller uafgjort (57% + 24% uafgjort)",
-            "Form (seneste 5): Fiorentina WLLDW mod Parma LLLLW",
-            "Fiorentina: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Fiorentina nr. 16 (12 p) mod Parma nr. 20 (8 p)"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 5,
-          "league": "Eredivisie",
-          "match": "NEC Nijmegen at AZ Alkmaar",
-          "start": "2026-12-13T15:45:00Z",
-          "eventId": "401875519",
-          "path": "soccer/ned.1",
-          "pickId": "140",
-          "market": "dc",
-          "estimated": true,
-          "pick": "AZ Alkmaar eller uafgjort",
-          "odds": 1.19,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 80.0,
-          "confidence": 81.0,
-          "reasons": [
-            "Dobbeltchance: AZ Alkmaar vinder eller uafgjort (58% + 22% uafgjort)",
-            "Form (seneste 5): AZ Alkmaar WLDWW mod NEC WWLWL",
-            "AZ Alkmaar spiller hjemme",
-            "AZ Alkmaar: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: AZ Alkmaar nr. 5 (27 p) mod NEC nr. 13 (17 p)",
-            "Skal vinde: AZ Alkmaar nr. 5, kun 1 point foran nr. 6 i kampen om Conference League-pladserne"
-          ],
-          "warnings": [],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
       "date": "2026-12-14",
       "picks": [
         {
@@ -149,12 +18,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Juventus eller uafgjort",
-          "odds": 1.1,
+          "odds": 1.09,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 87.0,
-          "confidence": 88.0,
+          "marketProb": 88.0,
+          "confidence": 89.0,
           "reasons": [
-            "Dobbeltchance: Juventus vinder eller uafgjort (67% + 20% uafgjort)",
+            "Dobbeltchance: Juventus vinder eller uafgjort (68% + 19% uafgjort)",
             "Form (seneste 5): Juventus WWWLW mod Monza WLWLL",
             "Juventus spiller hjemme",
             "Juventus: 1 mindre fravær, ingen nøglespillere",
@@ -166,31 +35,6 @@
         },
         {
           "rank": 2,
-          "league": "Super Lig",
-          "match": "Besiktas at Gaziantep FK",
-          "start": "2026-12-14T17:00:00Z",
-          "eventId": "401888228",
-          "path": "soccer/tur.1",
-          "pickId": "1895",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Besiktas eller uafgjort",
-          "odds": 1.14,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 86.0,
-          "reasons": [
-            "Dobbeltchance: Besiktas vinder eller uafgjort (63% + 20% uafgjort)",
-            "Form (seneste 5): Besiktas LWDWW mod Gaziantep LLLLL",
-            "Besiktas: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Besiktas nr. 4 (29 p) mod Gaziantep nr. 17 (8 p)",
-            "Skal vinde: Besiktas nr. 4, kun 2 point foran nr. 5 i kampen om Conference League-pladserne"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 3,
           "league": "Primeira Liga",
           "match": "Braga at Benfica",
           "start": "2026-12-14T20:15:00Z",
@@ -200,17 +44,41 @@
           "market": "dc",
           "estimated": true,
           "pick": "Benfica eller uafgjort",
-          "odds": 1.13,
+          "odds": 1.1,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 85.0,
-          "confidence": 85.0,
+          "marketProb": 87.0,
+          "confidence": 87.0,
           "reasons": [
-            "Dobbeltchance: Benfica vinder eller uafgjort (64% + 20% uafgjort)",
+            "Dobbeltchance: Benfica vinder eller uafgjort (68% + 19% uafgjort)",
             "Form (seneste 5): Benfica WWWLW mod Braga LWDWW",
             "Benfica spiller hjemme",
             "Benfica: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Benfica nr. 2 (34 p) mod Braga nr. 8 (21 p)",
-            "Skal vinde: Benfica nr. 2, 3 point efter nr. 1 i kampen om titlen"
+            "Tabel: Benfica nr. 2 (34 p) mod Braga nr. 8 (21 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Super Lig",
+          "match": "Besiktas at Gaziantep FK",
+          "start": "2026-12-14T17:00:00Z",
+          "eventId": "401888228",
+          "path": "soccer/tur.1",
+          "pickId": "1895",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Besiktas eller uafgjort",
+          "odds": 1.15,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 83.0,
+          "confidence": 85.0,
+          "reasons": [
+            "Dobbeltchance: Besiktas vinder eller uafgjort (62% + 21% uafgjort)",
+            "Form (seneste 5): Besiktas LWDWW mod Gaziantep LLLLL",
+            "Besiktas: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Besiktas nr. 4 (29 p) mod Gaziantep nr. 17 (8 p)",
+            "Skal vinde: Besiktas nr. 4, kun 2 point foran nr. 5 i kampen om Conference League-pladserne"
           ],
           "warnings": [],
           "manual": false
@@ -226,19 +94,74 @@
           "market": "dc",
           "estimated": true,
           "pick": "Tottenham Hotspur eller uafgjort",
-          "odds": 1.22,
+          "odds": 1.19,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 78.0,
-          "confidence": 77.0,
+          "marketProb": 80.0,
+          "confidence": 80.0,
           "reasons": [
-            "Dobbeltchance: Spurs vinder eller uafgjort (52% + 26% uafgjort)",
+            "Dobbeltchance: Spurs vinder eller uafgjort (54% + 26% uafgjort)",
             "Spurs: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Spurs nr. 11 (20 p) mod Hull nr. 10 (21 p)"
+            "Tabel: Spurs nr. 12 (20 p) mod Hull nr. 11 (21 p)"
           ],
           "warnings": [
-            "Dårligere form end modstanderen: Spurs DDWWL mod Hull WDWWL",
-            "Modstanderen kæmper: Hull nr. 10, 3 point efter nr. 5 i kampen om Europa League-pladserne"
+            "Dårligere form end modstanderen: Spurs DDWWL mod Hull WDWWL"
           ],
+          "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-15",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Saudi Pro League",
+          "match": "Al Ettifaq at Al Ahli",
+          "start": "2026-12-15T17:30:00Z",
+          "eventId": "401900854",
+          "path": "soccer/ksa.1",
+          "pickId": "8346",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Al Ahli eller uafgjort",
+          "odds": 1.08,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 88.0,
+          "confidence": 89.0,
+          "reasons": [
+            "Dobbeltchance: Al Ahli vinder eller uafgjort (72% + 16% uafgjort)",
+            "Form (seneste 5): Al Ahli DWWWL mod Al Ettifaq WLLDW",
+            "Al Ahli spiller hjemme",
+            "Al Ahli: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Ahli nr. 4 (31 p) mod Al Ettifaq nr. 7 (22 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Saudi Pro League",
+          "match": "Al Qadsiah at Al Hazem",
+          "start": "2026-12-15T14:50:00Z",
+          "eventId": "401900851",
+          "path": "soccer/ksa.1",
+          "pickId": "22022",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Al Qadsiah eller uafgjort",
+          "odds": 1.11,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 86.0,
+          "confidence": 87.0,
+          "reasons": [
+            "Dobbeltchance: Al Qadsiah vinder eller uafgjort (69% + 17% uafgjort)",
+            "Form (seneste 5): Al Qadsiah WWLWW mod Al Hazem LWLLD",
+            "Al Qadsiah: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Qadsiah nr. 3 (34 p) mod Al Hazem nr. 14 (13 p)",
+            "Skal vinde: Al Qadsiah nr. 3, 3 point efter nr. 1 i kampen om titlen"
+          ],
+          "warnings": [],
           "manual": false
         }
       ]
@@ -246,17 +169,54 @@
   ],
   "record": {
     "all": {
-      "won": 18,
-      "lost": 4,
-      "units": -0.93
+      "won": 21,
+      "lost": 6,
+      "units": -2.53
     },
     "top": {
-      "won": 5,
+      "won": 6,
       "lost": 1,
-      "units": -0.08
+      "units": 0.02
     }
   },
   "history": [
+    {
+      "date": "2026-12-14",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Serie A",
+          "match": "Monza at Juventus",
+          "pick": "Juventus eller uafgjort",
+          "odds": 1.09,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Primeira Liga",
+          "match": "Braga at Benfica",
+          "pick": "Benfica eller uafgjort",
+          "odds": 1.1,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "Super Lig",
+          "match": "Besiktas at Gaziantep FK",
+          "pick": "Besiktas eller uafgjort",
+          "odds": 1.15,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Premier League",
+          "match": "Tottenham Hotspur at Hull City",
+          "pick": "Tottenham Hotspur eller uafgjort",
+          "odds": 1.19,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-13",
       "picks": [
@@ -266,7 +226,7 @@
           "match": "SC Cambuur at Ajax Amsterdam",
           "pick": "Ajax Amsterdam eller uafgjort",
           "odds": 1.1,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 2,
@@ -274,7 +234,7 @@
           "match": "Tennessee Titans at Detroit Lions",
           "pick": "Detroit Lions",
           "odds": 1.17,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -282,7 +242,7 @@
           "match": "Estrela at FC Porto",
           "pick": "FC Porto",
           "odds": 1.13,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -290,7 +250,7 @@
           "match": "Fiorentina at Parma",
           "pick": "Fiorentina eller uafgjort",
           "odds": 1.17,
-          "result": "pending"
+          "result": "lost"
         },
         {
           "rank": 5,
@@ -298,7 +258,7 @@
           "match": "NEC Nijmegen at AZ Alkmaar",
           "pick": "AZ Alkmaar eller uafgjort",
           "odds": 1.19,
-          "result": "pending"
+          "result": "lost"
         }
       ]
     },
