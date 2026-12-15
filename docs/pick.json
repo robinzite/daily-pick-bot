@@ -1,146 +1,82 @@
 {
-  "updated": "2026-12-14T09:26:06Z",
+  "updated": "2026-12-15T08:53:50Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "picks": [
         {
           "rank": 1,
-          "league": "Serie A",
-          "match": "Monza at Juventus",
-          "start": "2026-12-14T19:45:00Z",
-          "eventId": "401874783",
-          "path": "soccer/ita.1",
-          "pickId": "111",
+          "league": "Copa del Rey",
+          "match": "Real Betis at Zamora CF",
+          "start": "2026-12-15T18:00:00Z",
+          "eventId": "401938071",
+          "path": "soccer/esp.copa_del_rey",
+          "pickId": "244",
           "market": "dc",
           "estimated": true,
-          "pick": "Juventus eller uafgjort",
-          "odds": 1.09,
+          "pick": "Real Betis eller uafgjort",
+          "odds": 1.08,
           "provider": "Beregnet ud fra DraftKings",
           "marketProb": 88.0,
-          "confidence": 89.0,
+          "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: Juventus vinder eller uafgjort (68% + 19% uafgjort)",
-            "Form (seneste 5): Juventus WWWLW mod Monza WLWLL",
-            "Juventus spiller hjemme",
-            "Juventus: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Juventus nr. 7 (24 p) mod Monza nr. 14 (13 p)",
-            "Skal vinde: Juventus nr. 7, kun 2 point foran nr. 8 i kampen om Conference League-pladserne"
+            "Dobbeltchance: Betis vinder eller uafgjort (70% + 18% uafgjort)",
+            "Form (seneste 5): Betis DDWWL mod Zamora CF DWLWL",
+            "Betis: 1 mindre fravær, ingen nøglespillere"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 2,
-          "league": "Primeira Liga",
-          "match": "Braga at Benfica",
-          "start": "2026-12-14T20:15:00Z",
-          "eventId": "401885368",
-          "path": "soccer/por.1",
-          "pickId": "1929",
+          "league": "Copa del Rey",
+          "match": "Villarreal at Antequera CF",
+          "start": "2026-12-15T20:00:00Z",
+          "eventId": "401938087",
+          "path": "soccer/esp.copa_del_rey",
+          "pickId": "102",
           "market": "dc",
           "estimated": true,
-          "pick": "Benfica eller uafgjort",
-          "odds": 1.1,
+          "pick": "Villarreal eller uafgjort",
+          "odds": 1.09,
           "provider": "Beregnet ud fra DraftKings",
           "marketProb": 87.0,
-          "confidence": 87.0,
+          "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: Benfica vinder eller uafgjort (68% + 19% uafgjort)",
-            "Form (seneste 5): Benfica WWWLW mod Braga LWDWW",
-            "Benfica spiller hjemme",
-            "Benfica: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Benfica nr. 2 (34 p) mod Braga nr. 8 (21 p)"
+            "Dobbeltchance: Villarreal vinder eller uafgjort (69% + 18% uafgjort)",
+            "Form (seneste 5): Villarreal WWWWW mod Antequera CF WWLLW",
+            "Villarreal: 1 mindre fravær, ingen nøglespillere"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 3,
-          "league": "Super Lig",
-          "match": "Besiktas at Gaziantep FK",
-          "start": "2026-12-14T17:00:00Z",
-          "eventId": "401888228",
-          "path": "soccer/tur.1",
-          "pickId": "1895",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Besiktas eller uafgjort",
-          "odds": 1.15,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 83.0,
-          "confidence": 85.0,
+          "league": "Copa del Rey",
+          "match": "Barcelona at Real Zaragoza",
+          "start": "2026-12-15T20:00:00Z",
+          "eventId": "401938080",
+          "path": "soccer/esp.copa_del_rey",
+          "pickId": "83",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Barcelona",
+          "odds": 1.11,
+          "provider": "DraftKings",
+          "marketProb": 86.0,
+          "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: Besiktas vinder eller uafgjort (62% + 21% uafgjort)",
-            "Form (seneste 5): Besiktas LWDWW mod Gaziantep LLLLL",
-            "Besiktas: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Besiktas nr. 4 (29 p) mod Gaziantep nr. 17 (8 p)",
-            "Skal vinde: Besiktas nr. 4, kun 2 point foran nr. 5 i kampen om Conference League-pladserne"
+            "Form (seneste 5): Barcelona WWWWW mod Real Zaragoza WWLDL",
+            "Barcelona: 1 mindre fravær, ingen nøglespillere"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 4,
-          "league": "Premier League",
-          "match": "Tottenham Hotspur at Hull City",
-          "start": "2026-12-14T20:00:00Z",
-          "eventId": "401879205",
-          "path": "soccer/eng.1",
-          "pickId": "367",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Tottenham Hotspur eller uafgjort",
-          "odds": 1.19,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 80.0,
-          "confidence": 80.0,
-          "reasons": [
-            "Dobbeltchance: Spurs vinder eller uafgjort (54% + 26% uafgjort)",
-            "Spurs: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Spurs nr. 12 (20 p) mod Hull nr. 11 (21 p)"
-          ],
-          "warnings": [
-            "Dårligere form end modstanderen: Spurs DDWWL mod Hull WDWWL"
-          ],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
-      "date": "2026-12-15",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "Saudi Pro League",
-          "match": "Al Ettifaq at Al Ahli",
-          "start": "2026-12-15T17:30:00Z",
-          "eventId": "401900854",
-          "path": "soccer/ksa.1",
-          "pickId": "8346",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Al Ahli eller uafgjort",
-          "odds": 1.08,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 88.0,
-          "confidence": 89.0,
-          "reasons": [
-            "Dobbeltchance: Al Ahli vinder eller uafgjort (72% + 16% uafgjort)",
-            "Form (seneste 5): Al Ahli DWWWL mod Al Ettifaq WLLDW",
-            "Al Ahli spiller hjemme",
-            "Al Ahli: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Al Ahli nr. 4 (31 p) mod Al Ettifaq nr. 7 (22 p)"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 2,
           "league": "Saudi Pro League",
           "match": "Al Qadsiah at Al Hazem",
           "start": "2026-12-15T14:50:00Z",
@@ -155,7 +91,7 @@
           "marketProb": 86.0,
           "confidence": 87.0,
           "reasons": [
-            "Dobbeltchance: Al Qadsiah vinder eller uafgjort (69% + 17% uafgjort)",
+            "Dobbeltchance: Al Qadsiah vinder eller uafgjort (68% + 17% uafgjort)",
             "Form (seneste 5): Al Qadsiah WWLWW mod Al Hazem LWLLD",
             "Al Qadsiah: 1 mindre fravær, ingen nøglespillere",
             "Tabel: Al Qadsiah nr. 3 (34 p) mod Al Hazem nr. 14 (13 p)",
@@ -163,23 +99,171 @@
           ],
           "warnings": [],
           "manual": false
+        },
+        {
+          "rank": 5,
+          "league": "Saudi Pro League",
+          "match": "Al Ettifaq at Al Ahli",
+          "start": "2026-12-15T17:00:00Z",
+          "eventId": "401900854",
+          "path": "soccer/ksa.1",
+          "pickId": "8346",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Al Ahli eller uafgjort",
+          "odds": 1.11,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 86.0,
+          "confidence": 86.0,
+          "reasons": [
+            "Dobbeltchance: Al Ahli vinder eller uafgjort (67% + 19% uafgjort)",
+            "Form (seneste 5): Al Ahli DWWWL mod Al Ettifaq WLLDW",
+            "Al Ahli spiller hjemme",
+            "Al Ahli: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Ahli nr. 4 (31 p) mod Al Ettifaq nr. 7 (22 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-16",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Saudi Pro League",
+          "match": "Al Nassr at Al Fayha",
+          "start": "2026-12-16T16:00:00Z",
+          "eventId": "401900852",
+          "path": "soccer/ksa.1",
+          "pickId": "817",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Al Nassr eller uafgjort",
+          "odds": 1.09,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 88.0,
+          "confidence": 89.0,
+          "reasons": [
+            "Dobbeltchance: Al Nassr vinder eller uafgjort (72% + 15% uafgjort)",
+            "Form (seneste 5): Al Nassr WWWWW mod Al Fayha DWLWD",
+            "Al Nassr: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Nassr nr. 2 (37 p) mod Al Fayha nr. 12 (15 p)",
+            "Skal vinde: Al Nassr nr. 2, 0 point efter nr. 1 i kampen om titlen"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Copa del Rey",
+          "match": "Albacete at Castellón",
+          "start": "2026-12-16T18:00:00Z",
+          "eventId": "401938088",
+          "path": "soccer/esp.copa_del_rey",
+          "pickId": "4438",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Castellón eller uafgjort",
+          "odds": 1.15,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 83.0,
+          "confidence": 83.0,
+          "reasons": [
+            "Dobbeltchance: Castellón vinder eller uafgjort (61% + 22% uafgjort)",
+            "Form (seneste 5): Castellón WWWWD mod Albacete DDWWL",
+            "Castellón spiller hjemme",
+            "Castellón: 1 mindre fravær, ingen nøglespillere"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Copa del Rey",
+          "match": "Atlético Madrid at Arosa",
+          "start": "2026-12-16T20:00:00Z",
+          "eventId": "401938081",
+          "path": "soccer/esp.copa_del_rey",
+          "pickId": "1068",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Atlético Madrid",
+          "odds": 1.12,
+          "provider": "DraftKings",
+          "marketProb": 85.0,
+          "confidence": 84.0,
+          "reasons": [
+            "Atlético: 1 mindre fravær, ingen nøglespillere"
+          ],
+          "warnings": [
+            "Dårligere form end modstanderen: Atlético DDLLW mod Arosa WWLL"
+          ],
+          "manual": false
         }
       ]
     }
   ],
   "record": {
     "all": {
-      "won": 21,
-      "lost": 6,
-      "units": -2.53
+      "won": 23,
+      "lost": 8,
+      "units": -4.28
     },
     "top": {
       "won": 6,
-      "lost": 1,
-      "units": 0.02
+      "lost": 2,
+      "units": -0.98
     }
   },
   "history": [
+    {
+      "date": "2026-12-15",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Copa del Rey",
+          "match": "Real Betis at Zamora CF",
+          "pick": "Real Betis eller uafgjort",
+          "odds": 1.08,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Copa del Rey",
+          "match": "Villarreal at Antequera CF",
+          "pick": "Villarreal eller uafgjort",
+          "odds": 1.09,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "Copa del Rey",
+          "match": "Barcelona at Real Zaragoza",
+          "pick": "Barcelona",
+          "odds": 1.11,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Saudi Pro League",
+          "match": "Al Qadsiah at Al Hazem",
+          "pick": "Al Qadsiah eller uafgjort",
+          "odds": 1.11,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "Saudi Pro League",
+          "match": "Al Ettifaq at Al Ahli",
+          "pick": "Al Ahli eller uafgjort",
+          "odds": 1.11,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-14",
       "picks": [
@@ -189,7 +273,7 @@
           "match": "Monza at Juventus",
           "pick": "Juventus eller uafgjort",
           "odds": 1.09,
-          "result": "pending"
+          "result": "lost"
         },
         {
           "rank": 2,
@@ -197,7 +281,7 @@
           "match": "Braga at Benfica",
           "pick": "Benfica eller uafgjort",
           "odds": 1.1,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -205,7 +289,7 @@
           "match": "Besiktas at Gaziantep FK",
           "pick": "Besiktas eller uafgjort",
           "odds": 1.15,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -213,7 +297,7 @@
           "match": "Tottenham Hotspur at Hull City",
           "pick": "Tottenham Hotspur eller uafgjort",
           "odds": 1.19,
-          "result": "pending"
+          "result": "lost"
         }
       ]
     },
