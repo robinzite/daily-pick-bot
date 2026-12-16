@@ -1,138 +1,38 @@
 {
-  "updated": "2026-12-15T08:53:50Z",
+  "updated": "2026-12-16T07:46:30Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "picks": [
         {
           "rank": 1,
-          "league": "Copa del Rey",
-          "match": "Real Betis at Zamora CF",
-          "start": "2026-12-15T18:00:00Z",
-          "eventId": "401938071",
-          "path": "soccer/esp.copa_del_rey",
-          "pickId": "244",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Real Betis eller uafgjort",
-          "odds": 1.08,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 88.0,
-          "confidence": 88.0,
+          "league": "NBA",
+          "match": "Milwaukee Bucks at Houston Rockets",
+          "start": "2026-12-17T01:30:00Z",
+          "eventId": "401910128",
+          "path": "basketball/nba",
+          "pickId": "10",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Houston Rockets",
+          "odds": 1.11,
+          "provider": "DraftKings",
+          "marketProb": 87.0,
+          "confidence": 92.0,
           "reasons": [
-            "Dobbeltchance: Betis vinder eller uafgjort (70% + 18% uafgjort)",
-            "Form (seneste 5): Betis DDWWL mod Zamora CF DWLWL",
-            "Betis: 1 mindre fravær, ingen nøglespillere"
+            "Form (seneste 5): Rockets WWWLL mod Bucks WLLLL",
+            "Rockets hjemme: 13-2, Bucks ude: 1-12",
+            "Rockets: ingen skader meldt",
+            "Tabel: Rockets nr. 4 (19 sejre) mod Bucks nr. 15 (5 sejre)"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 2,
-          "league": "Copa del Rey",
-          "match": "Villarreal at Antequera CF",
-          "start": "2026-12-15T20:00:00Z",
-          "eventId": "401938087",
-          "path": "soccer/esp.copa_del_rey",
-          "pickId": "102",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Villarreal eller uafgjort",
-          "odds": 1.09,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 87.0,
-          "confidence": 88.0,
-          "reasons": [
-            "Dobbeltchance: Villarreal vinder eller uafgjort (69% + 18% uafgjort)",
-            "Form (seneste 5): Villarreal WWWWW mod Antequera CF WWLLW",
-            "Villarreal: 1 mindre fravær, ingen nøglespillere"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 3,
-          "league": "Copa del Rey",
-          "match": "Barcelona at Real Zaragoza",
-          "start": "2026-12-15T20:00:00Z",
-          "eventId": "401938080",
-          "path": "soccer/esp.copa_del_rey",
-          "pickId": "83",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Barcelona",
-          "odds": 1.11,
-          "provider": "DraftKings",
-          "marketProb": 86.0,
-          "confidence": 88.0,
-          "reasons": [
-            "Form (seneste 5): Barcelona WWWWW mod Real Zaragoza WWLDL",
-            "Barcelona: 1 mindre fravær, ingen nøglespillere"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 4,
-          "league": "Saudi Pro League",
-          "match": "Al Qadsiah at Al Hazem",
-          "start": "2026-12-15T14:50:00Z",
-          "eventId": "401900851",
-          "path": "soccer/ksa.1",
-          "pickId": "22022",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Al Qadsiah eller uafgjort",
-          "odds": 1.11,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 86.0,
-          "confidence": 87.0,
-          "reasons": [
-            "Dobbeltchance: Al Qadsiah vinder eller uafgjort (68% + 17% uafgjort)",
-            "Form (seneste 5): Al Qadsiah WWLWW mod Al Hazem LWLLD",
-            "Al Qadsiah: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Al Qadsiah nr. 3 (34 p) mod Al Hazem nr. 14 (13 p)",
-            "Skal vinde: Al Qadsiah nr. 3, 3 point efter nr. 1 i kampen om titlen"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 5,
-          "league": "Saudi Pro League",
-          "match": "Al Ettifaq at Al Ahli",
-          "start": "2026-12-15T17:00:00Z",
-          "eventId": "401900854",
-          "path": "soccer/ksa.1",
-          "pickId": "8346",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Al Ahli eller uafgjort",
-          "odds": 1.11,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 86.0,
-          "confidence": 86.0,
-          "reasons": [
-            "Dobbeltchance: Al Ahli vinder eller uafgjort (67% + 19% uafgjort)",
-            "Form (seneste 5): Al Ahli DWWWL mod Al Ettifaq WLLDW",
-            "Al Ahli spiller hjemme",
-            "Al Ahli: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Al Ahli nr. 4 (31 p) mod Al Ettifaq nr. 7 (22 p)"
-          ],
-          "warnings": [],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
-      "date": "2026-12-16",
-      "picks": [
-        {
-          "rank": 1,
           "league": "Saudi Pro League",
           "match": "Al Nassr at Al Fayha",
           "start": "2026-12-16T16:00:00Z",
@@ -142,22 +42,47 @@
           "market": "dc",
           "estimated": true,
           "pick": "Al Nassr eller uafgjort",
-          "odds": 1.09,
+          "odds": 1.08,
           "provider": "Beregnet ud fra DraftKings",
           "marketProb": 88.0,
-          "confidence": 89.0,
+          "confidence": 90.0,
           "reasons": [
-            "Dobbeltchance: Al Nassr vinder eller uafgjort (72% + 15% uafgjort)",
+            "Dobbeltchance: Al Nassr vinder eller uafgjort (73% + 16% uafgjort)",
             "Form (seneste 5): Al Nassr WWWWW mod Al Fayha DWLWD",
             "Al Nassr: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Al Nassr nr. 2 (37 p) mod Al Fayha nr. 12 (15 p)",
-            "Skal vinde: Al Nassr nr. 2, 0 point efter nr. 1 i kampen om titlen"
+            "Tabel: Al Nassr nr. 3 (37 p) mod Al Fayha nr. 12 (15 p)",
+            "Skal vinde: Al Nassr nr. 3, 0 point efter nr. 1 i kampen om titlen"
           ],
           "warnings": [],
           "manual": false
         },
         {
-          "rank": 2,
+          "rank": 3,
+          "league": "NBA",
+          "match": "Sacramento Kings at Oklahoma City Thunder",
+          "start": "2026-12-17T01:00:00Z",
+          "eventId": "401910127",
+          "path": "basketball/nba",
+          "pickId": "25",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Oklahoma City Thunder",
+          "odds": 1.14,
+          "provider": "DraftKings",
+          "marketProb": 85.0,
+          "confidence": 88.0,
+          "reasons": [
+            "Form (seneste 5): Thunder WLLWW mod Kings LLLWL",
+            "Thunder hjemme: 7-4, Kings ude: 1-8",
+            "Thunder: 4 mindre fravær, ingen nøglespillere",
+            "Tabel: Thunder nr. 10 (13 sejre) mod Kings nr. 15 (3 sejre)",
+            "Skal vinde: Thunder nr. 10, kun 2 sejre foran nr. 11 i kampen om play-in"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 4,
           "league": "Copa del Rey",
           "match": "Albacete at Castellón",
           "start": "2026-12-16T18:00:00Z",
@@ -181,25 +106,162 @@
           "manual": false
         },
         {
-          "rank": 3,
+          "rank": 5,
           "league": "Copa del Rey",
-          "match": "Atlético Madrid at Arosa",
+          "match": "Osasuna at Rayo Majadahonda",
           "start": "2026-12-16T20:00:00Z",
-          "eventId": "401938081",
+          "eventId": "401938067",
           "path": "soccer/esp.copa_del_rey",
-          "pickId": "1068",
+          "pickId": "97",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Osasuna eller uafgjort",
+          "odds": 1.23,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 77.0,
+          "confidence": 78.0,
+          "reasons": [
+            "Dobbeltchance: Osasuna vinder eller uafgjort (53% + 25% uafgjort)",
+            "Form (seneste 5): Osasuna LWWDW mod Rayo Majadahonda DWLLL",
+            "Osasuna: 1 mindre fravær, ingen nøglespillere"
+          ],
+          "warnings": [],
+          "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-17",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "NFL",
+          "match": "San Francisco 49ers at Los Angeles Chargers",
+          "start": "2026-12-18T01:15:00Z",
+          "eventId": "401873124",
+          "path": "football/nfl",
+          "pickId": "25",
           "market": "ml",
           "estimated": false,
-          "pick": "Atlético Madrid",
-          "odds": 1.12,
+          "pick": "San Francisco 49ers",
+          "odds": 1.16,
           "provider": "DraftKings",
-          "marketProb": 85.0,
-          "confidence": 84.0,
+          "marketProb": 83.0,
+          "confidence": 92.0,
           "reasons": [
-            "Atlético: 1 mindre fravær, ingen nøglespillere"
+            "Form (seneste 5): 49ers WWWWW mod Chargers WLLLW",
+            "49ers ude: 4-1, Chargers hjemme: 0-6",
+            "49ers: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: 49ers nr. 1 (12 sejre) mod Chargers nr. 14 (2 sejre)",
+            "Skal vinde: 49ers nr. 1, kun 1 sejre foran nr. 2 i kampen om 1.-seedet",
+            "Modstanderen har intet at spille for: Chargers nr. 14 har intet at spille for: placeringen er afgjort"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Conference League",
+          "match": "KuPS Kuopio at FC Nordsjælland",
+          "start": "2026-12-17T20:00:00Z",
+          "eventId": "401915729",
+          "path": "soccer/uefa.europa.conf",
+          "pickId": "3101",
+          "market": "ml",
+          "estimated": false,
+          "pick": "FC Nordsjælland",
+          "odds": 1.13,
+          "provider": "DraftKings",
+          "marketProb": 84.0,
+          "confidence": 88.0,
+          "reasons": [
+            "Form (seneste 5): Nordsjælland WDLWW mod KuPS Kuopio DLDLL",
+            "Nordsjælland spiller hjemme",
+            "Nordsjælland: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Nordsjælland nr. 13 (8 p) mod KuPS Kuopio nr. 36 (1 p)",
+            "Skal vinde: Nordsjælland nr. 13, 2 point efter nr. 8 i kampen om top 8 (direkte videre)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Saudi Pro League",
+          "match": "Al Ittihad at Al Riyadh",
+          "start": "2026-12-17T14:45:00Z",
+          "eventId": "401900848",
+          "path": "soccer/ksa.1",
+          "pickId": "2276",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Al Ittihad eller uafgjort",
+          "odds": 1.16,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 82.0,
+          "confidence": 83.0,
+          "reasons": [
+            "Dobbeltchance: Al Ittihad vinder eller uafgjort (63% + 20% uafgjort)",
+            "Form (seneste 5): Al Ittihad DLDWW mod Al Riyadh DLLLW",
+            "Al Ittihad: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Ittihad nr. 5 (29 p) mod Al Riyadh nr. 15 (13 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 4,
+          "league": "Conference League",
+          "match": "Iberia 1999 at Jablonec",
+          "start": "2026-12-17T20:00:00Z",
+          "eventId": "401915621",
+          "path": "soccer/uefa.europa.conf",
+          "pickId": "7922",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Jablonec eller uafgjort",
+          "odds": 1.1,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 86.0,
+          "confidence": 87.0,
+          "reasons": [
+            "Dobbeltchance: Jablonec vinder eller uafgjort (66% + 20% uafgjort)",
+            "Form (seneste 5): Jablonec LWDDL mod Iberia 1999 LWLDL",
+            "Jablonec spiller hjemme",
+            "Jablonec: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Jablonec nr. 23 (5 p) mod Iberia 1999 nr. 27 (4 p)",
+            "Skal vinde: Jablonec nr. 23, kun 1 point foran nr. 25 i kampen om playoff-pladserne"
           ],
           "warnings": [
-            "Dårligere form end modstanderen: Atlético DDLLW mod Arosa WWLL"
+            "Modstanderen kæmper: Iberia 1999 nr. 27, 1 point efter nr. 24 i kampen om playoff-pladserne"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 5,
+          "league": "Conference League",
+          "match": "Getafe at Ajax Amsterdam",
+          "start": "2026-12-17T20:00:00Z",
+          "eventId": "401915731",
+          "path": "soccer/uefa.europa.conf",
+          "pickId": "139",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Ajax Amsterdam eller uafgjort",
+          "odds": 1.12,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 85.0,
+          "confidence": 86.0,
+          "reasons": [
+            "Dobbeltchance: Ajax vinder eller uafgjort (65% + 20% uafgjort)",
+            "Form (seneste 5): Ajax WLWWD mod Getafe LWLLD",
+            "Ajax spiller hjemme",
+            "Ajax: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Ajax nr. 10 (9 p) mod Getafe nr. 25 (4 p)",
+            "Skal vinde: Ajax nr. 10, 1 point efter nr. 8 i kampen om top 8 (direkte videre)"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Getafe nr. 25, 1 point efter nr. 24 i kampen om playoff-pladserne"
           ],
           "manual": false
         }
@@ -208,17 +270,62 @@
   ],
   "record": {
     "all": {
-      "won": 23,
+      "won": 28,
       "lost": 8,
-      "units": -4.28
+      "units": -3.78
     },
     "top": {
-      "won": 6,
+      "won": 7,
       "lost": 2,
-      "units": -0.98
+      "units": -0.9
     }
   },
   "history": [
+    {
+      "date": "2026-12-16",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "NBA",
+          "match": "Milwaukee Bucks at Houston Rockets",
+          "pick": "Houston Rockets",
+          "odds": 1.11,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Saudi Pro League",
+          "match": "Al Nassr at Al Fayha",
+          "pick": "Al Nassr eller uafgjort",
+          "odds": 1.08,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "NBA",
+          "match": "Sacramento Kings at Oklahoma City Thunder",
+          "pick": "Oklahoma City Thunder",
+          "odds": 1.14,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Copa del Rey",
+          "match": "Albacete at Castellón",
+          "pick": "Castellón eller uafgjort",
+          "odds": 1.15,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "Copa del Rey",
+          "match": "Osasuna at Rayo Majadahonda",
+          "pick": "Osasuna eller uafgjort",
+          "odds": 1.23,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "picks": [
@@ -228,7 +335,7 @@
           "match": "Real Betis at Zamora CF",
           "pick": "Real Betis eller uafgjort",
           "odds": 1.08,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 2,
@@ -236,7 +343,7 @@
           "match": "Villarreal at Antequera CF",
           "pick": "Villarreal eller uafgjort",
           "odds": 1.09,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -244,7 +351,7 @@
           "match": "Barcelona at Real Zaragoza",
           "pick": "Barcelona",
           "odds": 1.11,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -252,7 +359,7 @@
           "match": "Al Qadsiah at Al Hazem",
           "pick": "Al Qadsiah eller uafgjort",
           "odds": 1.11,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 5,
@@ -260,7 +367,7 @@
           "match": "Al Ettifaq at Al Ahli",
           "pick": "Al Ahli eller uafgjort",
           "odds": 1.11,
-          "result": "pending"
+          "result": "won"
         }
       ]
     },
