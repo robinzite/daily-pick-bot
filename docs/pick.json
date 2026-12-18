@@ -1,146 +1,64 @@
 {
-  "updated": "2026-12-17T07:47:54Z",
+  "updated": "2026-12-18T07:50:17Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "picks": [
         {
           "rank": 1,
-          "league": "NFL",
-          "match": "San Francisco 49ers at Los Angeles Chargers",
-          "start": "2026-12-18T01:15:00Z",
-          "eventId": "401873124",
-          "path": "football/nfl",
-          "pickId": "25",
+          "league": "NBA",
+          "match": "Utah Jazz at Boston Celtics",
+          "start": "2026-12-19T00:30:00Z",
+          "eventId": "401910136",
+          "path": "basketball/nba",
+          "pickId": "2",
           "market": "ml",
           "estimated": false,
-          "pick": "San Francisco 49ers",
-          "odds": 1.16,
+          "pick": "Boston Celtics",
+          "odds": 1.13,
           "provider": "Draft Kings",
-          "marketProb": 83.0,
-          "confidence": 92.0,
+          "marketProb": 85.0,
+          "confidence": 91.0,
           "reasons": [
-            "Form (seneste 5): 49ers WWWWW mod Chargers WLLLW",
-            "49ers ude: 4-1, Chargers hjemme: 0-6",
-            "49ers: 2 mindre fravær, ingen nøglespillere",
-            "Tabel: 49ers nr. 1 (12 sejre) mod Chargers nr. 14 (2 sejre)",
-            "Skal vinde: 49ers nr. 1, kun 1 sejre foran nr. 2 i kampen om 1.-seedet",
-            "Modstanderen har intet at spille for: Chargers nr. 14 har intet at spille for: placeringen er afgjort"
+            "Form (seneste 5): Celtics WWWWW mod Jazz WWLLL",
+            "Celtics hjemme: 9-2, Jazz ude: 4-9",
+            "Celtics: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Celtics nr. 1 (19 sejre) mod Jazz nr. 13 (7 sejre)",
+            "Skal vinde: Celtics nr. 1, lige på point med nr. 2 i kampen om 1.-seedet"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 2,
-          "league": "Conference League",
-          "match": "KuPS Kuopio at FC Nordsjælland",
-          "start": "2026-12-17T20:00:00Z",
-          "eventId": "401915729",
-          "path": "soccer/uefa.europa.conf",
-          "pickId": "3101",
+          "league": "NBA",
+          "match": "LA Clippers at Miami Heat",
+          "start": "2026-12-19T01:00:00Z",
+          "eventId": "401910134",
+          "path": "basketball/nba",
+          "pickId": "14",
           "market": "ml",
           "estimated": false,
-          "pick": "FC Nordsjælland",
-          "odds": 1.11,
-          "provider": "DraftKings",
-          "marketProb": 86.0,
-          "confidence": 89.0,
+          "pick": "Miami Heat",
+          "odds": 1.23,
+          "provider": "Draft Kings",
+          "marketProb": 78.0,
+          "confidence": 86.0,
           "reasons": [
-            "Form (seneste 5): Nordsjælland WDLWW mod KuPS Kuopio DLDLL",
-            "Nordsjælland spiller hjemme",
-            "Nordsjælland: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Nordsjælland nr. 13 (8 p) mod KuPS Kuopio nr. 36 (1 p)",
-            "Skal vinde: Nordsjælland nr. 13, 2 point efter nr. 8 i kampen om top 8 (direkte videre)"
+            "Form (seneste 5): Heat LWWWL mod Clippers LLLLL",
+            "Heat hjemme: 10-3, Clippers ude: 1-13",
+            "Heat: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Heat nr. 3 (17 sejre) mod Clippers nr. 14 (5 sejre)",
+            "Skal vinde: Heat nr. 3, 2 sejre efter nr. 1 i kampen om 1.-seedet"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 3,
-          "league": "Saudi Pro League",
-          "match": "Al Ittihad at Al Riyadh",
-          "start": "2026-12-17T14:45:00Z",
-          "eventId": "401900848",
-          "path": "soccer/ksa.1",
-          "pickId": "2276",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Al Ittihad eller uafgjort",
-          "odds": 1.14,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 84.0,
-          "reasons": [
-            "Dobbeltchance: Al Ittihad vinder eller uafgjort (65% + 19% uafgjort)",
-            "Form (seneste 5): Al Ittihad DLDWW mod Al Riyadh DLLLW",
-            "Al Ittihad: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Al Ittihad nr. 5 (29 p) mod Al Riyadh nr. 15 (13 p)"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 4,
-          "league": "Copa del Rey",
-          "match": "Athletic Club at Granada",
-          "start": "2026-12-17T20:00:00Z",
-          "eventId": "401938070",
-          "path": "soccer/esp.copa_del_rey",
-          "pickId": "93",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Athletic Club eller uafgjort",
-          "odds": 1.19,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 80.0,
-          "confidence": 80.0,
-          "reasons": [
-            "Dobbeltchance: Athletic vinder eller uafgjort (55% + 24% uafgjort)",
-            "Form (seneste 5): Athletic DWDWW mod Granada DLDWW",
-            "Athletic: 1 mindre fravær, ingen nøglespillere"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 5,
-          "league": "Conference League",
-          "match": "Iberia 1999 at Jablonec",
-          "start": "2026-12-17T20:00:00Z",
-          "eventId": "401915621",
-          "path": "soccer/uefa.europa.conf",
-          "pickId": "7922",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Jablonec eller uafgjort",
-          "odds": 1.1,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 86.0,
-          "confidence": 87.0,
-          "reasons": [
-            "Dobbeltchance: Jablonec vinder eller uafgjort (66% + 20% uafgjort)",
-            "Form (seneste 5): Jablonec LWDDL mod Iberia 1999 LWLDL",
-            "Jablonec spiller hjemme",
-            "Jablonec: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Jablonec nr. 23 (5 p) mod Iberia 1999 nr. 27 (4 p)",
-            "Skal vinde: Jablonec nr. 23, kun 1 point foran nr. 25 i kampen om playoff-pladserne"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Iberia 1999 nr. 27, 1 point efter nr. 24 i kampen om playoff-pladserne"
-          ],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
-      "date": "2026-12-18",
-      "picks": [
-        {
-          "rank": 1,
           "league": "MLS",
           "match": "New England Revolution at Vancouver Whitecaps",
           "start": "2026-12-19T02:00:00Z",
@@ -150,12 +68,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Vancouver Whitecaps eller uafgjort",
-          "odds": 1.13,
+          "odds": 1.15,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 84.0,
+          "marketProb": 83.0,
+          "confidence": 83.0,
           "reasons": [
-            "Dobbeltchance: Vancouver vinder eller uafgjort (62% + 21% uafgjort)",
+            "Dobbeltchance: Vancouver vinder eller uafgjort (61% + 22% uafgjort)",
             "Form (seneste 5): Vancouver WWWWW mod New England WWWLW",
             "Vancouver spiller hjemme",
             "Vancouver: 1 mindre fravær, ingen nøglespillere",
@@ -165,7 +83,7 @@
           "manual": false
         },
         {
-          "rank": 2,
+          "rank": 4,
           "league": "Bundesliga",
           "match": "Werder Bremen at Bayern Munich",
           "start": "2026-12-18T19:30:00Z",
@@ -192,7 +110,7 @@
           "manual": false
         },
         {
-          "rank": 3,
+          "rank": 5,
           "league": "Super Lig",
           "match": "Fenerbahce at Kasimpasa",
           "start": "2026-12-18T17:00:00Z",
@@ -202,12 +120,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Fenerbahce eller uafgjort",
-          "odds": 1.13,
+          "odds": 1.11,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 84.0,
+          "marketProb": 85.0,
+          "confidence": 85.0,
           "reasons": [
-            "Dobbeltchance: Fenerbahce vinder eller uafgjort (64% + 20% uafgjort)",
+            "Dobbeltchance: Fenerbahce vinder eller uafgjort (66% + 19% uafgjort)",
             "Form (seneste 5): Fenerbahce DDDWW mod Kasimpasa WDLWW",
             "Fenerbahce: 1 mindre fravær, ingen nøglespillere",
             "Tabel: Fenerbahce nr. 5 (27 p) mod Kasimpasa nr. 6 (27 p)",
@@ -217,32 +135,138 @@
             "Modstanderen kæmper: Kasimpasa nr. 6, 3 point efter nr. 4 i kampen om Conference League-pladserne"
           ],
           "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-19",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "NFL",
+          "match": "Seattle Seahawks at Philadelphia Eagles",
+          "start": "2026-12-19T22:00:00Z",
+          "eventId": "401873125",
+          "path": "football/nfl",
+          "pickId": "26",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Seattle Seahawks",
+          "odds": 1.15,
+          "provider": "Draft Kings",
+          "marketProb": 83.0,
+          "confidence": 87.0,
+          "reasons": [
+            "Form (seneste 5): Seahawks WWLWW mod Eagles LWWLL",
+            "Seahawks ude: 2-3, Eagles hjemme: 2-5",
+            "Seahawks: 5 mindre fravær, ingen nøglespillere",
+            "Tabel: Seahawks nr. 7 (8 sejre) mod Eagles nr. 14 (4 sejre)",
+            "Skal vinde: Seahawks nr. 7, kun 1 sejre foran nr. 8 i kampen om slutspillet"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Championship",
+          "match": "Preston North End at Swansea City",
+          "start": "2026-12-19T12:30:00Z",
+          "eventId": "401880080",
+          "path": "soccer/eng.2",
+          "pickId": "318",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Swansea City eller uafgjort",
+          "odds": 1.15,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 83.0,
+          "confidence": 84.0,
+          "reasons": [
+            "Dobbeltchance: Swansea vinder eller uafgjort (61% + 21% uafgjort)",
+            "Form (seneste 5): Swansea DLWWL mod Preston LLDDW",
+            "Swansea spiller hjemme",
+            "Swansea: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Swansea nr. 6 (34 p) mod Preston nr. 24 (14 p)",
+            "Skal vinde: Swansea nr. 6, kun 2 point foran nr. 9 i kampen om oprykningsslutspillet"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Super Lig",
+          "match": "Erzurum BB at Istanbul Basaksehir",
+          "start": "2026-12-19T13:00:00Z",
+          "eventId": "401888218",
+          "path": "soccer/tur.1",
+          "pickId": "7914",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Istanbul Basaksehir eller uafgjort",
+          "odds": 1.16,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 82.0,
+          "confidence": 83.0,
+          "reasons": [
+            "Dobbeltchance: Istanbul BB vinder eller uafgjort (60% + 22% uafgjort)",
+            "Form (seneste 5): Istanbul BB LDWWW mod Erzurum LDLLL",
+            "Istanbul BB spiller hjemme",
+            "Istanbul BB: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Istanbul BB nr. 8 (24 p) mod Erzurum nr. 13 (15 p)"
+          ],
+          "warnings": [],
+          "manual": false
         },
         {
           "rank": 4,
-          "league": "Eredivisie",
-          "match": "Willem II at Telstar",
-          "start": "2026-12-18T19:00:00Z",
-          "eventId": "401875503",
-          "path": "soccer/ned.1",
-          "pickId": "3735",
+          "league": "Super Lig",
+          "match": "Alanyaspor at Galatasaray",
+          "start": "2026-12-19T16:00:00Z",
+          "eventId": "401888216",
+          "path": "soccer/tur.1",
+          "pickId": "432",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Galatasaray",
+          "odds": 1.18,
+          "provider": "DraftKings",
+          "marketProb": 79.0,
+          "confidence": 82.0,
+          "reasons": [
+            "Form (seneste 5): Galatasaray WDWDW mod Alanyaspor LDLLL",
+            "Galatasaray spiller hjemme",
+            "Galatasaray: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Galatasaray nr. 1 (38 p) mod Alanyaspor nr. 15 (13 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 5,
+          "league": "Championship",
+          "match": "Portsmouth at Middlesbrough",
+          "start": "2026-12-19T15:00:00Z",
+          "eventId": "401880084",
+          "path": "soccer/eng.2",
+          "pickId": "369",
           "market": "dc",
           "estimated": true,
-          "pick": "Telstar eller uafgjort",
-          "odds": 1.23,
+          "pick": "Middlesbrough eller uafgjort",
+          "odds": 1.1,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 78.0,
-          "confidence": 77.0,
+          "marketProb": 86.0,
+          "confidence": 87.0,
           "reasons": [
-            "Dobbeltchance: Telstar vinder eller uafgjort (54% + 24% uafgjort)",
-            "Telstar spiller hjemme",
-            "Telstar: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Telstar nr. 16 (11 p) mod Willem II nr. 18 (8 p)",
-            "Skal vinde: Telstar nr. 16, kun 1 point foran nr. 17 i kampen om at undgå nedrykning"
+            "Dobbeltchance: Boro vinder eller uafgjort (66% + 20% uafgjort)",
+            "Form (seneste 5): Boro WWDLW mod Portsmouth DWLLW",
+            "Boro spiller hjemme",
+            "Boro: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Boro nr. 1 (42 p) mod Portsmouth nr. 14 (29 p)",
+            "Skal vinde: Boro nr. 1, lige på point med nr. 2 i kampen om titlen"
           ],
           "warnings": [
-            "Dårligere form end modstanderen: Telstar LDLLD mod Willem II DWWDL",
-            "Modstanderen kæmper: Willem II nr. 18, 3 point efter nr. 16 i kampen om at undgå nedrykning"
+            "Modstanderen kæmper: Portsmouth nr. 14, 3 point efter nr. 8 i kampen om oprykningsslutspillet"
           ],
           "manual": false
         }
@@ -251,17 +275,62 @@
   ],
   "record": {
     "all": {
-      "won": 32,
+      "won": 37,
       "lost": 9,
-      "units": -4.3
+      "units": -3.6
     },
     "top": {
-      "won": 8,
+      "won": 9,
       "lost": 2,
-      "units": -0.79
+      "units": -0.63
     }
   },
   "history": [
+    {
+      "date": "2026-12-18",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "NBA",
+          "match": "Utah Jazz at Boston Celtics",
+          "pick": "Boston Celtics",
+          "odds": 1.13,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "NBA",
+          "match": "LA Clippers at Miami Heat",
+          "pick": "Miami Heat",
+          "odds": 1.23,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "MLS",
+          "match": "New England Revolution at Vancouver Whitecaps",
+          "pick": "Vancouver Whitecaps eller uafgjort",
+          "odds": 1.15,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Bundesliga",
+          "match": "Werder Bremen at Bayern Munich",
+          "pick": "Bayern Munich eller uafgjort",
+          "odds": 1.1,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "Super Lig",
+          "match": "Fenerbahce at Kasimpasa",
+          "pick": "Fenerbahce eller uafgjort",
+          "odds": 1.11,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "picks": [
@@ -271,7 +340,7 @@
           "match": "San Francisco 49ers at Los Angeles Chargers",
           "pick": "San Francisco 49ers",
           "odds": 1.16,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 2,
@@ -279,7 +348,7 @@
           "match": "KuPS Kuopio at FC Nordsjælland",
           "pick": "FC Nordsjælland",
           "odds": 1.11,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -287,7 +356,7 @@
           "match": "Al Ittihad at Al Riyadh",
           "pick": "Al Ittihad eller uafgjort",
           "odds": 1.14,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -295,7 +364,7 @@
           "match": "Athletic Club at Granada",
           "pick": "Athletic Club eller uafgjort",
           "odds": 1.19,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 5,
@@ -303,7 +372,7 @@
           "match": "Iberia 1999 at Jablonec",
           "pick": "Jablonec eller uafgjort",
           "odds": 1.1,
-          "result": "pending"
+          "result": "won"
         }
       ]
     },
