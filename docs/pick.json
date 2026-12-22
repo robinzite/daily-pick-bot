@@ -1,143 +1,10 @@
 {
-  "updated": "2026-12-21T08:15:07Z",
+  "updated": "2026-12-22T07:54:09Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-21",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "NBA",
-          "match": "Milwaukee Bucks at San Antonio Spurs",
-          "start": "2026-12-22T01:00:00Z",
-          "eventId": "401910166",
-          "path": "basketball/nba",
-          "pickId": "24",
-          "market": "ml",
-          "estimated": false,
-          "pick": "San Antonio Spurs",
-          "odds": 1.1,
-          "provider": "Draft Kings",
-          "marketProb": 87.0,
-          "confidence": 95.0,
-          "reasons": [
-            "Form (seneste 5): Spurs WWWLW mod Bucks LLLLL",
-            "Spurs hjemme: 11-4, Bucks ude: 1-13",
-            "Spurs: 3 mindre fravær, ingen nøglespillere",
-            "Tabel: Spurs nr. 1 (24 sejre) mod Bucks nr. 15 (5 sejre)",
-            "Skal vinde: Spurs nr. 1, kun 2 sejre foran nr. 2 i kampen om 1.-seedet"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 2,
-          "league": "Primeira Liga",
-          "match": "FC Porto at FC Famalicao",
-          "start": "2026-12-21T20:45:00Z",
-          "eventId": "401885362",
-          "path": "soccer/por.1",
-          "pickId": "437",
-          "market": "dc",
-          "estimated": true,
-          "pick": "FC Porto eller uafgjort",
-          "odds": 1.09,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 87.0,
-          "confidence": 89.0,
-          "reasons": [
-            "Dobbeltchance: FC Porto vinder eller uafgjort (68% + 20% uafgjort)",
-            "Form (seneste 5): FC Porto WWWDW mod FC Famalicao DWLWL",
-            "FC Porto: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: FC Porto nr. 1 (40 p) mod FC Famalicao nr. 10 (17 p)",
-            "Skal vinde: FC Porto nr. 1, kun 3 point foran nr. 2 i kampen om titlen"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 3,
-          "league": "NBA",
-          "match": "Sacramento Kings at Orlando Magic",
-          "start": "2026-12-22T00:00:00Z",
-          "eventId": "401910161",
-          "path": "basketball/nba",
-          "pickId": "19",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Orlando Magic",
-          "odds": 1.19,
-          "provider": "Draft Kings",
-          "marketProb": 81.0,
-          "confidence": 81.0,
-          "reasons": [
-            "Form (seneste 5): Magic WWLWL mod Kings WLLWL",
-            "Magic hjemme: 2-8, Kings ude: 2-10",
-            "Magic: 6 mindre fravær, ingen nøglespillere",
-            "Tabel: Magic nr. 7 (14 sejre) mod Kings nr. 15 (4 sejre)",
-            "Skal vinde: Magic nr. 7, kun 2 sejre foran nr. 11 i kampen om play-in"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 4,
-          "league": "Saudi Pro League",
-          "match": "Al Hilal at Al Riyadh",
-          "start": "2026-12-21T14:45:00Z",
-          "eventId": "401900900",
-          "path": "soccer/ksa.1",
-          "pickId": "929",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Al Hilal",
-          "odds": 1.08,
-          "provider": "DraftKings",
-          "marketProb": 88.0,
-          "confidence": 91.0,
-          "reasons": [
-            "Form (seneste 5): Al Hilal WDWWW mod Al Riyadh LDLLL",
-            "Al Hilal: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Al Hilal nr. 1 (40 p) mod Al Riyadh nr. 15 (13 p)",
-            "Skal vinde: Al Hilal nr. 1, lige på point med nr. 2 i kampen om titlen"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Al Riyadh nr. 15, kun 1 point foran nr. 16 i kampen om at undgå nedrykning"
-          ],
-          "manual": false
-        },
-        {
-          "rank": 5,
-          "league": "Primeira Liga",
-          "match": "Benfica at Rio Ave",
-          "start": "2026-12-21T18:45:00Z",
-          "eventId": "401885360",
-          "path": "soccer/por.1",
-          "pickId": "1929",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Benfica",
-          "odds": 1.11,
-          "provider": "DraftKings",
-          "marketProb": 85.0,
-          "confidence": 87.0,
-          "reasons": [
-            "Form (seneste 5): Benfica WWWWW mod Rio Ave WDDLL",
-            "Benfica: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Benfica nr. 2 (37 p) mod Rio Ave nr. 15 (12 p)",
-            "Skal vinde: Benfica nr. 2, 3 point efter nr. 1 i kampen om titlen"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Rio Ave nr. 15, kun 1 point foran nr. 16 i kampen om at undgå nedrykning"
-          ],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
       "date": "2026-12-22",
       "picks": [
         {
@@ -151,12 +18,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Braga eller uafgjort",
-          "odds": 1.1,
+          "odds": 1.09,
           "provider": "Beregnet ud fra DraftKings",
           "marketProb": 87.0,
-          "confidence": 87.0,
+          "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: Braga vinder eller uafgjort (66% + 20% uafgjort)",
+            "Dobbeltchance: Braga vinder eller uafgjort (68% + 20% uafgjort)",
             "Form (seneste 5): Braga WLLWD mod Académico DLLLW",
             "Braga spiller hjemme",
             "Braga: 1 mindre fravær, ingen nøglespillere",
@@ -178,8 +45,8 @@
           "pick": "Sporting CP",
           "odds": 1.18,
           "provider": "DraftKings",
-          "marketProb": 79.0,
-          "confidence": 81.0,
+          "marketProb": 80.0,
+          "confidence": 82.0,
           "reasons": [
             "Form (seneste 5): Sporting WWDWL mod Estoril DDLLL",
             "Sporting spiller hjemme",
@@ -190,21 +57,47 @@
           "manual": false
         }
       ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-23",
+      "picks": []
     }
   ],
   "record": {
     "all": {
-      "won": 51,
+      "won": 56,
       "lost": 10,
-      "units": -2.7
+      "units": -2.13
     },
     "top": {
-      "won": 12,
+      "won": 13,
       "lost": 2,
-      "units": -0.25
+      "units": -0.15
     }
   },
   "history": [
+    {
+      "date": "2026-12-22",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Primeira Liga",
+          "match": "Académico de Viseu at Braga",
+          "pick": "Braga eller uafgjort",
+          "odds": 1.09,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Primeira Liga",
+          "match": "Estoril at Sporting CP",
+          "pick": "Sporting CP",
+          "odds": 1.18,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "picks": [
@@ -214,7 +107,7 @@
           "match": "Milwaukee Bucks at San Antonio Spurs",
           "pick": "San Antonio Spurs",
           "odds": 1.1,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 2,
@@ -222,7 +115,7 @@
           "match": "FC Porto at FC Famalicao",
           "pick": "FC Porto eller uafgjort",
           "odds": 1.09,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -230,7 +123,7 @@
           "match": "Sacramento Kings at Orlando Magic",
           "pick": "Orlando Magic",
           "odds": 1.19,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -238,7 +131,7 @@
           "match": "Al Hilal at Al Riyadh",
           "pick": "Al Hilal",
           "odds": 1.08,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 5,
@@ -246,7 +139,7 @@
           "match": "Benfica at Rio Ave",
           "pick": "Benfica",
           "odds": 1.11,
-          "result": "pending"
+          "result": "won"
         }
       ]
     },
