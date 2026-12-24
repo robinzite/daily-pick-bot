@@ -1,81 +1,29 @@
 {
-  "updated": "2026-12-23T07:53:43Z",
+  "updated": "2026-12-24T07:54:22Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-23",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "NBA",
-          "match": "Minnesota Timberwolves at Milwaukee Bucks",
-          "start": "2026-12-24T01:00:00Z",
-          "eventId": "401910181",
-          "path": "basketball/nba",
-          "pickId": "16",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Minnesota Timberwolves",
-          "odds": 1.22,
-          "provider": "DraftKings",
-          "marketProb": 79.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Form (seneste 5): Timberwolves WWLLL mod Bucks LLLLL",
-            "Timberwolves ude: 10-3, Bucks hjemme: 4-12",
-            "Timberwolves: 3 mindre fravær, ingen nøglespillere",
-            "Tabel: Timberwolves nr. 4 (20 sejre) mod Bucks nr. 15 (5 sejre)"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 2,
-          "league": "NBA",
-          "match": "San Antonio Spurs at Brooklyn Nets",
-          "start": "2026-12-24T00:30:00Z",
-          "eventId": "401910176",
-          "path": "basketball/nba",
-          "pickId": "24",
-          "market": "ml",
-          "estimated": false,
-          "pick": "San Antonio Spurs",
-          "odds": 1.19,
-          "provider": "DraftKings",
-          "marketProb": 81.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Form (seneste 5): Spurs WWLWW mod Nets WLLWW",
-            "Spurs ude: 13-2, Nets hjemme: 4-10",
-            "Spurs: 3 mindre fravær, ingen nøglespillere",
-            "Tabel: Spurs nr. 1 (25 sejre) mod Nets nr. 12 (11 sejre)",
-            "Skal vinde: Spurs nr. 1, kun 2 sejre foran nr. 2 i kampen om 1.-seedet"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Nets nr. 12, 1 sejre efter nr. 10 i kampen om play-in"
-          ],
-          "manual": false
-        }
-      ]
+      "date": "2026-12-24",
+      "picks": []
     },
     {
       "key": "tomorrow",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "picks": []
     }
   ],
   "record": {
     "all": {
-      "won": 58,
+      "won": 60,
       "lost": 10,
-      "units": -1.86
+      "units": -1.45
     },
     "top": {
-      "won": 14,
+      "won": 15,
       "lost": 2,
-      "units": -0.06
+      "units": 0.16
     }
   },
   "history": [
@@ -88,7 +36,7 @@
           "match": "Minnesota Timberwolves at Milwaukee Bucks",
           "pick": "Minnesota Timberwolves",
           "odds": 1.22,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 2,
@@ -96,7 +44,7 @@
           "match": "San Antonio Spurs at Brooklyn Nets",
           "pick": "San Antonio Spurs",
           "odds": 1.19,
-          "result": "pending"
+          "result": "won"
         }
       ]
     },
