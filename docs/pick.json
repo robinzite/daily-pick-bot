@@ -1,17 +1,151 @@
 {
-  "updated": "2026-12-24T07:54:22Z",
+  "updated": "2026-12-25T07:55:28Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "picks": []
     },
     {
       "key": "tomorrow",
-      "date": "2026-12-25",
-      "picks": []
+      "date": "2026-12-26",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Belgian Pro League",
+          "match": "Union St.-Gilloise at Standard Liege",
+          "start": "2026-12-26T19:45:00Z",
+          "eventId": "401878898",
+          "path": "soccer/bel.1",
+          "pickId": "5807",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Union St.-Gilloise eller uafgjort",
+          "odds": 1.15,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 83.0,
+          "confidence": 83.0,
+          "reasons": [
+            "Dobbeltchance: Union SG vinder eller uafgjort (62% + 21% uafgjort)",
+            "Form (seneste 5): Union SG DWDWD mod Standard Liege DLWWW",
+            "Union SG: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Union SG nr. 1 (39 p) mod Standard Liege nr. 7 (21 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Scottish Prem",
+          "match": "Rangers at Kilmarnock",
+          "start": "2026-12-26T17:45:00Z",
+          "eventId": "401878298",
+          "path": "soccer/sco.1",
+          "pickId": "257",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Rangers eller uafgjort",
+          "odds": 1.08,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 88.0,
+          "confidence": 89.0,
+          "reasons": [
+            "Dobbeltchance: Rangers vinder eller uafgjort (72% + 16% uafgjort)",
+            "Form (seneste 5): Rangers DWWWW mod Kilmarnock DWWLW",
+            "Rangers: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Rangers nr. 1 (45 p) mod Kilmarnock nr. 12 (18 p)",
+            "Skal vinde: Rangers nr. 1, kun 2 point foran nr. 2 i kampen om titlen"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Kilmarnock nr. 12, 0 point efter nr. 11 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Belgian Pro League",
+          "match": "Royal Charleroi SC at Club Brugge",
+          "start": "2026-12-26T12:30:00Z",
+          "eventId": "401878906",
+          "path": "soccer/bel.1",
+          "pickId": "570",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Club Brugge eller uafgjort",
+          "odds": 1.1,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 87.0,
+          "confidence": 86.0,
+          "reasons": [
+            "Dobbeltchance: Club Brugge vinder eller uafgjort (70% + 17% uafgjort)",
+            "Club Brugge spiller hjemme",
+            "Club Brugge: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Club Brugge nr. 2 (35 p) mod Royal Charleroi nr. 5 (29 p)"
+          ],
+          "warnings": [
+            "Dårligere form end modstanderen: Club Brugge DWLLL mod Royal Charleroi LLDDW"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 4,
+          "league": "Championship",
+          "match": "Swansea City at Wolverhampton Wanderers",
+          "start": "2026-12-26T15:00:00Z",
+          "eventId": "401879678",
+          "path": "soccer/eng.2",
+          "pickId": "380",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Wolverhampton Wanderers eller uafgjort",
+          "odds": 1.14,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 83.0,
+          "confidence": 84.0,
+          "reasons": [
+            "Dobbeltchance: Wolves vinder eller uafgjort (62% + 22% uafgjort)",
+            "Form (seneste 5): Wolves DDWWD mod Swansea DDLWW",
+            "Wolves spiller hjemme",
+            "Wolves: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Wolves nr. 2 (42 p) mod Swansea nr. 7 (35 p)",
+            "Skal vinde: Wolves nr. 2, lige på point med nr. 3 i kampen om direkte oprykning"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Swansea nr. 7, kun 3 point foran nr. 9 i kampen om oprykningsslutspillet"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 5,
+          "league": "Championship",
+          "match": "Bristol City at Queens Park Rangers",
+          "start": "2026-12-26T15:00:00Z",
+          "eventId": "401880069",
+          "path": "soccer/eng.2",
+          "pickId": "334",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Queens Park Rangers eller uafgjort",
+          "odds": 1.18,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 81.0,
+          "confidence": 81.0,
+          "reasons": [
+            "Dobbeltchance: QPR vinder eller uafgjort (57% + 23% uafgjort)",
+            "Form (seneste 5): QPR LWLLD mod Bristol City LLLLL",
+            "QPR spiller hjemme",
+            "QPR: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: QPR nr. 11 (32 p) mod Bristol City nr. 22 (19 p)",
+            "Skal vinde: QPR nr. 11, 2 point efter nr. 8 i kampen om oprykningsslutspillet"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Bristol City nr. 22, 0 point efter nr. 21 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        }
+      ]
     }
   ],
   "record": {
