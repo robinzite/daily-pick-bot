@@ -1,15 +1,10 @@
 {
-  "updated": "2026-12-25T07:55:28Z",
+  "updated": "2026-12-26T07:42:44Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-25",
-      "picks": []
-    },
-    {
-      "key": "tomorrow",
       "date": "2026-12-26",
       "picks": [
         {
@@ -23,12 +18,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Union St.-Gilloise eller uafgjort",
-          "odds": 1.15,
+          "odds": 1.14,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 83.0,
-          "confidence": 83.0,
+          "marketProb": 84.0,
+          "confidence": 84.0,
           "reasons": [
-            "Dobbeltchance: Union SG vinder eller uafgjort (62% + 21% uafgjort)",
+            "Dobbeltchance: Union SG vinder eller uafgjort (62% + 22% uafgjort)",
             "Form (seneste 5): Union SG DWDWD mod Standard Liege DLWWW",
             "Union SG: 1 mindre fravær, ingen nøglespillere",
             "Tabel: Union SG nr. 1 (39 p) mod Standard Liege nr. 7 (21 p)"
@@ -38,29 +33,28 @@
         },
         {
           "rank": 2,
-          "league": "Scottish Prem",
-          "match": "Rangers at Kilmarnock",
-          "start": "2026-12-26T17:45:00Z",
-          "eventId": "401878298",
-          "path": "soccer/sco.1",
-          "pickId": "257",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Rangers eller uafgjort",
-          "odds": 1.08,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 88.0,
-          "confidence": 89.0,
+          "league": "NFL",
+          "match": "Cincinnati Bengals at Indianapolis Colts",
+          "start": "2026-12-26T21:30:00Z",
+          "eventId": "401873145",
+          "path": "football/nfl",
+          "pickId": "4",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Cincinnati Bengals",
+          "odds": 1.23,
+          "provider": "Draft Kings",
+          "marketProb": 78.0,
+          "confidence": 82.0,
           "reasons": [
-            "Dobbeltchance: Rangers vinder eller uafgjort (72% + 16% uafgjort)",
-            "Form (seneste 5): Rangers DWWWW mod Kilmarnock DWWLW",
-            "Rangers: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Rangers nr. 1 (45 p) mod Kilmarnock nr. 12 (18 p)",
-            "Skal vinde: Rangers nr. 1, kun 2 point foran nr. 2 i kampen om titlen"
+            "Form (seneste 5): Bengals LWLWL mod Colts WLLWL",
+            "Bengals ude: 4-4, Colts hjemme: 2-4",
+            "Bengals: 3 mindre fravær, ingen nøglespillere",
+            "Tabel: Bengals nr. 4 (9 sejre) mod Colts nr. 13 (4 sejre)",
+            "Skal vinde: Bengals nr. 4, kun 1 sejre foran nr. 8 i kampen om slutspillet",
+            "Modstanderen har intet at spille for: Colts nr. 13 har intet at spille for: placeringen er afgjort"
           ],
-          "warnings": [
-            "Modstanderen kæmper: Kilmarnock nr. 12, 0 point efter nr. 11 i kampen om at undgå nedrykning"
-          ],
+          "warnings": [],
           "manual": false
         },
         {
@@ -74,10 +68,10 @@
           "market": "dc",
           "estimated": true,
           "pick": "Club Brugge eller uafgjort",
-          "odds": 1.1,
+          "odds": 1.09,
           "provider": "Beregnet ud fra DraftKings",
           "marketProb": 87.0,
-          "confidence": 86.0,
+          "confidence": 87.0,
           "reasons": [
             "Dobbeltchance: Club Brugge vinder eller uafgjort (70% + 17% uafgjort)",
             "Club Brugge spiller hjemme",
@@ -100,12 +94,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Wolverhampton Wanderers eller uafgjort",
-          "odds": 1.14,
+          "odds": 1.15,
           "provider": "Beregnet ud fra DraftKings",
           "marketProb": 83.0,
-          "confidence": 84.0,
+          "confidence": 83.0,
           "reasons": [
-            "Dobbeltchance: Wolves vinder eller uafgjort (62% + 22% uafgjort)",
+            "Dobbeltchance: Wolves vinder eller uafgjort (61% + 22% uafgjort)",
             "Form (seneste 5): Wolves DDWWD mod Swansea DDLWW",
             "Wolves spiller hjemme",
             "Wolves: 1 mindre fravær, ingen nøglespillere",
@@ -131,9 +125,9 @@
           "odds": 1.18,
           "provider": "Beregnet ud fra DraftKings",
           "marketProb": 81.0,
-          "confidence": 81.0,
+          "confidence": 82.0,
           "reasons": [
-            "Dobbeltchance: QPR vinder eller uafgjort (57% + 23% uafgjort)",
+            "Dobbeltchance: QPR vinder eller uafgjort (58% + 23% uafgjort)",
             "Form (seneste 5): QPR LWLLD mod Bristol City LLLLL",
             "QPR spiller hjemme",
             "QPR: 1 mindre fravær, ingen nøglespillere",
@@ -142,6 +136,143 @@
           ],
           "warnings": [
             "Modstanderen kæmper: Bristol City nr. 22, 0 point efter nr. 21 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-27",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Premier League",
+          "match": "Chelsea at Coventry City",
+          "start": "2026-12-27T14:00:00Z",
+          "eventId": "401878736",
+          "path": "soccer/eng.1",
+          "pickId": "363",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Chelsea eller uafgjort",
+          "odds": 1.19,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 80.0,
+          "confidence": 80.0,
+          "reasons": [
+            "Dobbeltchance: Chelsea vinder eller uafgjort (58% + 22% uafgjort)",
+            "Form (seneste 5): Chelsea LDWWL mod Coventry DLLWL",
+            "Chelsea: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Chelsea nr. 10 (23 p) mod Coventry nr. 15 (16 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Belgian Pro League",
+          "match": "Lommel SK at Racing Genk",
+          "start": "2026-12-27T15:00:00Z",
+          "eventId": "401878905",
+          "path": "soccer/bel.1",
+          "pickId": "938",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Racing Genk eller uafgjort",
+          "odds": 1.1,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 87.0,
+          "confidence": 86.0,
+          "reasons": [
+            "Dobbeltchance: Genk vinder eller uafgjort (69% + 18% uafgjort)",
+            "Form (seneste 5): Genk WLDWL mod Lommel SK DDLLD",
+            "Genk spiller hjemme",
+            "Genk: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Genk nr. 6 (22 p) mod Lommel SK nr. 10 (18 p)"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Lommel SK nr. 10, kun 2 point foran nr. 13 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Scottish Prem",
+          "match": "Hibernian at Heart of Midlothian",
+          "start": "2026-12-27T12:00:00Z",
+          "eventId": "401878299",
+          "path": "soccer/sco.1",
+          "pickId": "262",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Heart of Midlothian eller uafgjort",
+          "odds": 1.17,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 81.0,
+          "confidence": 82.0,
+          "reasons": [
+            "Dobbeltchance: Hearts vinder eller uafgjort (59% + 22% uafgjort)",
+            "Form (seneste 5): Hearts DWWWW mod Hibernian DLLWL",
+            "Hearts spiller hjemme",
+            "Hearts: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Hearts nr. 3 (35 p) mod Hibernian nr. 10 (18 p)"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Hibernian nr. 10, lige på point med nr. 11 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 4,
+          "league": "Belgian Pro League",
+          "match": "Antwerp at KAA Gent",
+          "start": "2026-12-27T17:30:00Z",
+          "eventId": "401878904",
+          "path": "soccer/bel.1",
+          "pickId": "3611",
+          "market": "dc",
+          "estimated": true,
+          "pick": "KAA Gent eller uafgjort",
+          "odds": 1.17,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 81.0,
+          "confidence": 81.0,
+          "reasons": [
+            "Dobbeltchance: KAA Gent vinder eller uafgjort (58% + 23% uafgjort)",
+            "Form (seneste 5): KAA Gent DWDWL mod Antwerp DDLDD",
+            "KAA Gent spiller hjemme",
+            "KAA Gent: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: KAA Gent nr. 4 (29 p) mod Antwerp nr. 14 (16 p)"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Antwerp nr. 14, 1 point efter nr. 12 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 5,
+          "league": "Premier League",
+          "match": "Arsenal at Crystal Palace",
+          "start": "2026-12-27T19:00:00Z",
+          "eventId": "401878735",
+          "path": "soccer/eng.1",
+          "pickId": "359",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Arsenal eller uafgjort",
+          "odds": 1.1,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 86.0,
+          "confidence": 85.0,
+          "reasons": [
+            "Dobbeltchance: Arsenal vinder eller uafgjort (67% + 19% uafgjort)",
+            "Arsenal: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Arsenal nr. 1 (37 p) mod C Palace nr. 18 (12 p)"
+          ],
+          "warnings": [
+            "Dårligere form end modstanderen: Arsenal WWLDD mod C Palace DWWDD",
+            "Modstanderen kæmper: C Palace nr. 18, 1 point efter nr. 17 i kampen om at undgå nedrykning"
           ],
           "manual": false
         }
@@ -161,6 +292,51 @@
     }
   },
   "history": [
+    {
+      "date": "2026-12-26",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Belgian Pro League",
+          "match": "Union St.-Gilloise at Standard Liege",
+          "pick": "Union St.-Gilloise eller uafgjort",
+          "odds": 1.14,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "NFL",
+          "match": "Cincinnati Bengals at Indianapolis Colts",
+          "pick": "Cincinnati Bengals",
+          "odds": 1.23,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "Belgian Pro League",
+          "match": "Royal Charleroi SC at Club Brugge",
+          "pick": "Club Brugge eller uafgjort",
+          "odds": 1.09,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Championship",
+          "match": "Swansea City at Wolverhampton Wanderers",
+          "pick": "Wolverhampton Wanderers eller uafgjort",
+          "odds": 1.15,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "Championship",
+          "match": "Bristol City at Queens Park Rangers",
+          "pick": "Queens Park Rangers eller uafgjort",
+          "odds": 1.18,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "picks": [
