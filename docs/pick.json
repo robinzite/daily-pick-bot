@@ -1,150 +1,10 @@
 {
-  "updated": "2026-12-27T07:41:43Z",
+  "updated": "2026-12-28T08:19:02Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-27",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "NBA",
-          "match": "Oklahoma City Thunder at Houston Rockets",
-          "start": "2026-12-27T20:30:00Z",
-          "eventId": "401910195",
-          "path": "basketball/nba",
-          "pickId": "10",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Houston Rockets",
-          "odds": 1.1,
-          "provider": "DraftKings",
-          "marketProb": 87.0,
-          "confidence": 91.0,
-          "reasons": [
-            "Form (seneste 5): Rockets LWWLW mod Thunder LWLWW",
-            "Rockets hjemme: 14-2, Thunder ude: 9-9",
-            "Rockets: ingen skader meldt",
-            "Tabel: Rockets nr. 3 (22 sejre) mod Thunder nr. 9 (17 sejre)"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Thunder nr. 9, kun 2 sejre foran nr. 11 i kampen om play-in"
-          ],
-          "manual": false
-        },
-        {
-          "rank": 2,
-          "league": "Belgian Pro League",
-          "match": "Lommel SK at Racing Genk",
-          "start": "2026-12-27T15:00:00Z",
-          "eventId": "401878905",
-          "path": "soccer/bel.1",
-          "pickId": "938",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Racing Genk eller uafgjort",
-          "odds": 1.1,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 87.0,
-          "confidence": 86.0,
-          "reasons": [
-            "Dobbeltchance: Genk vinder eller uafgjort (69% + 18% uafgjort)",
-            "Form (seneste 5): Genk WLDWL mod Lommel SK DDLLD",
-            "Genk spiller hjemme",
-            "Genk: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Genk nr. 6 (22 p) mod Lommel SK nr. 12 (18 p)"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Lommel SK nr. 12, kun 1 point foran nr. 13 i kampen om at undgå nedrykning"
-          ],
-          "manual": false
-        },
-        {
-          "rank": 3,
-          "league": "Scottish Prem",
-          "match": "Hibernian at Heart of Midlothian",
-          "start": "2026-12-27T12:00:00Z",
-          "eventId": "401878299",
-          "path": "soccer/sco.1",
-          "pickId": "262",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Heart of Midlothian eller uafgjort",
-          "odds": 1.14,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 84.0,
-          "reasons": [
-            "Dobbeltchance: Hearts vinder eller uafgjort (62% + 22% uafgjort)",
-            "Form (seneste 5): Hearts DWWWW mod Hibernian DLLWL",
-            "Hearts spiller hjemme",
-            "Hearts: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Hearts nr. 3 (35 p) mod Hibernian nr. 11 (18 p)"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Hibernian nr. 11, lige på point med nr. 12 i kampen om at undgå nedrykning"
-          ],
-          "manual": false
-        },
-        {
-          "rank": 4,
-          "league": "NBA",
-          "match": "Washington Wizards at Cleveland Cavaliers",
-          "start": "2026-12-27T23:00:00Z",
-          "eventId": "401910196",
-          "path": "basketball/nba",
-          "pickId": "5",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Cleveland Cavaliers",
-          "odds": 1.2,
-          "provider": "DraftKings",
-          "marketProb": 80.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Form (seneste 5): Cavaliers WLWWW mod Wizards WLWLW",
-            "Cavaliers hjemme: 9-8, Wizards ude: 5-11",
-            "Cavaliers: 2 mindre fravær, ingen nøglespillere",
-            "Tabel: Cavaliers nr. 8 (14 sejre) mod Wizards nr. 14 (12 sejre)",
-            "Skal vinde: Cavaliers nr. 8, kun 2 sejre foran nr. 11 i kampen om play-in"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Wizards nr. 14, 1 sejre efter nr. 10 i kampen om play-in"
-          ],
-          "manual": false
-        },
-        {
-          "rank": 5,
-          "league": "Belgian Pro League",
-          "match": "Antwerp at KAA Gent",
-          "start": "2026-12-27T17:30:00Z",
-          "eventId": "401878904",
-          "path": "soccer/bel.1",
-          "pickId": "3611",
-          "market": "dc",
-          "estimated": true,
-          "pick": "KAA Gent eller uafgjort",
-          "odds": 1.17,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 81.0,
-          "confidence": 81.0,
-          "reasons": [
-            "Dobbeltchance: KAA Gent vinder eller uafgjort (58% + 23% uafgjort)",
-            "Form (seneste 5): KAA Gent DWDWL mod Antwerp DDLDD",
-            "KAA Gent spiller hjemme",
-            "KAA Gent: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: KAA Gent nr. 5 (29 p) mod Antwerp nr. 15 (16 p)"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Antwerp nr. 15, 2 point efter nr. 12 i kampen om at undgå nedrykning"
-          ],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
       "date": "2026-12-28",
       "picks": [
         {
@@ -158,10 +18,10 @@
           "market": "ml",
           "estimated": false,
           "pick": "FC Porto",
-          "odds": 1.1,
+          "odds": 1.09,
           "provider": "DraftKings",
-          "marketProb": 85.0,
-          "confidence": 87.0,
+          "marketProb": 87.0,
+          "confidence": 89.0,
           "reasons": [
             "Form (seneste 5): FC Porto WWWWD mod Nacional DWLWW",
             "FC Porto spiller hjemme",
@@ -186,16 +46,150 @@
           "odds": 1.17,
           "provider": "Beregnet ud fra DraftKings",
           "marketProb": 81.0,
-          "confidence": 82.0,
+          "confidence": 81.0,
           "reasons": [
             "Dobbeltchance: Braga vinder eller uafgjort (57% + 24% uafgjort)",
             "Form (seneste 5): Braga WWLLW mod Maritimo DWLLL",
             "Braga: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Braga nr. 6 (24 p) mod Maritimo nr. 17 (9 p)",
-            "Skal vinde: Braga nr. 6, 2 point efter nr. 4 i kampen om Conference League-pladserne"
+            "Tabel: Braga nr. 6 (24 p) mod Maritimo nr. 17 (9 p)"
           ],
           "warnings": [
             "Modstanderen kæmper: Maritimo nr. 17, 2 point efter nr. 16 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-29",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Championship",
+          "match": "Charlton Athletic at Norwich City",
+          "start": "2026-12-29T19:45:00Z",
+          "eventId": "401879671",
+          "path": "soccer/eng.2",
+          "pickId": "381",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Norwich City eller uafgjort",
+          "odds": 1.13,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 84.0,
+          "confidence": 85.0,
+          "reasons": [
+            "Dobbeltchance: Norwich City vinder eller uafgjort (63% + 21% uafgjort)",
+            "Form (seneste 5): Norwich City DWDDD mod Charlton DDDLW",
+            "Norwich City spiller hjemme",
+            "Norwich City: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Norwich City nr. 11 (33 p) mod Charlton nr. 17 (28 p)",
+            "Skal vinde: Norwich City nr. 11, 2 point efter nr. 8 i kampen om oprykningsslutspillet"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Premier League",
+          "match": "Manchester City at Everton",
+          "start": "2026-12-29T20:15:00Z",
+          "eventId": "401879192",
+          "path": "soccer/eng.1",
+          "pickId": "382",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Manchester City eller uafgjort",
+          "odds": 1.18,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 81.0,
+          "confidence": 82.0,
+          "reasons": [
+            "Dobbeltchance: Man City vinder eller uafgjort (58% + 22% uafgjort)",
+            "Form (seneste 5): Man City WWWDL mod Everton LLWLD",
+            "Man City: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Man City nr. 2 (34 p) mod Everton nr. 14 (18 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Championship",
+          "match": "Blackburn Rovers at Wrexham",
+          "start": "2026-12-29T18:00:00Z",
+          "eventId": "401879666",
+          "path": "soccer/eng.2",
+          "pickId": "352",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Wrexham eller uafgjort",
+          "odds": 1.2,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 79.0,
+          "confidence": 81.0,
+          "reasons": [
+            "Dobbeltchance: Wrexham vinder eller uafgjort (53% + 26% uafgjort)",
+            "Form (seneste 5): Wrexham WWLWD mod Blackburn LLLDL",
+            "Wrexham spiller hjemme",
+            "Wrexham: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Wrexham nr. 10 (35 p) mod Blackburn nr. 15 (29 p)",
+            "Skal vinde: Wrexham nr. 10, 0 point efter nr. 8 i kampen om oprykningsslutspillet"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 4,
+          "league": "Primeira Liga",
+          "match": "Sporting CP at Benfica",
+          "start": "2026-12-29T20:45:00Z",
+          "eventId": "401885350",
+          "path": "soccer/por.1",
+          "pickId": "1929",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Benfica eller uafgjort",
+          "odds": 1.21,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 79.0,
+          "confidence": 79.0,
+          "reasons": [
+            "Dobbeltchance: Benfica vinder eller uafgjort (56% + 23% uafgjort)",
+            "Form (seneste 5): Benfica DWWWW mod Sporting WWWDW",
+            "Benfica spiller hjemme",
+            "Benfica: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Benfica nr. 2 (40 p) mod Sporting nr. 3 (33 p)",
+            "Skal vinde: Benfica nr. 2, 3 point efter nr. 1 i kampen om titlen"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 5,
+          "league": "Championship",
+          "match": "Wolverhampton Wanderers at Watford",
+          "start": "2026-12-29T19:45:00Z",
+          "eventId": "401879668",
+          "path": "soccer/eng.2",
+          "pickId": "380",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Wolverhampton Wanderers eller uafgjort",
+          "odds": 1.13,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 84.0,
+          "confidence": 85.0,
+          "reasons": [
+            "Dobbeltchance: Wolves vinder eller uafgjort (63% + 21% uafgjort)",
+            "Form (seneste 5): Wolves DLDWW mod Watford DWLDL",
+            "Wolves: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Wolves nr. 2 (43 p) mod Watford nr. 20 (21 p)",
+            "Skal vinde: Wolves nr. 2, lige på point med nr. 3 i kampen om direkte oprykning"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Watford nr. 20, kun 1 point foran nr. 22 i kampen om at undgå nedrykning"
           ],
           "manual": false
         }
@@ -204,17 +198,38 @@
   ],
   "record": {
     "all": {
-      "won": 65,
-      "lost": 10,
-      "units": -0.66
+      "won": 68,
+      "lost": 12,
+      "units": -2.15
     },
     "top": {
       "won": 16,
-      "lost": 2,
-      "units": 0.3
+      "lost": 3,
+      "units": -0.7
     }
   },
   "history": [
+    {
+      "date": "2026-12-28",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Primeira Liga",
+          "match": "C.D. Nacional at FC Porto",
+          "pick": "FC Porto",
+          "odds": 1.09,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Primeira Liga",
+          "match": "Braga at Maritimo",
+          "pick": "Braga eller uafgjort",
+          "odds": 1.17,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "picks": [
@@ -224,7 +239,7 @@
           "match": "Oklahoma City Thunder at Houston Rockets",
           "pick": "Houston Rockets",
           "odds": 1.1,
-          "result": "pending"
+          "result": "lost"
         },
         {
           "rank": 2,
@@ -232,7 +247,7 @@
           "match": "Lommel SK at Racing Genk",
           "pick": "Racing Genk eller uafgjort",
           "odds": 1.1,
-          "result": "pending"
+          "result": "lost"
         },
         {
           "rank": 3,
@@ -240,7 +255,7 @@
           "match": "Hibernian at Heart of Midlothian",
           "pick": "Heart of Midlothian eller uafgjort",
           "odds": 1.14,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -248,7 +263,7 @@
           "match": "Washington Wizards at Cleveland Cavaliers",
           "pick": "Cleveland Cavaliers",
           "odds": 1.2,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 5,
@@ -256,7 +271,7 @@
           "match": "Antwerp at KAA Gent",
           "pick": "KAA Gent eller uafgjort",
           "odds": 1.17,
-          "result": "pending"
+          "result": "won"
         }
       ]
     },
