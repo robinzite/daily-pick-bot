@@ -1,142 +1,10 @@
 {
-  "updated": "2026-12-29T07:59:43Z",
+  "updated": "2026-12-30T07:55:31Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-29",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "Championship",
-          "match": "Preston North End at West Bromwich Albion",
-          "start": "2026-12-29T19:45:00Z",
-          "eventId": "401879667",
-          "path": "soccer/eng.2",
-          "pickId": "383",
-          "market": "dc",
-          "estimated": true,
-          "pick": "West Bromwich Albion eller uafgjort",
-          "odds": 1.1,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 86.0,
-          "confidence": 88.0,
-          "reasons": [
-            "Dobbeltchance: West Brom vinder eller uafgjort (66% + 21% uafgjort)",
-            "Form (seneste 5): West Brom DWLDW mod Preston DDLLD",
-            "West Brom spiller hjemme",
-            "West Brom: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: West Brom nr. 3 (43 p) mod Preston nr. 24 (16 p)",
-            "Skal vinde: West Brom nr. 3, 0 point efter nr. 2 i kampen om direkte oprykning"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 2,
-          "league": "NBA",
-          "match": "Milwaukee Bucks at Oklahoma City Thunder",
-          "start": "2026-12-30T01:00:00Z",
-          "eventId": "401910216",
-          "path": "basketball/nba",
-          "pickId": "25",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Oklahoma City Thunder",
-          "odds": 1.17,
-          "provider": "DraftKings",
-          "marketProb": 82.0,
-          "confidence": 87.0,
-          "reasons": [
-            "Form (seneste 5): Thunder WLWWW mod Bucks LLLLL",
-            "Thunder hjemme: 8-5, Bucks ude: 1-15",
-            "Thunder: 6 mindre fravær, ingen nøglespillere",
-            "Tabel: Thunder nr. 8 (18 sejre) mod Bucks nr. 15 (5 sejre)",
-            "Skal vinde: Thunder nr. 8, kun 2 sejre foran nr. 11 i kampen om play-in"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 3,
-          "league": "Championship",
-          "match": "Charlton Athletic at Norwich City",
-          "start": "2026-12-29T19:45:00Z",
-          "eventId": "401879671",
-          "path": "soccer/eng.2",
-          "pickId": "381",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Norwich City eller uafgjort",
-          "odds": 1.15,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 83.0,
-          "confidence": 84.0,
-          "reasons": [
-            "Dobbeltchance: Norwich City vinder eller uafgjort (61% + 21% uafgjort)",
-            "Form (seneste 5): Norwich City DWDDD mod Charlton DDDLW",
-            "Norwich City spiller hjemme",
-            "Norwich City: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Norwich City nr. 11 (33 p) mod Charlton nr. 17 (28 p)",
-            "Skal vinde: Norwich City nr. 11, 2 point efter nr. 8 i kampen om oprykningsslutspillet"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 4,
-          "league": "Premier League",
-          "match": "Manchester City at Everton",
-          "start": "2026-12-29T20:15:00Z",
-          "eventId": "401879192",
-          "path": "soccer/eng.1",
-          "pickId": "382",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Manchester City eller uafgjort",
-          "odds": 1.18,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 81.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Dobbeltchance: Man City vinder eller uafgjort (59% + 22% uafgjort)",
-            "Form (seneste 5): Man City WWWDL mod Everton LLWLD",
-            "Man City: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Man City nr. 2 (34 p) mod Everton nr. 14 (18 p)"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 5,
-          "league": "Primeira Liga",
-          "match": "Sporting CP at Benfica",
-          "start": "2026-12-29T20:45:00Z",
-          "eventId": "401885350",
-          "path": "soccer/por.1",
-          "pickId": "1929",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Benfica eller uafgjort",
-          "odds": 1.18,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 81.0,
-          "confidence": 81.0,
-          "reasons": [
-            "Dobbeltchance: Benfica vinder eller uafgjort (58% + 23% uafgjort)",
-            "Form (seneste 5): Benfica DWWWW mod Sporting WWWDW",
-            "Benfica spiller hjemme",
-            "Benfica: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Benfica nr. 2 (40 p) mod Sporting nr. 3 (33 p)"
-          ],
-          "warnings": [],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
       "date": "2026-12-30",
       "picks": [
         {
@@ -150,10 +18,10 @@
           "market": "ml",
           "estimated": false,
           "pick": "Rangers",
-          "odds": 1.14,
+          "odds": 1.13,
           "provider": "DraftKings",
-          "marketProb": 82.0,
-          "confidence": 84.0,
+          "marketProb": 83.0,
+          "confidence": 86.0,
           "reasons": [
             "Form (seneste 5): Rangers DWWWW mod Dundee DLLWL",
             "Rangers spiller hjemme",
@@ -179,7 +47,7 @@
           "marketProb": 82.0,
           "confidence": 83.0,
           "reasons": [
-            "Dobbeltchance: Man Utd vinder eller uafgjort (61% + 21% uafgjort)",
+            "Dobbeltchance: Man Utd vinder eller uafgjort (60% + 22% uafgjort)",
             "Form (seneste 5): Man Utd WLLDW mod Sunderland WDLDL",
             "Man Utd spiller hjemme",
             "Man Utd: 1 mindre fravær, ingen nøglespillere",
@@ -191,6 +59,33 @@
         },
         {
           "rank": 3,
+          "league": "NBA",
+          "match": "Boston Celtics at Chicago Bulls",
+          "start": "2026-12-31T01:00:00Z",
+          "eventId": "401910222",
+          "path": "basketball/nba",
+          "pickId": "2",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Boston Celtics",
+          "odds": 1.17,
+          "provider": "DraftKings",
+          "marketProb": 82.0,
+          "confidence": 86.0,
+          "reasons": [
+            "Form (seneste 5): Celtics WWWWW mod Bulls LLWLL",
+            "Celtics ude: 10-6, Bulls hjemme: 6-10",
+            "Celtics: ingen skader meldt",
+            "Tabel: Celtics nr. 1 (24 sejre) mod Bulls nr. 12 (13 sejre)",
+            "Skal vinde: Celtics nr. 1, kun 2 sejre foran nr. 2 i kampen om 1.-seedet"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Bulls nr. 12, 1 sejre efter nr. 10 i kampen om play-in"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 4,
           "league": "Premier League",
           "match": "Arsenal at Fulham",
           "start": "2026-12-30T19:30:00Z",
@@ -200,15 +95,16 @@
           "market": "dc",
           "estimated": true,
           "pick": "Arsenal eller uafgjort",
-          "odds": 1.12,
+          "odds": 1.13,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 85.0,
+          "marketProb": 84.0,
           "confidence": 85.0,
           "reasons": [
-            "Dobbeltchance: Arsenal vinder eller uafgjort (64% + 21% uafgjort)",
+            "Dobbeltchance: Arsenal vinder eller uafgjort (62% + 23% uafgjort)",
             "Form (seneste 5): Arsenal DWWLD mod Fulham DLLDD",
             "Arsenal: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Arsenal nr. 1 (38 p) mod Fulham nr. 18 (13 p)"
+            "Tabel: Arsenal nr. 1 (38 p) mod Fulham nr. 18 (13 p)",
+            "Skal vinde: Arsenal nr. 1, kun 3 point foran nr. 2 i kampen om titlen"
           ],
           "warnings": [
             "Modstanderen kæmper: Fulham nr. 18, 1 point efter nr. 17 i kampen om at undgå nedrykning"
@@ -216,7 +112,7 @@
           "manual": false
         },
         {
-          "rank": 4,
+          "rank": 5,
           "league": "Scottish Prem",
           "match": "Celtic at Dundee United",
           "start": "2026-12-30T19:45:00Z",
@@ -226,10 +122,10 @@
           "market": "dc",
           "estimated": true,
           "pick": "Celtic eller uafgjort",
-          "odds": 1.16,
+          "odds": 1.15,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 82.0,
-          "confidence": 82.0,
+          "marketProb": 83.0,
+          "confidence": 83.0,
           "reasons": [
             "Dobbeltchance: Celtic vinder eller uafgjort (63% + 20% uafgjort)",
             "Form (seneste 5): Celtic DWWWW mod Dundee Utd DWLWL",
@@ -240,31 +136,62 @@
             "Modstanderen kæmper: Dundee Utd nr. 4, kun 2 point foran nr. 5 i kampen om Conference League-pladserne"
           ],
           "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2026-12-31",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "NFL",
+          "match": "Baltimore Ravens at Cincinnati Bengals",
+          "start": "2027-01-01T01:15:00Z",
+          "eventId": "401873156",
+          "path": "football/nfl",
+          "pickId": "4",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Cincinnati Bengals",
+          "odds": 1.19,
+          "provider": "DraftKings",
+          "marketProb": 80.0,
+          "confidence": 85.0,
+          "reasons": [
+            "Form (seneste 5): Bengals WLWLW mod Ravens LLLLW",
+            "Bengals hjemme: 5-1, Ravens ude: 3-4-1",
+            "Bengals: 2 mindre fravær, ingen nøglespillere",
+            "Tabel: Bengals nr. 4 (10 sejre) mod Ravens nr. 12 (5.5 sejre)",
+            "Modstanderen har intet at spille for: Ravens nr. 12 har intet at spille for: placeringen er afgjort"
+          ],
+          "warnings": [],
+          "manual": false
         },
         {
-          "rank": 5,
-          "league": "Premier League",
-          "match": "Chelsea at Ipswich Town",
-          "start": "2026-12-30T20:15:00Z",
-          "eventId": "401879189",
-          "path": "soccer/eng.1",
-          "pickId": "363",
+          "rank": 2,
+          "league": "Saudi Pro League",
+          "match": "Al Taawoun at Al Ittihad",
+          "start": "2026-12-31T17:00:00Z",
+          "eventId": "401900843",
+          "path": "soccer/ksa.1",
+          "pickId": "2276",
           "market": "dc",
           "estimated": true,
-          "pick": "Chelsea eller uafgjort",
-          "odds": 1.18,
+          "pick": "Al Ittihad eller uafgjort",
+          "odds": 1.16,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 81.0,
-          "confidence": 82.0,
+          "marketProb": 82.0,
+          "confidence": 81.0,
           "reasons": [
-            "Dobbeltchance: Chelsea vinder eller uafgjort (58% + 22% uafgjort)",
-            "Form (seneste 5): Chelsea WLDWW mod Ipswich DLLLL",
-            "Chelsea: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Chelsea nr. 8 (26 p) mod Ipswich nr. 20 (13 p)",
-            "Skal vinde: Chelsea nr. 8, 2 point efter nr. 5 i kampen om Europa League-pladserne"
+            "Dobbeltchance: Al Ittihad vinder eller uafgjort (61% + 21% uafgjort)",
+            "Al Ittihad spiller hjemme",
+            "Al Ittihad: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Ittihad nr. 5 (33 p) mod Al Taawoun nr. 16 (12 p)"
           ],
           "warnings": [
-            "Modstanderen kæmper: Ipswich nr. 20, 1 point efter nr. 17 i kampen om at undgå nedrykning"
+            "Dårligere form end modstanderen: Al Ittihad DWDLD mod Al Taawoun WDWWL",
+            "Modstanderen kæmper: Al Taawoun nr. 16, 1 point efter nr. 15 i kampen om at undgå nedrykning"
           ],
           "manual": false
         }
@@ -273,17 +200,62 @@
   ],
   "record": {
     "all": {
-      "won": 70,
-      "lost": 12,
-      "units": -1.89
+      "won": 74,
+      "lost": 13,
+      "units": -2.21
     },
     "top": {
       "won": 17,
-      "lost": 3,
-      "units": -0.61
+      "lost": 4,
+      "units": -1.61
     }
   },
   "history": [
+    {
+      "date": "2026-12-30",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Scottish Prem",
+          "match": "Dundee at Rangers",
+          "pick": "Rangers",
+          "odds": 1.13,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Premier League",
+          "match": "Sunderland at Manchester United",
+          "pick": "Manchester United eller uafgjort",
+          "odds": 1.16,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "NBA",
+          "match": "Boston Celtics at Chicago Bulls",
+          "pick": "Boston Celtics",
+          "odds": 1.17,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Premier League",
+          "match": "Arsenal at Fulham",
+          "pick": "Arsenal eller uafgjort",
+          "odds": 1.13,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "Scottish Prem",
+          "match": "Celtic at Dundee United",
+          "pick": "Celtic eller uafgjort",
+          "odds": 1.15,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "picks": [
@@ -293,7 +265,7 @@
           "match": "Preston North End at West Bromwich Albion",
           "pick": "West Bromwich Albion eller uafgjort",
           "odds": 1.1,
-          "result": "pending"
+          "result": "lost"
         },
         {
           "rank": 2,
@@ -301,7 +273,7 @@
           "match": "Milwaukee Bucks at Oklahoma City Thunder",
           "pick": "Oklahoma City Thunder",
           "odds": 1.17,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -309,7 +281,7 @@
           "match": "Charlton Athletic at Norwich City",
           "pick": "Norwich City eller uafgjort",
           "odds": 1.15,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -317,7 +289,7 @@
           "match": "Manchester City at Everton",
           "pick": "Manchester City eller uafgjort",
           "odds": 1.18,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 5,
@@ -325,7 +297,7 @@
           "match": "Sporting CP at Benfica",
           "pick": "Benfica eller uafgjort",
           "odds": 1.18,
-          "result": "pending"
+          "result": "won"
         }
       ]
     },
