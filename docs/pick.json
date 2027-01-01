@@ -1,146 +1,38 @@
 {
-  "updated": "2026-12-31T07:58:10Z",
+  "updated": "2027-01-01T08:00:01Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "picks": [
         {
           "rank": 1,
           "league": "NBA",
-          "match": "Los Angeles Lakers at New Orleans Pelicans",
-          "start": "2027-01-01T01:00:00Z",
-          "eventId": "401910232",
+          "match": "Philadelphia 76ers at Milwaukee Bucks",
+          "start": "2027-01-02T01:00:00Z",
+          "eventId": "401910238",
           "path": "basketball/nba",
-          "pickId": "13",
+          "pickId": "20",
           "market": "ml",
           "estimated": false,
-          "pick": "Los Angeles Lakers",
-          "odds": 1.15,
-          "provider": "Draft Kings",
-          "marketProb": 83.0,
-          "confidence": 88.0,
+          "pick": "Philadelphia 76ers",
+          "odds": 1.16,
+          "provider": "DraftKings",
+          "marketProb": 82.0,
+          "confidence": 87.0,
           "reasons": [
-            "Form (seneste 5): Lakers WLLWW mod Pelicans LLLLL",
-            "Lakers ude: 13-3, Pelicans hjemme: 4-15",
-            "Lakers: ingen skader meldt",
-            "Tabel: Lakers nr. 2 (25 sejre) mod Pelicans nr. 13 (8 sejre)"
+            "Form (seneste 5): 76ers LWWWL mod Bucks LLLLL",
+            "76ers ude: 11-6, Bucks hjemme: 4-13",
+            "76ers: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: 76ers nr. 2 (22 sejre) mod Bucks nr. 15 (5 sejre)"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 2,
-          "league": "NBA",
-          "match": "LA Clippers at Cleveland Cavaliers",
-          "start": "2026-12-31T20:00:00Z",
-          "eventId": "401910228",
-          "path": "basketball/nba",
-          "pickId": "5",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Cleveland Cavaliers",
-          "odds": 1.19,
-          "provider": "Draft Kings",
-          "marketProb": 81.0,
-          "confidence": 87.0,
-          "reasons": [
-            "Form (seneste 5): Cavaliers WWWWL mod Clippers LWLLL",
-            "Cavaliers hjemme: 10-8, Clippers ude: 1-15",
-            "Cavaliers: 2 mindre fravær, ingen nøglespillere",
-            "Tabel: Cavaliers nr. 8 (15 sejre) mod Clippers nr. 14 (6 sejre)",
-            "Skal vinde: Cavaliers nr. 8, kun 1 sejre foran nr. 11 i kampen om play-in"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 3,
-          "league": "NFL",
-          "match": "Baltimore Ravens at Cincinnati Bengals",
-          "start": "2027-01-01T01:15:00Z",
-          "eventId": "401873156",
-          "path": "football/nfl",
-          "pickId": "4",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Cincinnati Bengals",
-          "odds": 1.17,
-          "provider": "Draft Kings",
-          "marketProb": 82.0,
-          "confidence": 86.0,
-          "reasons": [
-            "Form (seneste 5): Bengals WLWLW mod Ravens LLLLW",
-            "Bengals hjemme: 5-1, Ravens ude: 3-4-1",
-            "Bengals: 6 mindre fravær, ingen nøglespillere",
-            "Tabel: Bengals nr. 4 (10 sejre) mod Ravens nr. 12 (5.5 sejre)",
-            "Modstanderen har intet at spille for: Ravens nr. 12 har intet at spille for: placeringen er afgjort"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 4,
-          "league": "NBA",
-          "match": "Milwaukee Bucks at Atlanta Hawks",
-          "start": "2026-12-31T20:00:00Z",
-          "eventId": "401910227",
-          "path": "basketball/nba",
-          "pickId": "1",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Atlanta Hawks",
-          "odds": 1.23,
-          "provider": "Draft Kings",
-          "marketProb": 78.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Form (seneste 5): Hawks LWLLW mod Bucks LLLLL",
-            "Hawks hjemme: 9-7, Bucks ude: 1-16",
-            "Hawks: 5 mindre fravær, ingen nøglespillere",
-            "Tabel: Hawks nr. 5 (19 sejre) mod Bucks nr. 15 (5 sejre)",
-            "Skal vinde: Hawks nr. 5, kun 2 sejre foran nr. 7 i kampen om en direkte slutspilsplads"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 5,
-          "league": "Saudi Pro League",
-          "match": "Al Taawoun at Al Ittihad",
-          "start": "2026-12-31T17:00:00Z",
-          "eventId": "401900843",
-          "path": "soccer/ksa.1",
-          "pickId": "2276",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Al Ittihad eller uafgjort",
-          "odds": 1.14,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 82.0,
-          "reasons": [
-            "Dobbeltchance: Al Ittihad vinder eller uafgjort (63% + 21% uafgjort)",
-            "Al Ittihad spiller hjemme",
-            "Al Ittihad: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Al Ittihad nr. 5 (33 p) mod Al Taawoun nr. 16 (12 p)"
-          ],
-          "warnings": [
-            "Dårligere form end modstanderen: Al Ittihad DWDLD mod Al Taawoun WDWWL",
-            "Modstanderen kæmper: Al Taawoun nr. 16, 1 point efter nr. 15 i kampen om at undgå nedrykning"
-          ],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
-      "date": "2027-01-01",
-      "picks": [
-        {
-          "rank": 1,
           "league": "Championship",
           "match": "Charlton Athletic at Swansea City",
           "start": "2027-01-01T15:00:00Z",
@@ -166,7 +58,7 @@
           "manual": false
         },
         {
-          "rank": 2,
+          "rank": 3,
           "league": "Premier League",
           "match": "Everton at Leeds United",
           "start": "2027-01-01T20:00:00Z",
@@ -176,12 +68,12 @@
           "market": "dc",
           "estimated": true,
           "pick": "Leeds United eller uafgjort",
-          "odds": 1.2,
+          "odds": 1.19,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 79.0,
+          "marketProb": 80.0,
           "confidence": 81.0,
           "reasons": [
-            "Dobbeltchance: Leeds vinder eller uafgjort (52% + 27% uafgjort)",
+            "Dobbeltchance: Leeds vinder eller uafgjort (52% + 28% uafgjort)",
             "Form (seneste 5): Leeds WLWDW mod Everton DLLWL",
             "Leeds spiller hjemme",
             "Leeds: 1 mindre fravær, ingen nøglespillere",
@@ -192,7 +84,7 @@
           "manual": false
         },
         {
-          "rank": 3,
+          "rank": 4,
           "league": "Championship",
           "match": "Portsmouth at Birmingham City",
           "start": "2027-01-01T15:00:00Z",
@@ -204,10 +96,10 @@
           "pick": "Birmingham City eller uafgjort",
           "odds": 1.2,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 79.0,
-          "confidence": 80.0,
+          "marketProb": 80.0,
+          "confidence": 81.0,
           "reasons": [
-            "Dobbeltchance: Birmingham vinder eller uafgjort (54% + 25% uafgjort)",
+            "Dobbeltchance: Birmingham vinder eller uafgjort (54% + 26% uafgjort)",
             "Form (seneste 5): Birmingham LWLWD mod Portsmouth LDLLW",
             "Birmingham spiller hjemme",
             "Birmingham: 1 mindre fravær, ingen nøglespillere",
@@ -218,57 +110,167 @@
           "manual": false
         },
         {
-          "rank": 4,
-          "league": "Championship",
-          "match": "West Ham United at Bristol City",
-          "start": "2027-01-01T15:00:00Z",
-          "eventId": "401879664",
-          "path": "soccer/eng.2",
-          "pickId": "371",
-          "market": "dc",
-          "estimated": true,
-          "pick": "West Ham United eller uafgjort",
-          "odds": 1.16,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 82.0,
-          "confidence": 83.0,
+          "rank": 5,
+          "league": "NBA",
+          "match": "San Antonio Spurs at Washington Wizards",
+          "start": "2027-01-01T22:00:00Z",
+          "eventId": "401910235",
+          "path": "basketball/nba",
+          "pickId": "24",
+          "market": "ml",
+          "estimated": false,
+          "pick": "San Antonio Spurs",
+          "odds": 1.14,
+          "provider": "DraftKings",
+          "marketProb": 85.0,
+          "confidence": 89.0,
           "reasons": [
-            "Dobbeltchance: West Ham vinder eller uafgjort (59% + 23% uafgjort)",
-            "Form (seneste 5): West Ham WDWWL mod Bristol City DDLLL",
-            "West Ham: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: West Ham nr. 6 (38 p) mod Bristol City nr. 23 (20 p)",
-            "Skal vinde: West Ham nr. 6, kun 2 point foran nr. 9 i kampen om oprykningsslutspillet"
+            "Form (seneste 5): Spurs WWWWW mod Wizards WLWLL",
+            "Spurs ude: 17-2, Wizards hjemme: 7-9",
+            "Spurs: 3 mindre fravær, ingen nøglespillere",
+            "Tabel: Spurs nr. 1 (30 sejre) mod Wizards nr. 14 (12 sejre)"
           ],
           "warnings": [
-            "Modstanderen kæmper: Bristol City nr. 23, 1 point efter nr. 21 i kampen om at undgå nedrykning"
+            "Modstanderen kæmper: Wizards nr. 14, 2 sejre efter nr. 10 i kampen om play-in"
+          ],
+          "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2027-01-02",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Serie A",
+          "match": "AC Milan at Monza",
+          "start": "2027-01-02T19:45:00Z",
+          "eventId": "401874986",
+          "path": "soccer/ita.1",
+          "pickId": "103",
+          "market": "dc",
+          "estimated": true,
+          "pick": "AC Milan eller uafgjort",
+          "odds": 1.23,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 77.0,
+          "confidence": 78.0,
+          "reasons": [
+            "Dobbeltchance: Milan vinder eller uafgjort (52% + 25% uafgjort)",
+            "Form (seneste 5): Milan DDWWW mod Monza WWWLW",
+            "Milan: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Milan nr. 3 (35 p) mod Monza nr. 12 (19 p)",
+            "Skal vinde: Milan nr. 3, kun 2 point foran nr. 5 i kampen om Champions League-pladserne"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Saudi Pro League",
+          "match": "Al Khaleej at Al Qadsiah",
+          "start": "2027-01-02T16:30:00Z",
+          "eventId": "401900839",
+          "path": "soccer/ksa.1",
+          "pickId": "22022",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Al Qadsiah eller uafgjort",
+          "odds": 1.09,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 88.0,
+          "confidence": 88.0,
+          "reasons": [
+            "Dobbeltchance: Al Qadsiah vinder eller uafgjort (72% + 15% uafgjort)",
+            "Form (seneste 5): Al Qadsiah WWWLW mod Al Khaleej LLDLW",
+            "Al Qadsiah spiller hjemme",
+            "Al Qadsiah: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Al Qadsiah nr. 3 (37 p) mod Al Khaleej nr. 12 (16 p)"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Al Khaleej nr. 12, kun 3 point foran nr. 16 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 3,
+          "league": "Ligue 1",
+          "match": "Angers at Toulouse",
+          "start": "2027-01-02T20:00:00Z",
+          "eventId": "401876361",
+          "path": "soccer/fra.1",
+          "pickId": "179",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Toulouse eller uafgjort",
+          "odds": 1.13,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 84.0,
+          "confidence": 84.0,
+          "reasons": [
+            "Dobbeltchance: Toulouse vinder eller uafgjort (63% + 21% uafgjort)",
+            "Form (seneste 5): Toulouse LDLWD mod Angers LWLLL",
+            "Toulouse spiller hjemme",
+            "Toulouse: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Toulouse nr. 12 (18 p) mod Angers nr. 17 (11 p)"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Angers nr. 17, 2 point efter nr. 16 i kampen om at undgå nedrykning"
+          ],
+          "manual": false
+        },
+        {
+          "rank": 4,
+          "league": "Premier League",
+          "match": "Ipswich Town at Arsenal",
+          "start": "2027-01-02T15:00:00Z",
+          "eventId": "401879185",
+          "path": "soccer/eng.1",
+          "pickId": "359",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Arsenal",
+          "odds": 1.17,
+          "provider": "DraftKings",
+          "marketProb": 81.0,
+          "confidence": 82.0,
+          "reasons": [
+            "Form (seneste 5): Arsenal WDWWL mod Ipswich LDLLL",
+            "Arsenal spiller hjemme",
+            "Arsenal: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Arsenal nr. 1 (41 p) mod Ipswich nr. 20 (13 p)"
+          ],
+          "warnings": [
+            "Modstanderen kæmper: Ipswich nr. 20, 3 point efter nr. 17 i kampen om at undgå nedrykning"
           ],
           "manual": false
         },
         {
           "rank": 5,
-          "league": "Championship",
-          "match": "Lincoln City at Norwich City",
-          "start": "2027-01-01T15:00:00Z",
-          "eventId": "401879659",
-          "path": "soccer/eng.2",
-          "pickId": "381",
+          "league": "Premier League",
+          "match": "Crystal Palace at Brentford",
+          "start": "2027-01-02T15:00:00Z",
+          "eventId": "401879184",
+          "path": "soccer/eng.1",
+          "pickId": "337",
           "market": "dc",
           "estimated": true,
-          "pick": "Norwich City eller uafgjort",
-          "odds": 1.2,
+          "pick": "Brentford eller uafgjort",
+          "odds": 1.16,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 79.0,
-          "confidence": 79.0,
+          "marketProb": 82.0,
+          "confidence": 82.0,
           "reasons": [
-            "Dobbeltchance: Norwich City vinder eller uafgjort (57% + 23% uafgjort)",
-            "Form (seneste 5): Norwich City DDWDD mod Lincoln City LDDDW",
-            "Norwich City spiller hjemme",
-            "Norwich City: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Norwich City nr. 8 (36 p) mod Lincoln City nr. 20 (22 p)",
-            "Skal vinde: Norwich City nr. 8, lige på point med nr. 9 i kampen om oprykningsslutspillet"
+            "Dobbeltchance: Brentford vinder eller uafgjort (60% + 22% uafgjort)",
+            "Form (seneste 5): Brentford WDLWD mod C Palace LDDWW",
+            "Brentford spiller hjemme",
+            "Brentford: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Brentford nr. 6 (29 p) mod C Palace nr. 19 (13 p)",
+            "Skal vinde: Brentford nr. 6, 1 point efter nr. 5 i kampen om Europa League-pladserne"
           ],
           "warnings": [
-            "Modstanderen kæmper: Lincoln City nr. 20, kun 2 point foran nr. 22 i kampen om at undgå nedrykning"
+            "Modstanderen kæmper: C Palace nr. 19, 3 point efter nr. 17 i kampen om at undgå nedrykning"
           ],
           "manual": false
         }
@@ -277,17 +279,62 @@
   ],
   "record": {
     "all": {
-      "won": 79,
+      "won": 84,
       "lost": 13,
-      "units": -1.47
+      "units": -0.59
     },
     "top": {
-      "won": 18,
+      "won": 19,
       "lost": 4,
-      "units": -1.48
+      "units": -1.33
     }
   },
   "history": [
+    {
+      "date": "2027-01-01",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "NBA",
+          "match": "Philadelphia 76ers at Milwaukee Bucks",
+          "pick": "Philadelphia 76ers",
+          "odds": 1.16,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Championship",
+          "match": "Charlton Athletic at Swansea City",
+          "pick": "Swansea City eller uafgjort",
+          "odds": 1.15,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "Premier League",
+          "match": "Everton at Leeds United",
+          "pick": "Leeds United eller uafgjort",
+          "odds": 1.19,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Championship",
+          "match": "Portsmouth at Birmingham City",
+          "pick": "Birmingham City eller uafgjort",
+          "odds": 1.2,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "NBA",
+          "match": "San Antonio Spurs at Washington Wizards",
+          "pick": "San Antonio Spurs",
+          "odds": 1.14,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "picks": [
@@ -297,7 +344,7 @@
           "match": "Los Angeles Lakers at New Orleans Pelicans",
           "pick": "Los Angeles Lakers",
           "odds": 1.15,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 2,
@@ -305,7 +352,7 @@
           "match": "LA Clippers at Cleveland Cavaliers",
           "pick": "Cleveland Cavaliers",
           "odds": 1.19,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -313,7 +360,7 @@
           "match": "Baltimore Ravens at Cincinnati Bengals",
           "pick": "Cincinnati Bengals",
           "odds": 1.17,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -321,7 +368,7 @@
           "match": "Milwaukee Bucks at Atlanta Hawks",
           "pick": "Atlanta Hawks",
           "odds": 1.23,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 5,
@@ -329,7 +376,7 @@
           "match": "Al Taawoun at Al Ittihad",
           "pick": "Al Ittihad eller uafgjort",
           "odds": 1.14,
-          "result": "pending"
+          "result": "won"
         }
       ]
     },
