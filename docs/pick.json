@@ -1,173 +1,113 @@
 {
-  "updated": "2027-01-01T08:00:01Z",
+  "updated": "2027-01-02T07:40:59Z",
   "minOdds": 1.08,
   "maxOdds": 1.23,
   "days": [
     {
       "key": "today",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "picks": [
         {
           "rank": 1,
           "league": "NBA",
-          "match": "Philadelphia 76ers at Milwaukee Bucks",
-          "start": "2027-01-02T01:00:00Z",
-          "eventId": "401910238",
+          "match": "Sacramento Kings at Phoenix Suns",
+          "start": "2027-01-03T02:00:00Z",
+          "eventId": "401910249",
           "path": "basketball/nba",
-          "pickId": "20",
+          "pickId": "21",
           "market": "ml",
           "estimated": false,
-          "pick": "Philadelphia 76ers",
-          "odds": 1.16,
-          "provider": "DraftKings",
-          "marketProb": 82.0,
-          "confidence": 87.0,
+          "pick": "Phoenix Suns",
+          "odds": 1.15,
+          "provider": "Draft Kings",
+          "marketProb": 84.0,
+          "confidence": 89.0,
           "reasons": [
-            "Form (seneste 5): 76ers LWWWL mod Bucks LLLLL",
-            "76ers ude: 11-6, Bucks hjemme: 4-13",
-            "76ers: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: 76ers nr. 2 (22 sejre) mod Bucks nr. 15 (5 sejre)"
+            "Form (seneste 5): Suns LLWWW mod Kings LLLLL",
+            "Suns hjemme: 10-9, Kings ude: 2-11",
+            "Suns: 3 mindre fravær, ingen nøglespillere",
+            "Tabel: Suns nr. 10 (18 sejre) mod Kings nr. 15 (4 sejre)",
+            "Skal vinde: Suns nr. 10, kun 1 sejre foran nr. 11 i kampen om play-in"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 2,
-          "league": "Championship",
-          "match": "Charlton Athletic at Swansea City",
-          "start": "2027-01-01T15:00:00Z",
-          "eventId": "401879657",
-          "path": "soccer/eng.2",
-          "pickId": "318",
-          "market": "dc",
+          "league": "Premier League",
+          "match": "Hull City at Sunderland",
+          "start": "2027-01-02T15:00:00Z",
+          "eventId": "401879178",
+          "path": "soccer/eng.1",
+          "pickId": "366",
+          "market": "o05",
           "estimated": true,
-          "pick": "Swansea City eller uafgjort",
-          "odds": 1.15,
+          "pick": "Over 0,5 mål",
+          "odds": 1.08,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 83.0,
-          "confidence": 83.0,
+          "marketProb": 88.0,
+          "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: Swansea vinder eller uafgjort (61% + 22% uafgjort)",
-            "Form (seneste 5): Swansea DDDDL mod Charlton LWDDL",
-            "Swansea spiller hjemme",
-            "Swansea: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Swansea nr. 7 (37 p) mod Charlton nr. 18 (28 p)",
-            "Skal vinde: Swansea nr. 7, kun 1 point foran nr. 9 i kampen om oprykningsslutspillet"
+            "Forventet ca. 2.1 mål i kampen (ud fra over/under 1.5)",
+            "Chance for mindst 1 mål: 88%"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 3,
-          "league": "Premier League",
-          "match": "Everton at Leeds United",
-          "start": "2027-01-01T20:00:00Z",
-          "eventId": "401879182",
-          "path": "soccer/eng.1",
-          "pickId": "357",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Leeds United eller uafgjort",
-          "odds": 1.19,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 80.0,
-          "confidence": 81.0,
+          "league": "NBA",
+          "match": "Utah Jazz at Oklahoma City Thunder",
+          "start": "2027-01-03T01:00:00Z",
+          "eventId": "401910247",
+          "path": "basketball/nba",
+          "pickId": "25",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Oklahoma City Thunder",
+          "odds": 1.16,
+          "provider": "Draft Kings",
+          "marketProb": 83.0,
+          "confidence": 86.0,
           "reasons": [
-            "Dobbeltchance: Leeds vinder eller uafgjort (52% + 28% uafgjort)",
-            "Form (seneste 5): Leeds WLWDW mod Everton DLLWL",
-            "Leeds spiller hjemme",
-            "Leeds: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Leeds nr. 5 (30 p) mod Everton nr. 14 (19 p)",
-            "Skal vinde: Leeds nr. 5, kun 1 point foran nr. 6 i kampen om Europa League-pladserne"
+            "Form (seneste 5): Thunder WWWWW mod Jazz WLWLL",
+            "Thunder hjemme: 10-5, Jazz ude: 6-11",
+            "Thunder: 5 mindre fravær, ingen nøglespillere",
+            "Tabel: Thunder nr. 8 (20 sejre) mod Jazz nr. 12 (9 sejre)",
+            "Skal vinde: Thunder nr. 8, 2 sejre efter nr. 6 i kampen om en direkte slutspilsplads"
           ],
           "warnings": [],
           "manual": false
         },
         {
           "rank": 4,
-          "league": "Championship",
-          "match": "Portsmouth at Birmingham City",
-          "start": "2027-01-01T15:00:00Z",
-          "eventId": "401879665",
-          "path": "soccer/eng.2",
-          "pickId": "392",
+          "league": "Primeira Liga",
+          "match": "Santa Clara at Sporting CP",
+          "start": "2027-01-02T20:30:00Z",
+          "eventId": "401885340",
+          "path": "soccer/por.1",
+          "pickId": "2250",
           "market": "dc",
           "estimated": true,
-          "pick": "Birmingham City eller uafgjort",
-          "odds": 1.2,
+          "pick": "Sporting CP eller uafgjort",
+          "odds": 1.08,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 80.0,
-          "confidence": 81.0,
+          "marketProb": 88.0,
+          "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: Birmingham vinder eller uafgjort (54% + 26% uafgjort)",
-            "Form (seneste 5): Birmingham LWLWD mod Portsmouth LDLLW",
-            "Birmingham spiller hjemme",
-            "Birmingham: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Birmingham nr. 5 (39 p) mod Portsmouth nr. 17 (30 p)",
-            "Skal vinde: Birmingham nr. 5, kun 3 point foran nr. 9 i kampen om oprykningsslutspillet"
+            "Dobbeltchance: Sporting vinder eller uafgjort (69% + 19% uafgjort)",
+            "Form (seneste 5): Sporting LWWWD mod Santa Clara WDLDW",
+            "Sporting spiller hjemme",
+            "Sporting: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Sporting nr. 3 (33 p) mod Santa Clara nr. 4 (29 p)"
           ],
-          "warnings": [],
+          "warnings": [
+            "Modstanderen kæmper: Santa Clara nr. 4, kun 2 point foran nr. 5 i kampen om Conference League-pladserne"
+          ],
           "manual": false
         },
         {
           "rank": 5,
-          "league": "NBA",
-          "match": "San Antonio Spurs at Washington Wizards",
-          "start": "2027-01-01T22:00:00Z",
-          "eventId": "401910235",
-          "path": "basketball/nba",
-          "pickId": "24",
-          "market": "ml",
-          "estimated": false,
-          "pick": "San Antonio Spurs",
-          "odds": 1.14,
-          "provider": "DraftKings",
-          "marketProb": 85.0,
-          "confidence": 89.0,
-          "reasons": [
-            "Form (seneste 5): Spurs WWWWW mod Wizards WLWLL",
-            "Spurs ude: 17-2, Wizards hjemme: 7-9",
-            "Spurs: 3 mindre fravær, ingen nøglespillere",
-            "Tabel: Spurs nr. 1 (30 sejre) mod Wizards nr. 14 (12 sejre)"
-          ],
-          "warnings": [
-            "Modstanderen kæmper: Wizards nr. 14, 2 sejre efter nr. 10 i kampen om play-in"
-          ],
-          "manual": false
-        }
-      ]
-    },
-    {
-      "key": "tomorrow",
-      "date": "2027-01-02",
-      "picks": [
-        {
-          "rank": 1,
-          "league": "Serie A",
-          "match": "AC Milan at Monza",
-          "start": "2027-01-02T19:45:00Z",
-          "eventId": "401874986",
-          "path": "soccer/ita.1",
-          "pickId": "103",
-          "market": "dc",
-          "estimated": true,
-          "pick": "AC Milan eller uafgjort",
-          "odds": 1.23,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 77.0,
-          "confidence": 78.0,
-          "reasons": [
-            "Dobbeltchance: Milan vinder eller uafgjort (52% + 25% uafgjort)",
-            "Form (seneste 5): Milan DDWWW mod Monza WWWLW",
-            "Milan: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Milan nr. 3 (35 p) mod Monza nr. 12 (19 p)",
-            "Skal vinde: Milan nr. 3, kun 2 point foran nr. 5 i kampen om Champions League-pladserne"
-          ],
-          "warnings": [],
-          "manual": false
-        },
-        {
-          "rank": 2,
           "league": "Saudi Pro League",
           "match": "Al Khaleej at Al Qadsiah",
           "start": "2027-01-02T16:30:00Z",
@@ -179,10 +119,10 @@
           "pick": "Al Qadsiah eller uafgjort",
           "odds": 1.09,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 88.0,
+          "marketProb": 87.0,
           "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: Al Qadsiah vinder eller uafgjort (72% + 15% uafgjort)",
+            "Dobbeltchance: Al Qadsiah vinder eller uafgjort (73% + 15% uafgjort)",
             "Form (seneste 5): Al Qadsiah WWWLW mod Al Khaleej LLDLW",
             "Al Qadsiah spiller hjemme",
             "Al Qadsiah: 1 mindre fravær, ingen nøglespillere",
@@ -192,85 +132,136 @@
             "Modstanderen kæmper: Al Khaleej nr. 12, kun 3 point foran nr. 16 i kampen om at undgå nedrykning"
           ],
           "manual": false
+        }
+      ]
+    },
+    {
+      "key": "tomorrow",
+      "date": "2027-01-03",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "Serie A",
+          "match": "Napoli at Parma",
+          "start": "2027-01-03T17:00:00Z",
+          "eventId": "401875020",
+          "path": "soccer/ita.1",
+          "pickId": "114",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Napoli eller uafgjort",
+          "odds": 1.1,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 87.0,
+          "confidence": 87.0,
+          "reasons": [
+            "Dobbeltchance: Napoli vinder eller uafgjort (67% + 20% uafgjort)",
+            "Form (seneste 5): Napoli DLDWL mod Parma LWLLL",
+            "Napoli: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Napoli nr. 10 (21 p) mod Parma nr. 20 (11 p)"
+          ],
+          "warnings": [],
+          "manual": false
+        },
+        {
+          "rank": 2,
+          "league": "Premier League",
+          "match": "Tottenham Hotspur at Manchester City",
+          "start": "2027-01-03T16:30:00Z",
+          "eventId": "401879180",
+          "path": "soccer/eng.1",
+          "pickId": "382",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Manchester City eller uafgjort",
+          "odds": 1.2,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 79.0,
+          "confidence": 81.0,
+          "reasons": [
+            "Dobbeltchance: Man City vinder eller uafgjort (56% + 23% uafgjort)",
+            "Form (seneste 5): Man City DWWWD mod Spurs DWLLD",
+            "Man City spiller hjemme",
+            "Man City: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Man City nr. 2 (35 p) mod Spurs nr. 12 (24 p)",
+            "Skal vinde: Man City nr. 2, kun 2 point foran nr. 5 i kampen om Champions League-pladserne"
+          ],
+          "warnings": [],
+          "manual": false
         },
         {
           "rank": 3,
-          "league": "Ligue 1",
-          "match": "Angers at Toulouse",
-          "start": "2027-01-02T20:00:00Z",
-          "eventId": "401876361",
-          "path": "soccer/fra.1",
-          "pickId": "179",
+          "league": "Scottish Prem",
+          "match": "Celtic at Rangers",
+          "start": "2027-01-03T12:00:00Z",
+          "eventId": "401878286",
+          "path": "soccer/sco.1",
+          "pickId": "257",
           "market": "dc",
           "estimated": true,
-          "pick": "Toulouse eller uafgjort",
-          "odds": 1.13,
+          "pick": "Rangers eller uafgjort",
+          "odds": 1.23,
           "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 84.0,
-          "confidence": 84.0,
+          "marketProb": 78.0,
+          "confidence": 78.0,
           "reasons": [
-            "Dobbeltchance: Toulouse vinder eller uafgjort (63% + 21% uafgjort)",
-            "Form (seneste 5): Toulouse LDLWD mod Angers LWLLL",
-            "Toulouse spiller hjemme",
-            "Toulouse: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Toulouse nr. 12 (18 p) mod Angers nr. 17 (11 p)"
+            "Dobbeltchance: Rangers vinder eller uafgjort (53% + 25% uafgjort)",
+            "Form (seneste 5): Rangers DWWWW mod Celtic DDWWW",
+            "Rangers spiller hjemme",
+            "Rangers: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Rangers nr. 1 (51 p) mod Celtic nr. 2 (47 p)"
           ],
-          "warnings": [
-            "Modstanderen kæmper: Angers nr. 17, 2 point efter nr. 16 i kampen om at undgå nedrykning"
-          ],
+          "warnings": [],
           "manual": false
         },
         {
           "rank": 4,
           "league": "Premier League",
-          "match": "Ipswich Town at Arsenal",
-          "start": "2027-01-02T15:00:00Z",
-          "eventId": "401879185",
+          "match": "Newcastle United at Chelsea",
+          "start": "2027-01-03T14:00:00Z",
+          "eventId": "401879183",
           "path": "soccer/eng.1",
-          "pickId": "359",
-          "market": "ml",
-          "estimated": false,
-          "pick": "Arsenal",
-          "odds": 1.17,
-          "provider": "DraftKings",
-          "marketProb": 81.0,
-          "confidence": 82.0,
+          "pickId": "363",
+          "market": "dc",
+          "estimated": true,
+          "pick": "Chelsea eller uafgjort",
+          "odds": 1.23,
+          "provider": "Beregnet ud fra DraftKings",
+          "marketProb": 77.0,
+          "confidence": 78.0,
           "reasons": [
-            "Form (seneste 5): Arsenal WDWWL mod Ipswich LDLLL",
-            "Arsenal spiller hjemme",
-            "Arsenal: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Arsenal nr. 1 (41 p) mod Ipswich nr. 20 (13 p)"
+            "Dobbeltchance: Chelsea vinder eller uafgjort (54% + 23% uafgjort)",
+            "Form (seneste 5): Chelsea WWLDW mod Newcastle DLWWL",
+            "Chelsea spiller hjemme",
+            "Chelsea: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Chelsea nr. 7 (29 p) mod Newcastle nr. 9 (26 p)"
           ],
-          "warnings": [
-            "Modstanderen kæmper: Ipswich nr. 20, 3 point efter nr. 17 i kampen om at undgå nedrykning"
-          ],
+          "warnings": [],
           "manual": false
         },
         {
           "rank": 5,
-          "league": "Premier League",
-          "match": "Crystal Palace at Brentford",
-          "start": "2027-01-02T15:00:00Z",
-          "eventId": "401879184",
-          "path": "soccer/eng.1",
-          "pickId": "337",
-          "market": "dc",
-          "estimated": true,
-          "pick": "Brentford eller uafgjort",
-          "odds": 1.16,
-          "provider": "Beregnet ud fra DraftKings",
-          "marketProb": 82.0,
-          "confidence": 82.0,
+          "league": "LaLiga",
+          "match": "Getafe at Real Madrid",
+          "start": "2027-01-03T15:15:00Z",
+          "eventId": "401882749",
+          "path": "soccer/esp.1",
+          "pickId": "86",
+          "market": "ml",
+          "estimated": false,
+          "pick": "Real Madrid",
+          "odds": 1.08,
+          "provider": "DraftKings",
+          "marketProb": 88.0,
+          "confidence": 88.0,
           "reasons": [
-            "Dobbeltchance: Brentford vinder eller uafgjort (60% + 22% uafgjort)",
-            "Form (seneste 5): Brentford WDLWD mod C Palace LDDWW",
-            "Brentford spiller hjemme",
-            "Brentford: 1 mindre fravær, ingen nøglespillere",
-            "Tabel: Brentford nr. 6 (29 p) mod C Palace nr. 19 (13 p)",
-            "Skal vinde: Brentford nr. 6, 1 point efter nr. 5 i kampen om Europa League-pladserne"
+            "Form (seneste 5): Real Madrid WWWWD mod Getafe DWLWL",
+            "Real Madrid spiller hjemme",
+            "Real Madrid: 1 mindre fravær, ingen nøglespillere",
+            "Tabel: Real Madrid nr. 2 (43 p) mod Getafe nr. 16 (16 p)"
           ],
           "warnings": [
-            "Modstanderen kæmper: C Palace nr. 19, 3 point efter nr. 17 i kampen om at undgå nedrykning"
+            "Modstanderen kæmper: Getafe nr. 16, kun 3 point foran nr. 18 i kampen om at undgå nedrykning"
           ],
           "manual": false
         }
@@ -279,17 +270,62 @@
   ],
   "record": {
     "all": {
-      "won": 84,
+      "won": 89,
       "lost": 13,
-      "units": -0.59
+      "units": 0.25
     },
     "top": {
-      "won": 19,
+      "won": 20,
       "lost": 4,
-      "units": -1.33
+      "units": -1.17
     }
   },
   "history": [
+    {
+      "date": "2027-01-02",
+      "picks": [
+        {
+          "rank": 1,
+          "league": "NBA",
+          "match": "Sacramento Kings at Phoenix Suns",
+          "pick": "Phoenix Suns",
+          "odds": 1.15,
+          "result": "pending"
+        },
+        {
+          "rank": 2,
+          "league": "Premier League",
+          "match": "Hull City at Sunderland",
+          "pick": "Over 0,5 mål",
+          "odds": 1.08,
+          "result": "pending"
+        },
+        {
+          "rank": 3,
+          "league": "NBA",
+          "match": "Utah Jazz at Oklahoma City Thunder",
+          "pick": "Oklahoma City Thunder",
+          "odds": 1.16,
+          "result": "pending"
+        },
+        {
+          "rank": 4,
+          "league": "Primeira Liga",
+          "match": "Santa Clara at Sporting CP",
+          "pick": "Sporting CP eller uafgjort",
+          "odds": 1.08,
+          "result": "pending"
+        },
+        {
+          "rank": 5,
+          "league": "Saudi Pro League",
+          "match": "Al Khaleej at Al Qadsiah",
+          "pick": "Al Qadsiah eller uafgjort",
+          "odds": 1.09,
+          "result": "pending"
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "picks": [
@@ -299,7 +335,7 @@
           "match": "Philadelphia 76ers at Milwaukee Bucks",
           "pick": "Philadelphia 76ers",
           "odds": 1.16,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 2,
@@ -307,7 +343,7 @@
           "match": "Charlton Athletic at Swansea City",
           "pick": "Swansea City eller uafgjort",
           "odds": 1.15,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 3,
@@ -315,7 +351,7 @@
           "match": "Everton at Leeds United",
           "pick": "Leeds United eller uafgjort",
           "odds": 1.19,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 4,
@@ -323,7 +359,7 @@
           "match": "Portsmouth at Birmingham City",
           "pick": "Birmingham City eller uafgjort",
           "odds": 1.2,
-          "result": "pending"
+          "result": "won"
         },
         {
           "rank": 5,
@@ -331,7 +367,7 @@
           "match": "San Antonio Spurs at Washington Wizards",
           "pick": "San Antonio Spurs",
           "odds": 1.14,
-          "result": "pending"
+          "result": "won"
         }
       ]
     },
